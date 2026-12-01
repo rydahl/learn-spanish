@@ -180,7 +180,9 @@ jobs:
 
   macos:
     name: macOS (DMG)
-    runs-on: macos-15
+    # Intel runner: GitHub's Apple Silicon pool often never picks the job up
+    # (capacity), and the universal build cross-compiles both from either.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
