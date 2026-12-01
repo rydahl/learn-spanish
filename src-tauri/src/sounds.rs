@@ -95,7 +95,7 @@ const CONTRASTS: &[Contrast] = &[
 pub struct SoundPair {
     /// A built-in pair's derived id; None for a word's own neighbour.
     pub id: Option<SoundPairId>,
-    /// What to listen for: "sz or ś".
+    /// What to listen for: "r or rr".
     pub label: String,
     pub a: String,
     pub a_en: String,

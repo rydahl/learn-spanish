@@ -196,7 +196,7 @@ async fn clip(db: &Db, text: &str, gender: &str, force: bool, slow: bool) -> Res
 pub(crate) enum Delivery {
     English,
     Spanish,
-    PolishSlow,
+    SpanishSlow,
 }
 
 /// A podcast line's clip as raw audio (WAV), so clips can be joined into an
@@ -212,7 +212,7 @@ pub(crate) async fn pcm_clip(db: &Db, text: &str, voice: &str, delivery: Deliver
     let variant = match delivery {
         Delivery::English => format!("{voice}/en/pcm"),
         Delivery::Spanish => format!("{voice}/pcm"),
-        Delivery::PolishSlow => format!("{voice}/slow/pcm"),
+        Delivery::SpanishSlow => format!("{voice}/slow/pcm"),
     };
     let how = how.trim();
     let variant = if how.is_empty() { variant } else { format!("{variant}/{}", how.to_lowercase()) };
@@ -232,7 +232,7 @@ pub(crate) async fn pcm_clip(db: &Db, text: &str, voice: &str, delivery: Deliver
     let prompt = match delivery {
         Delivery::English => ai::english_speech_prompt(text),
         Delivery::Spanish => ai::speech_prompt(text, false),
-        Delivery::PolishSlow => ai::speech_prompt(text, true),
+        Delivery::SpanishSlow => ai::speech_prompt(text, true),
     };
     // Gemini takes direction like an actor: say how, before what.
     let prompt = if how.is_empty() { prompt } else { format!("Speak this line {how}. {prompt}") };

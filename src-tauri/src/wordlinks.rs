@@ -6,7 +6,7 @@
 //! A sentence's words are found the way the app already finds them, best
 //! first: the tutor's annotation of the sentence (sentence_tokens: the
 //! word itself, or its dictionary form), the sentence's endings (tiles.rs:
-//! "kawę" is a form of "kawa"), and the glossary matcher the lyrics use
+//! "cafés" is a form of "café"), and the glossary matcher the lyrics use
 //! (singalong.rs: an exact word, then a form sharing all but its ending).
 //! Each link keeps the form as it appeared, its place in the sentence
 //! (numbered as grammar::words_of numbers it), and — where the exercise
@@ -242,8 +242,8 @@ fn words_in(
 
 /// The glossary's forms, held to a stricter bar for statistics: the form
 /// must keep all but the last two letters of the dictionary word, and most
-/// of it ("mlekiem" for mleko, "kawę" for kawa — but not "jest" for
-/// jeszcze, which shares only "jes"). A wrong link would put one word's
+/// of it ("galletas" for galleta, "cafés" for café — but not "tengo" for
+/// tenedor, which shares only "ten"). A wrong link would put one word's
 /// answers on another.
 fn close_enough(form: &str, base: &str) -> bool {
     let (f, b): (Vec<char>, Vec<char>) = (form.chars().collect(), base.to_lowercase().chars().collect());

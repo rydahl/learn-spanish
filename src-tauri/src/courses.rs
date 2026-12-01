@@ -45,7 +45,7 @@ pub struct NewWord {
     pub topics: Vec<String>,
 }
 
-/// A word's near neighbour by sound: "prosię" (piglet) for "proszę".
+/// A word's near neighbour by sound: "perro" (dog) for "pero".
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct NearWord {
     pub pl: String,

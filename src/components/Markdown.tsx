@@ -288,7 +288,7 @@ const INLINE = [
     render: (body: string, key: number) => <IdChip key={key} id={body} />,
   },
   // A small player the agents can offer: [[say: rozgrzewka]], or
-  // [[say:m: Dzień dobry]] for a man's voice. First, so nothing inside it
+  // [[say:m: Buenos días]] for a man's voice. First, so nothing inside it
   // is taken for emphasis.
   {
     pattern: /\[\[say:\s*([^\]\n]+?)\s*\]\]/,

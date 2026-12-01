@@ -9,7 +9,7 @@ import type { Exercise, TileEnding } from "../lib/schemas";
  * Sentence tiles: build the Spanish sentence from its words. Drag a tile into
  * the sentence line (or tap it: it goes to the end), drag it along the line
  * to move it, out of the line to take it back. A tile whose word needs
- * another ending shows its dictionary form ("kawa") with a dotted line under
+ * another ending shows its dictionary form ("hablar") with a dotted line under
  * it; once placed, tap it to pick the ending ("hablo"). Tapping a placed
  * tile without endings takes it back out.
  *

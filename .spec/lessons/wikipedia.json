@@ -35,7 +35,16 @@
     },
     {
       "id": "WIKI-3",
-      "text": "The reader offers the Polish article when Polish Wikipedia has one."
+      "text": "The reader offers the Spanish article when Spanish Wikipedia has one.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The reader offers the Polish article when Polish Wikipedia has one.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "WIKI-4",

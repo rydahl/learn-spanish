@@ -3,7 +3,7 @@
 //! own, in a sentence, a dialogue, a story; a wrong option), its grammatical
 //! context in a sentence (the case and the reason the tutor annotated, the
 //! form it had), the topic around it, the exercise and how it was reached.
-//! "kawa: right as the subject, wrong after z."
+//! "galleta: right as the subject, wrong after con."
 //!
 //! It reads the learning log's answers and the words each involved
 //! (wordlinks.rs: `attempt_items`), the sentences' annotations
@@ -410,7 +410,7 @@ pub struct WordInContext {
     pub word_id: WordId,
     pub pl: String,
     pub en: String,
-    /// The forms it had there ("kawą", "kawy").
+    /// The forms it had there ("cafés", "cafecito").
     pub forms: Vec<String>,
     pub attempts: i64,
     pub correct: i64,
@@ -450,7 +450,7 @@ fn words_from(apps: &[&Appearance], titles: &Titles) -> Vec<WordInContext> {
 }
 
 /// The words met in a structure: in annotated sentences where the token's
-/// reason or case is this tag ("kawą" after z for z-instrumental), and the
+/// reason or case is this tag ("galletas" after con for con), and the
 /// words tagged with it, each with how it went there.
 pub fn structure_words(conn: &mut Conn, key: &str, f: &Filter) -> Result<Vec<WordInContext>> {
     let tag = crate::grammar::by_key(key).ok_or_else(|| Error::msg(format!("Unknown grammar tag '{key}'.")))?;

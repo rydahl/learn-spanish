@@ -69,7 +69,16 @@
     },
     {
       "id": "SHELL-6",
-      "text": "Search lists every word and sentence in the app, met or not, filterable by course and searchable in Polish or English."
+      "text": "Search lists every word and sentence in the app, met or not, filterable by course and searchable in Spanish or English.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Search lists every word and sentence in the app, met or not, filterable by course and searchable in Polish or English.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "SHELL-7",

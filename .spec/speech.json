@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
-  "title": "Hearing Polish",
-  "summary": "Every Polish line can be read aloud; each clip is made once, stored as MP3 and replayed offline.",
+  "title": "Hearing Spanish",
+  "summary": "Every Spanish line can be read aloud; each clip is made once, stored as MP3 and replayed offline.",
   "order": 8,
-  "description": "Every Polish line can be heard. The voice is a speech model through OpenRouter, the one option that sounds the same on Android and macOS.",
+  "description": "Every Spanish line can be heard. The voice is a speech model through OpenRouter, the one option that sounds the same on Android and macOS.",
   "stories": [
     {
       "id": "US-SPEECH-1",
       "as": "a learner",
-      "want": "to hear any Polish line, at once and offline after the first time",
+      "want": "to hear any Spanish line, at once and offline after the first time",
       "soThat": "I learn how it sounds without waiting or paying twice",
       "requirements": [
         "#SPEECH-1",

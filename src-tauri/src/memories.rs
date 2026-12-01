@@ -202,9 +202,9 @@ const MEMORY_RULES: &str = "\
 Using memory:
 - Use what you remember: tailor examples, vocabulary and suggestions to it, without reciting it back.
 - Save a memory with `remember` when you learn something that will still matter in later \
-  conversations: a goal (\"wants to order food in Kraków in May\"), a preference (\"likes \
+  conversations: a goal (\"wants to order food in Madrid in May\"), a preference (\"likes \
   short drills, hates long word lists\"), context (\"partner's family speaks only Spanish\"), a \
-  strength, or a struggle (\"mixes up the instrumental and locative after 'z'\"). One fact per \
+  strength, or a struggle (\"mixes up ser and estar\"). One fact per \
   memory, in a short third-person sentence. Don't save small talk, one-off requests, what the \
   app already records (scores, streaks, lessons), or anything sensitive the learner did not \
   offer to have remembered.
@@ -352,13 +352,13 @@ mod tests {
             conn,
             "tutor",
             "remember",
-            r#"{"content":"  Wants to order food in Kraków in May ","category":"goal"}"#,
+            r#"{"content":"  Wants to order food in Madrid in May ","category":"goal"}"#,
         );
-        assert_eq!(out.label.as_deref(), Some("Remembered: Wants to order food in Kraków in May"));
+        assert_eq!(out.label.as_deref(), Some("Remembered: Wants to order food in Madrid in May"));
         let id = MemoryId::parse(out.result["saved"]["id"].as_str().unwrap()).unwrap();
 
         // Saying it again refreshes rather than duplicating.
-        run_tool(conn, "examiner", "remember", r#"{"content":"wants to order food in Kraków in May","category":"goal"}"#);
+        run_tool(conn, "examiner", "remember", r#"{"content":"wants to order food in Madrid in May","category":"goal"}"#);
         assert_eq!(list(conn).unwrap().len(), 1);
 
         let struggle = add(conn, "Mixes up instrumental and locative after z", "struggle", "examiner").unwrap();

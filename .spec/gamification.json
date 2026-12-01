@@ -52,7 +52,16 @@
   "requirements": [
     {
       "id": "OCT-1",
-      "text": "Epic meaning: every course is made around what the learner asked to learn Polish for, so each lesson serves the learner's own goal.",
+      "text": "Epic meaning: every course is made around what the learner asked to learn Spanish for, so each lesson serves the learner's own goal.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Epic meaning: every course is made around what the learner asked to learn Polish for, so each lesson serves the learner's own goal.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ],
       "related": [
         "#PRIN-1",
         "#TUTOR-2"

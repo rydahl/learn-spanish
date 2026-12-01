@@ -195,13 +195,13 @@ pub async fn generate_image_shaped(
 /// it can put in a reply: `[[say: …]]` shows the Spanish with 🔊 (normal) and
 /// 🐢 (slow) buttons.
 pub const SAY_PLAYER: &str = "\
-Audio: write [[say: rozgrzewka]] to give the learner a small player for Spanish — they can hear \
+Audio: write [[say: calentamiento]] to give the learner a small player for Spanish — they can hear \
 it normally and slowly. Use it for the Spanish words and example sentences in your reply, in \
-place of italics: [[say: Siedzę przy kominku.]] (\"I'm sitting by the fireplace.\"). Spanish \
+place of italics: [[say: Estoy sentado junto a la chimenea.]] (\"I'm sitting by the fireplace.\"). Spanish \
 only, one word, phrase or sentence per tag; keep the translation outside it. Only whole words: \
-never tag syllables or pieces of a word (a voice can't say \"grzew\" on its own) — write a \
-breakdown as plain text (roz-grzew-ka) and give the whole word a player; its slow version says \
-every syllable clearly. For a man's voice: [[say:m: Dzień dobry]].";
+never tag syllables or pieces of a word (a voice can't say \"len\" on its own) — write a \
+breakdown as plain text (ca-len-ta-mien-to) and give the whole word a player; its slow version says \
+every syllable clearly. For a man's voice: [[say:m: Buenos días]].";
 
 /// Text with each `[[say: …]]` player reduced to its words, for places that
 /// show plain text (previews, notifications).
@@ -1171,18 +1171,21 @@ pub async fn synthesize(key: &str, model: &str, voice: &str, text: &str, slow: b
 /// that is also English ("transport") gets an American accent, and a lone
 /// word ("prom") can be taken as a cue to say something else entirely.
 /// Saying what the text is, and that nothing else is wanted, fixes both.
+// Spec: POL-7
 pub fn speech_prompt(text: &str, slow: bool) -> String {
     if slow {
         // The slow version: for a line the learner needs to hear clearly.
         format!(
-            "Read the following Spanish text aloud slowly and very clearly, as a teacher does for a \
-             learner: native Spanish pronunciation, every syllable distinct, a short pause between \
-             words. It is Spanish, not English. Say exactly this and nothing else: {text}"
+            "Read the following Spanish text aloud slowly and very clearly, as a teacher from Spain \
+             does for a learner: native Castilian pronunciation from Spain (z, and c before e or i, \
+             like the th in “think”), every syllable distinct, a short pause between words. It is \
+             Spanish, not English. Say exactly this and nothing else: {text}"
         )
     } else {
         format!(
-            "Read the following Spanish text aloud with native Spanish pronunciation. It is Spanish, \
-             not English. Say exactly this and nothing else: {text}"
+            "Read the following Spanish text aloud as a native speaker from Spain, with Castilian \
+             pronunciation (z, and c before e or i, like the th in “think”). It is Spanish, not \
+             English. Say exactly this and nothing else: {text}"
         )
     }
 }

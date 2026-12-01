@@ -3,13 +3,13 @@
   "title": "Songs",
   "summary": "Learning songs written to order from the learner's words and sung by Suno, kept for good.",
   "order": 7,
-  "description": "Songs get Polish stuck in the head. Each verse pairs an English line with the same line in Polish, and the chorus is one Polish sentence.",
+  "description": "Songs get Spanish stuck in the head. Each verse pairs an English line with the same line in Spanish, and the chorus is one Spanish sentence.",
   "stories": [
     {
       "id": "US-SONG-1",
       "as": "a learner who remembers songs better than word lists",
       "want": "a song written from my own words and sung",
-      "soThat": "the Polish sticks",
+      "soThat": "the Spanish sticks",
       "requirements": [
         "#SONG-1",
         "#SONG-2",

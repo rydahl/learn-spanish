@@ -3,11 +3,11 @@
   "title": "Speaking, dictation and sounds",
   "summary": "Cards where the learner speaks or writes what was said, and pairs of sounds an English ear runs together.",
   "order": 4,
-  "description": "Training for the ear and the mouth, which reading and tapping do not give. Sound pairs are real words that differ in one sound (sz and ś, y and i, ł and l).",
+  "description": "Training for the ear and the mouth, which reading and tapping do not give. Sound pairs are real words that differ in one sound (pero and perro, caza and casa, papa and papá).",
   "stories": [
     {
       "id": "US-SPK-1",
-      "as": "a learner who cannot yet tell similar Polish sounds apart",
+      "as": "a learner who cannot yet tell similar Spanish sounds apart",
       "want": "to hear them side by side and be told which I confuse",
       "soThat": "my ear and my pronunciation improve",
       "requirements": [
@@ -34,7 +34,16 @@
     },
     {
       "id": "SPK-2",
-      "text": "In dictation a Polish letter typed without its mark is accepted, and pointed out."
+      "text": "In dictation a Spanish letter typed without its accent mark is accepted, and pointed out.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "In dictation a Polish letter typed without its mark is accepted, and pointed out.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "SPK-3",

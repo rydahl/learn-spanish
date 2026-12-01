@@ -21,7 +21,7 @@
       "id": "US-DRILL-2",
       "as": "a learner typing on a phone",
       "want": "a slip of one letter treated as almost right",
-      "soThat": "I am graded on my Polish, not my thumbs",
+      "soThat": "I am graded on my Spanish, not my thumbs",
       "requirements": [
         "#DRILL-2",
         "#DRILL-3",
@@ -60,7 +60,16 @@
     },
     {
       "id": "DRILL-2",
-      "text": "Typed answers ignore case, punctuation and spacing, and accept Polish letters typed without their marks.",
+      "text": "Typed answers ignore case, punctuation and spacing, and accept Spanish letters typed without their accent marks (á, é, í, ó, ú, ü, ñ).",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Typed answers ignore case, punctuation and spacing, and accept Polish letters typed without their marks.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ],
       "related": [
         "#SPK-2"
       ]

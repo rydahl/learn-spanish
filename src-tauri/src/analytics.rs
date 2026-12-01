@@ -869,7 +869,7 @@ pub fn met_word(conn: &mut Conn, word_id: WordId) -> Result<MetWordDetail> {
         .optional()?
         .and_then(|json| serde_json::from_str(&json).ok())
         .unwrap_or_default();
-    // Course sentences with the word in them (its stem, so "kawę" counts for "kawa").
+    // Course sentences with the word in them (its stem, so "cafés" counts for "café").
     let stem: String = crate::practice::normalize(&info.pl).chars().take(crate::practice::normalize(&info.pl).chars().count().saturating_sub(1).max(3)).collect();
     if !info.pl.contains(' ') && stem.chars().count() >= 3 {
         for (pl, en, _) in titles.sentences.values() {
@@ -1063,7 +1063,7 @@ pub fn structure(conn: &mut Conn, key: &str, f: &Filter) -> Result<StructureDeta
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SoundSide {
-    /// The sound said (its spelling: "ś").
+    /// The sound said (its spelling: "rr").
     pub said: String,
     pub attempts: i64,
     pub missed: i64,

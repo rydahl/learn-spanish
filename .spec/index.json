@@ -1,18 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
-  "title": "Polski",
-  "summary": "A Polish learning app for English speakers: small lessons filed in courses, built to order by an AI tutor.",
+  "title": "Español",
+  "summary": "A Spanish learning app for English speakers: small lessons filed in courses, built to order by an AI tutor.",
   "order": 0,
-  "description": "Polski teaches Polish to an adult who speaks English, in small lessons filed in courses that a tutor builds to order. It is a native Android and macOS app that keeps everything on the learner's devices. The AI features are optional and run on the learner's own keys.\n\nDansk is the same product for Danish, in a separate codebase.",
+  "description": "Español teaches Spanish to an adult who speaks English, in small lessons filed in courses that a tutor builds to order. It is a native Android and macOS app that keeps everything on the learner's devices. The AI features are optional and run on the learner's own keys.\n\nEspañol (for Spanish, which this app began as) and Dansk (for Danish) are the same product, in separate codebases.",
   "stories": [
     {
       "id": "US-POL-1",
-      "as": "an adult who speaks English and wants Polish for something in their own life",
+      "as": "an adult who speaks English and wants Spanish for something in their own life",
       "want": "lessons made for exactly that",
-      "soThat": "I learn the Polish I will use",
+      "soThat": "I learn the Spanish I will use",
       "requirements": [
         "#POL-3",
-        "#PRIN-1"
+        "#PRIN-1",
+        "#POL-7"
       ]
     },
     {
@@ -47,7 +48,16 @@
     },
     {
       "id": "POL-3",
-      "text": "The interface is English; Polish is the content being learnt."
+      "text": "The interface is English; European Spanish, as spoken in Spain, is the content being learnt.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The interface is English; Polish is the content being learnt.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "POL-4",
@@ -67,6 +77,13 @@
     {
       "id": "POL-6",
       "text": "No chat model is chosen by default: until the learner picks one in Settings, the features that need it are off and say so."
+    },
+    {
+      "id": "POL-7",
+      "text": "The Spanish taught is Spain's: vosotros for the plural you (usted and ustedes for polite address), Spain's everyday words, the present perfect for what happened today, and Castilian pronunciation in the voices (z, and c before e or i, said like the th in “think”).",
+      "related": [
+        "#POL-3"
+      ]
     }
   ],
   "related": [
@@ -99,12 +116,12 @@
         {
           "id": "counsel.profession",
           "value": "tutor",
-          "reason": "Polski is an app for learning: the agent is its tutor."
+          "reason": "Español is an app for learning: the agent is its tutor."
         },
         {
           "id": "counsel.purpose",
-          "value": "Helps the learner learn Polish: explains it, and makes and manages their courses, lessons, songs and podcasts.",
-          "reason": "What Polski is for."
+          "value": "Helps the learner learn Spanish: explains it, and makes and manages their courses, lessons, songs and podcasts.",
+          "reason": "What Español is for."
         },
         {
           "id": "counsel.max-steps",

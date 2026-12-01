@@ -53,8 +53,15 @@
     {
       "id": "export.file-name",
       "type": "text",
-      "value": "polski-YYYY-MM-DD.sqlite",
-      "description": "The file name an export suggests."
+      "value": "espanol-YYYY-MM-DD.sqlite",
+      "description": "The file name an export suggests.",
+      "history": [
+        {
+          "value": "polski-YYYY-MM-DD.sqlite",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     }
   ],
   "related": [

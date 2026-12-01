@@ -39,7 +39,7 @@ pub struct WordRow {
     pub familiarity: usize,
 }
 
-/// A word's near neighbour by sound: "prosię" for "proszę".
+/// A word's near neighbour by sound: "perro" for "pero".
 pub struct Near {
     pub pl: String,
     pub en: String,

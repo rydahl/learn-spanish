@@ -83,7 +83,16 @@
     },
     {
       "id": "AI-12",
-      "text": "A model can be benchmarked on the app's own jobs (Polish, tool use, following the prompts), scored by rules and not by another model; each run is kept with its time and cost."
+      "text": "A model can be benchmarked on the app's own jobs (Spanish, tool use, following the prompts), scored by rules and not by another model; each run is kept with its time and cost.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A model can be benchmarked on the app's own jobs (Polish, tool use, following the prompts), scored by rules and not by another model; each run is kept with its time and cost.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "AI-13",

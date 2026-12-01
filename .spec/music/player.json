@@ -20,7 +20,16 @@
   "requirements": [
     {
       "id": "PLAY-1",
-      "text": "The player highlights the line being sung, with its English meaning under each Polish line; tapping a line jumps there."
+      "text": "The player highlights the line being sung, with its English meaning under each Spanish line; tapping a line jumps there.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The player highlights the line being sung, with its English meaning under each Polish line; tapping a line jumps there.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "PLAY-2",

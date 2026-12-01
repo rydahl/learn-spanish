@@ -3,13 +3,13 @@
   "title": "Learning research",
   "summary": "What the app does because research on memory and second-language learning supports it.",
   "order": 1.7,
-  "description": "Polski is designed from what research on memory and on learning a second language finds works. Each requirement names the finding, briefly with its source, and states what the app does because of it.",
+  "description": "Español is designed from what research on memory and on learning a second language finds works. Each requirement names the finding, briefly with its source, and states what the app does because of it.",
   "stories": [
     {
       "id": "US-LRN-1",
-      "as": "an adult learning Polish in spare minutes",
+      "as": "an adult learning Spanish in spare minutes",
       "want": "my practice to be the kind that research shows makes words stick",
-      "soThat": "the minutes I have turn into Polish I keep",
+      "soThat": "the minutes I have turn into Spanish I keep",
       "requirements": [
         "#LRN-1",
         "#LRN-2",
@@ -170,7 +170,16 @@
     },
     {
       "id": "LRN-14",
-      "text": "Minimal-pair training for sounds an English ear runs together (such as sz and ś): words and sentences lessons have a round of sound pairs built from their own words, and a spoken word heard as its pair is named by the sound confused.",
+      "text": "Minimal-pair training for sounds an English ear runs together (such as r and rr): words and sentences lessons have a round of sound pairs built from their own words, and a spoken word heard as its pair is named by the sound confused.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Minimal-pair training for sounds an English ear runs together (such as sz and ś): words and sentences lessons have a round of sound pairs built from their own words, and a spoken word heard as its pair is named by the sound confused.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ],
       "related": [
         "#SPK-4",
         "#SPK-9",
@@ -189,7 +198,16 @@
     },
     {
       "id": "LRN-16",
-      "text": "Relevance: every course is built on what the learner asked to learn Polish for.",
+      "text": "Relevance: every course is built on what the learner asked to learn Spanish for.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Relevance: every course is built on what the learner asked to learn Polish for.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ],
       "related": [
         "#PRIN-1",
         "#TUTOR-2",
@@ -206,7 +224,16 @@
     },
     {
       "id": "LRN-18",
-      "text": "Pushed output (Swain): a writing lesson has the learner get a point across to a partner who understands only Polish, with help that steps back after each pass.",
+      "text": "Pushed output (Swain): a writing lesson has the learner get a point across to a partner who understands only Spanish, with help that steps back after each pass.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Pushed output (Swain): a writing lesson has the learner get a point across to a partner who understands only Polish, with help that steps back after each pass.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ],
       "related": [
         "#CONV-6",
         "#CONV-7",

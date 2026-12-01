@@ -8,7 +8,7 @@
     {
       "id": "US-RADIO-1",
       "as": "a learner listening while doing something else",
-      "want": "a station that keeps making new Polish songs, podcasts and news",
+      "want": "a station that keeps making new Spanish songs, podcasts and news",
       "soThat": "I hear new material without asking for each piece",
       "requirements": [
         "#RADIO-1",
@@ -32,7 +32,7 @@
       "id": "US-RADIO-3",
       "as": "a learner listening to the radio",
       "want": "spoken bridges between the items, reused when they fit",
-      "soThat": "it sounds like a station and the bridges become familiar Polish",
+      "soThat": "it sounds like a station and the bridges become familiar Spanish",
       "requirements": [
         "#RADIO-5",
         "#RADIO-7",

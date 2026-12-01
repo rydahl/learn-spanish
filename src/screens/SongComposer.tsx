@@ -94,7 +94,7 @@ export function SongComposer({
                   <textarea
                     rows={2}
                     value={brief}
-                    placeholder="e.g. ordering breakfast in a café in Kraków"
+                    placeholder="e.g. ordering breakfast in a café in Madrid"
                     onChange={(event) => setBrief(event.target.value)}
                   />
                 </Field>

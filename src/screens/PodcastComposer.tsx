@@ -159,7 +159,7 @@ export function PodcastComposer({
           <p>
             Facts come from English Wikipedia articles — up to five. Pick them, or leave the list empty to use the best
             match for the subject. The articles are kept with the episode, so you can read them afterwards in the app
-            (in Spanish too). Today's news comes from the news feeds of TVN24, Polsat News and RMF24, told only as far as
+            (in Spanish too). Today's news comes from the news feeds of El País, 20minutos and Europa Press, told only as far as
             the headlines and summaries go. A story is made up, from no articles.
           </p>
         }
@@ -177,7 +177,7 @@ export function PodcastComposer({
             />
             {news ? (
               <Text variant="small" tone="dim">
-                What's going on in Spain: the latest stories from TVN24, Polsat News and RMF24, with Wikipedia for
+                What's going on in Spain: the latest stories from El País, 20minutos and Europa Press, with Wikipedia for
                 background. The stories are listed with the episode.
               </Text>
             ) : story ? (

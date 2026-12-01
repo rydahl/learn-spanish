@@ -24,7 +24,16 @@
     },
     {
       "id": "GAME-2",
-      "text": "Match pairs uses up to 8 Polish and English pairs against the clock, and Flip and match up to 6 pairs counted in moves; each needs at least 4 words met."
+      "text": "Match pairs uses up to 8 Spanish and English pairs against the clock, and Flip and match up to 6 pairs counted in moves; each needs at least 4 words met.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Match pairs uses up to 8 Polish and English pairs against the clock, and Flip and match up to 6 pairs counted in moves; each needs at least 4 words met.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "GAME-3",

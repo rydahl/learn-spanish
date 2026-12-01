@@ -160,7 +160,7 @@ fn which_first(drill: &Drill, panel: &StoryPanel, shown: &[(StoryPanel, Question
     let mut options = vec![a.pl.clone(), b.pl.clone()];
     options.shuffle(rng);
     Some(Exercise {
-        prompt: if polish { "Co było najpierw?" } else { "Which happened first?" }.into(),
+        prompt: if polish { "¿Qué pasó primero?" } else { "Which happened first?" }.into(),
         hint: "Put the story in order".into(),
         answer: a.pl.clone(),
         options,

@@ -68,7 +68,7 @@
       "id": "term.dialogue",
       "type": "text",
       "value": "dialogue",
-      "description": "A course's short everyday exchange in Polish, and the drill that practises it. Not: today's conversation."
+      "description": "A course's short everyday exchange in Spanish, and the drill that practises it. Not: today's conversation."
     },
     {
       "id": "term.conversation-lesson",
@@ -86,7 +86,7 @@
       "id": "term.writing-partner",
       "type": "text",
       "value": "writing partner",
-      "description": "The AI that plays a writing lesson's situation with the learner, writing only Polish, and gives the verdict."
+      "description": "The AI that plays a writing lesson's situation with the learner, writing only Spanish, and gives the verdict."
     },
     {
       "id": "term.check-in",
@@ -212,7 +212,7 @@
       "id": "term.tutor",
       "type": "text",
       "value": "tutor",
-      "description": "The AI in the Tutor tab that explains Polish and makes and changes courses, lessons and songs with its tools."
+      "description": "The AI in the Tutor tab that explains Spanish and makes and changes courses, lessons and songs with its tools."
     },
     {
       "id": "term.device",

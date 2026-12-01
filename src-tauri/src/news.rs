@@ -19,9 +19,9 @@ pub const PLACE: &str = "Spain";
 /// give a broader mix; the same story in two of them is told once. A feed
 /// that does not answer is left out.
 const FEEDS: &[(&str, &str)] = &[
-    ("tvn24.pl", "https://tvn24.pl/najnowsze.xml"),
-    ("polsatnews.pl", "https://www.polsatnews.pl/rss/wszystkie.xml"),
-    ("rmf24.pl", "https://www.rmf24.pl/feed"),
+    ("elpais.com", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"),
+    ("20minutos.es", "https://www.20minutos.es/rss/"),
+    ("europapress.es", "https://www.europapress.es/rss/rss.aspx"),
 ];
 
 /// How many headlines the writer chooses from, newest first.
@@ -37,7 +37,7 @@ const SUMMARY_MIN: usize = 40;
 pub struct Headline {
     pub title: String,
     pub url: String,
-    /// The outlet, e.g. "tvn24.pl".
+    /// The outlet, e.g. "elpais.com".
     pub outlet: String,
     /// When it was published: "2026-11-16".
     pub date: String,

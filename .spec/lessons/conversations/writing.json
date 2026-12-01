@@ -7,8 +7,8 @@
   "stories": [
     {
       "id": "US-CONV-2",
-      "as": "a learner who needs to write Polish in real situations",
-      "want": "to play a situation out with a partner who only understands Polish",
+      "as": "a learner who needs to write Spanish in real situations",
+      "want": "to play a situation out with a partner who only understands Spanish",
       "soThat": "I find out whether I can get my point across",
       "requirements": [
         "#CONV-6",
@@ -42,7 +42,16 @@
     },
     {
       "id": "CONV-6",
-      "text": "A writing lesson is a situation with goals; the partner writes only Polish and answers anything it does not understand by saying so in Polish."
+      "text": "A writing lesson is a situation with goals; the partner writes only Spanish and answers anything it does not understand by saying so in Spanish.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A writing lesson is a situation with goals; the partner writes only Polish and answers anything it does not understand by saying so in Polish.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
+        }
+      ]
     },
     {
       "id": "CONV-7",

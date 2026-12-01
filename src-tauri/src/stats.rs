@@ -442,11 +442,11 @@ struct Definition {
 /// listening). Levels and raw XP are on the progress screen already. What
 /// each one counts, and how many it takes, is `measure`.
 const DEFINITIONS: &[Definition] = &[
-    Definition { code: "first_day", title: "Dzień dobry", description: "Your first whole day of Spanish.", requirement: "Finish all of a day's lessons once.", icon: "🌅", unit: "day" },
+    Definition { code: "first_day", title: "Buenos días", description: "Your first whole day of Spanish.", requirement: "Finish all of a day's lessons once.", icon: "🌅", unit: "day" },
     Definition { code: "streak_3", title: "Three in a row", description: "A habit is taking shape.", requirement: "Finish your lessons three days in a row.", icon: "🔥", unit: "day" },
     Definition { code: "streak_7", title: "Full week", description: "A whole week without a gap.", requirement: "Finish your lessons seven days in a row. A streak freeze keeps a run going over a missed day.", icon: "📅", unit: "day" },
-    Definition { code: "streak_30", title: "Miesiąc", description: "A month of Spanish, every day.", requirement: "Finish your lessons 30 days in a row.", icon: "🏅", unit: "day" },
-    Definition { code: "streak_100", title: "Sto dni", description: "A hundred days: Spanish is part of your life now.", requirement: "Finish your lessons 100 days in a row.", icon: "💯", unit: "day" },
+    Definition { code: "streak_30", title: "Un mes", description: "A month of Spanish, every day.", requirement: "Finish your lessons 30 days in a row.", icon: "🏅", unit: "day" },
+    Definition { code: "streak_100", title: "Cien días", description: "A hundred days: Spanish is part of your life now.", requirement: "Finish your lessons 100 days in a row.", icon: "💯", unit: "day" },
     Definition { code: "words_50", title: "Fifty words", description: "Enough words to start making sentences.", requirement: "Meet 50 Spanish words in your lessons.", icon: "🌱", unit: "word" },
     Definition { code: "words_250", title: "Getting by", description: "Enough words for everyday situations.", requirement: "Meet 250 Spanish words in your lessons.", icon: "🌿", unit: "word" },
     Definition { code: "words_all", title: "Every word", description: "Every word your courses teach.", requirement: "Meet every word in your courses (at least 50).", icon: "🌳", unit: "word" },

@@ -22,9 +22,11 @@
   requirement gets a new version or is deprecated, search for its id: that
   is the code and the tests to change. Don't cite an id the spec lacks or
   has deprecated; the spec check fails on one.
-- **Two apps, one spec.** Español and Dansk (`madsbuch/learn-danish`) are
-  separate codebases that share features, and their specs carry the same
-  items and the same requirement ids: a requirement added or changed in one
-  is ported to the other, with the feature.
+- **Sibling apps, one spec.** Español, Polski (`madsbuch/learn-polish`, which
+  this app began as) and Dansk (`madsbuch/learn-danish`) are separate
+  codebases that share features, and their specs carry the same items and
+  the same requirement ids: a requirement added or changed in one is ported
+  to the others, with the feature. What is specific to the language taught
+  (Spain's Spanish here) is not ported.
 - **The rules.** `PRINCIPLES.md` settles design questions, `DATA.md` how
   data is kept, `DESIGN.md` how screens are built.

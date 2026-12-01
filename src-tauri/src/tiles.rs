@@ -1,8 +1,8 @@
 //! Sentence tiles with endings: building a sentence from its words when some
 //! of them must change their ending. A word that stands in the sentence in
-//! another form than its dictionary one ("kawę" for "kawa") is laid out as
-//! its dictionary form, and the learner picks the ending ("kawę / kawy /
-//! kawą") on the tile once it is placed.
+//! another form than its dictionary one ("hablo" for "hablar") is laid out as
+//! its dictionary form, and the learner picks the ending ("hablo / hablas /
+//! habla") on the tile once it is placed.
 //!
 //! The forms come from the tutor, which writes them with the sentence when
 //! it makes a lesson (`endings` on a sentence: courses::NewSentence). They
@@ -18,11 +18,11 @@ use crate::session::split_punctuation;
 /// tutor gives it and as it is kept.
 #[derive(Debug, Clone, Default, Deserialize, Serialize, PartialEq)]
 pub struct Ending {
-    /// The word as it stands in the sentence ("kawę").
+    /// The word as it stands in the sentence ("hablo").
     pub form: String,
-    /// Its dictionary form ("kawa"): what the tile shows until an ending is picked.
+    /// Its dictionary form ("hablar"): what the tile shows until an ending is picked.
     pub base: String,
-    /// Other forms of the same word that do not fit here ("kawy", "kawą").
+    /// Other forms of the same word that do not fit here ("hablas", "habla").
     #[serde(default)]
     pub wrong: Vec<String>,
 }
@@ -32,7 +32,7 @@ pub struct Ending {
 pub const MAX_CHOICES: usize = 4;
 
 /// Lower case, without punctuation, with accents kept: how tile words
-/// are told apart ("kawa" and "kawą" are different answers here, unlike in a
+/// are told apart ("hablo" and "habló" are different answers here, unlike in a
 /// typed one, where missing diacritics are forgiven).
 pub fn fold(text: &str) -> String {
     text.split_whitespace()

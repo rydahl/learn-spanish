@@ -7,7 +7,7 @@
   "stories": [
     {
       "id": "US-TUTOR-1",
-      "as": "a learner who knows what they need Polish for",
+      "as": "a learner who knows what they need Spanish for",
       "want": "to ask for a course in plain words and have it built",
       "soThat": "I never assemble lessons by hand",
       "requirements": [
@@ -64,18 +64,24 @@
     },
     {
       "id": "TUTOR-6",
-      "text": "The tutor is told to reply in the language the learner writes in, in English when that is unclear, and to hold a conversation in Polish only when asked.",
-      "related": [
-        "#counsel.IDN-4"
-      ],
-      "version": 2,
+      "text": "The tutor is told to reply in the language the learner writes in, in English when that is unclear, and to hold a conversation in Spanish only when asked.",
+      "version": 3,
       "history": [
         {
           "version": 1,
           "text": "The tutor is told to reply in the language the learner writes in and to hold a conversation in Polish only when asked.",
           "reason": "The owner decided English is the default when the learner's language is not clear.",
           "date": "2026-11-20"
+        },
+        {
+          "version": 2,
+          "text": "The tutor is told to reply in the language the learner writes in, in English when that is unclear, and to hold a conversation in Polish only when asked.",
+          "reason": "The app now teaches European Spanish, as spoken in Spain, instead of Polish.",
+          "date": "2026-12-01"
         }
+      ],
+      "related": [
+        "#counsel.IDN-4"
       ]
     },
     {

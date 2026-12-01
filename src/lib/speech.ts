@@ -51,6 +51,7 @@ function polishVoice(): SpeechSynthesisVoice | null {
   // Voices load asynchronously on some platforms; don't cache an empty answer.
   if (voices.length === 0) return null;
   // Castilian first (es-ES), then any Spanish voice.
+  // Spec: POL-7
   cachedVoice =
     voices.find((v) => v.lang.toLowerCase().replace("_", "-") === "es-es") ??
     voices.find((v) => v.lang.toLowerCase().startsWith("es")) ??

@@ -8,7 +8,7 @@
 //! (dictation.rs): case and punctuation never count, and a word heard
 //! without its accents is accepted. A word heard as another word is
 //! marked; when the two differ by one of the sounds an English mouth runs
-//! together (sounds.rs: sz/ś, ż/sz, y/i, ł/l…) the card says which, and what
+//! together (sounds.rs: r/rr, d/r, z/s, the stress…) the card says which, and what
 //! to try.
 //!
 //! Recordings live in memory only: the webview keeps the learner's own

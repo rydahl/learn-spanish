@@ -210,11 +210,11 @@ fn submit_steps(conn: &mut Conn, answer: SubmitAnswer) -> Result<AnswerResult> {
     }
 
     // Tiles are given, not typed: their accents are the point (the
-    // ending picked on a tile: "kawę", not "kawą"), so nothing is forgiven
+    // ending picked on a tile: "hablo", not "hablas"), so nothing is forgiven
     // there but case and punctuation.
     // A dictation is compared word by word, missing accents
     // forgiven but shown. A sound pair is the one word or the other: they
-    // differ in just the letters that folding would forgive ("tę", "te").
+    // differ in just the letters that folding would forgive ("papá", "papa").
     // A speaking card is what the learner's best attempt was heard as,
     // compared like a dictation (speaking.rs).
     let mut diff = vec![];

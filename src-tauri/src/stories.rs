@@ -474,7 +474,7 @@ pub fn check(input: &NewStory) -> Result<()> {
             problems.push(format!("“{}” is listed twice.", word.pl));
         }
     }
-    // Spanish words change shape ("pies", "psa"; "spać", "śpi"), so a word not
+    // Spanish words change shape ("perro", "perros"; "dormir", "duerme"), so a word not
     // found as written may still be there: only a list that is mostly not
     // in the story is sent back.
     if unseen.len() * 3 > input.words.len() {

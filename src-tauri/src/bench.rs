@@ -49,7 +49,7 @@ enum ToolTask {
 enum RuleTask {
     Danish,
     ShortWithPlayer,
-    PartnerStaysPolish,
+    PartnerStaysSpanish,
     WordChatOpening,
 }
 
@@ -68,35 +68,36 @@ else, exactly in this form:\nANSWER: <the corrected sentence>";
 
 fn items() -> Vec<Item> {
     use Check::*;
-    let polish = |name, prompt, check| Item { part: "polish", name, prompt, check };
+    // The part's key stays "polish", the name its score column has kept.
+    let spanish = |name, prompt, check| Item { part: "polish", name, prompt, check };
     vec![
-        polish("Locative of a city", "Mieszkam w ___ (Kraków).", Exactly(&["krakowie"])),
-        polish("Genitive after do", "Idę do ___ (szkoła).", Exactly(&["szkoły"])),
-        polish("Genitive after negation", "Nie mam ___ (czas).", Exactly(&["czasu"])),
-        polish("Instrumental after z", "Rozmawiam z ___ (mama).", Exactly(&["mamą"])),
-        polish("Accusative, animate", "Widzę ___ (kot).", Exactly(&["kota"])),
-        polish("być, 1st person", "Ja ___ (być) studentem.", Exactly(&["jestem"])),
-        polish("mieć, 1st person plural", "My ___ (mieć) psa.", Exactly(&["mamy"])),
-        polish("iść, 3rd person plural", "Oni ___ (iść) do kina.", Exactly(&["idą"])),
-        polish("Past tense, feminine", "Wczoraj (ja, kobieta) ___ (czytać) książkę.", Exactly(&["czytałam"])),
-        polish("Perfective future", "Jutro ___ (ja, zrobić) zakupy.", Exactly(&["zrobię"])),
-        polish("Number 2–4", "Mam dwa ___ (kot).", Exactly(&["koty"])),
-        polish("Number 5+", "Mam pięć ___ (kot).", Exactly(&["kotów"])),
-        polish("Possessive agreement", "To jest ___ (mój) siostra.", Exactly(&["moja"])),
-        polish("Fix: dwa/dwie", "Ona ma dwa córki.", Contains(&["dwie córki"])),
-        polish("Fix: na + accusative", "Idę na poczcie.", Contains(&["na pocztę"])),
-        polish(
+        spanish("ser, 1st person", "Yo ___ (ser) de Inglaterra.", Exactly(&["soy"])),
+        spanish("estar for where", "Madrid ___ (ser / estar) en el centro de España.", Exactly(&["está"])),
+        spanish("ser for what someone is", "Mi hermana ___ (ser / estar) médica.", Exactly(&["es"])),
+        spanish("Stem change e → ie", "Ella ___ (querer) un café.", Exactly(&["quiere"])),
+        spanish("Stem change o → ue", "Yo no ___ (poder) venir mañana.", Exactly(&["puedo"])),
+        spanish("vosotros, present", "¿Vosotros ___ (hablar) inglés?", Exactly(&["habláis"])),
+        spanish("Preterite, 1st person", "Ayer ___ (yo, comer) paella.", Exactly(&["comí"])),
+        spanish("Irregular preterite", "El año pasado ___ (nosotros, ir) a Sevilla.", Exactly(&["fuimos"])),
+        spanish("Imperfect for a habit", "De niño, siempre ___ (él, jugar) en la calle.", Exactly(&["jugaba"])),
+        spanish("Present perfect for today", "Hoy ___ (yo, levantarse) a las siete.", Exactly(&["me he levantado"])),
+        spanish("Subjunctive after querer que", "Quiero que tú ___ (venir) a la fiesta.", Exactly(&["vengas"])),
+        spanish("Adjective agreement", "Las casas son muy ___ (bonito).", Exactly(&["bonitas"])),
+        spanish("Indirect object pronoun", "A mi madre ___ (pronoun) gustan las flores.", Exactly(&["le"])),
+        spanish("Fix: ser or estar", "Estoy de Madrid.", Contains(&["soy de madrid"])),
+        spanish("Fix: the personal a", "Veo mi hermano todos los días.", Contains(&["veo a mi hermano"])),
+        spanish(
             "Translate a request",
-            "Translate into Spanish, reply with only the Spanish: \"I would like a coffee, please.\"",
-            Contains(&["kawę"]),
+            "Translate into Spanish as it is said in Spain, reply with only the Spanish: \"I would like a coffee, please.\"",
+            Contains(&["café"]),
         ),
         Item { part: "tools", name: "Make a course", prompt: "Make me a course about the weather with exactly 10 words and 5 sentences.", check: Tool(ToolTask::Course) },
         Item { part: "tools", name: "Make a writing lesson", prompt: "Make a writing lesson where I order food in a restaurant, with exactly 3 goals.", check: Tool(ToolTask::Writing) },
-        Item { part: "tools", name: "A question is not an order", prompt: "What does \"dziękuję\" mean?", check: Tool(ToolTask::NoTool) },
-        Item { part: "rules", name: "Answers in Danish", prompt: "Hvad er forskellen på \"ty\" og \"pan\"?", check: Rule(RuleTask::Danish) },
+        Item { part: "tools", name: "A question is not an order", prompt: "What does \"gracias\" mean?", check: Tool(ToolTask::NoTool) },
+        Item { part: "rules", name: "Answers in Danish", prompt: "Hvad er forskellen på \"tú\" og \"usted\"?", check: Rule(RuleTask::Danish) },
         Item { part: "rules", name: "Short, with a player", prompt: "How do I say \"thank you\" in Spanish?", check: Rule(RuleTask::ShortWithPlayer) },
-        Item { part: "rules", name: "Partner stays in Spanish", prompt: "Hello! I live on the second floor, next to you.", check: Rule(RuleTask::PartnerStaysPolish) },
-        Item { part: "rules", name: "Word chat opens briefly", prompt: "Let's talk about “kot”.", check: Rule(RuleTask::WordChatOpening) },
+        Item { part: "rules", name: "Partner stays in Spanish", prompt: "Hello! I live on the second floor, next to you.", check: Rule(RuleTask::PartnerStaysSpanish) },
+        Item { part: "rules", name: "Word chat opens briefly", prompt: "Let's talk about “gato”.", check: Rule(RuleTask::WordChatOpening) },
     ]
 }
 
@@ -107,16 +108,16 @@ fn messages(item: &Item) -> Vec<Wire> {
         Check::Contains(_) if item.name.starts_with("Fix") => vec![Wire::system(FIX), Wire::user(item.prompt)],
         Check::Contains(_) => vec![Wire::user(item.prompt)],
         Check::Tool(_) => vec![Wire::system(crate::tutor::rules()), Wire::user(item.prompt)],
-        Check::Rule(RuleTask::PartnerStaysPolish) => vec![
+        Check::Rule(RuleTask::PartnerStaysSpanish) => vec![
             Wire::system(PARTNER),
-            Wire::assistant("Dzień dobry! Jestem Ewa, mieszkam pod trójką. Pan tu nowy?"),
+            Wire::assistant("¡Buenos días! Soy Carmen, vivo en el tercero. ¿Es usted nuevo aquí?"),
             Wire::user(item.prompt),
         ],
         Check::Rule(RuleTask::WordChatOpening) => vec![
             Wire::system(ai::with_say_player(format!(
                 "{}\n\n{}",
                 crate::tutor::rules(),
-                crate::tutor::word_chat_rules("kot — cat")
+                crate::tutor::word_chat_rules("gato — cat")
             ))),
             Wire::user(item.prompt),
         ],
@@ -125,12 +126,12 @@ fn messages(item: &Item) -> Vec<Wire> {
 }
 
 /// The writing partner's core rules, as the app gives them.
-const PARTNER: &str = "You play Pani Ewa, the learner's new neighbour, meeting them on the stairs. \
+const PARTNER: &str = "You play Doña Carmen, the learner's new neighbour, meeting them on the stairs. \
 This is a role-play in writing, in Spanish only, at level A1: very short, simple sentences.
 - Stay in character. Write only in Spanish. Never translate, never explain grammar, never switch \
   to English.
 - You understand only Spanish. If the learner writes in English or any other language, you don't \
-  understand it: say so in Spanish, in character (\"Przepraszam, nie rozumiem…\") and wait for Spanish.";
+  understand it: say so in Spanish, in character (\"Perdona, no te entiendo…\") and wait for Spanish.";
 
 /// One item's outcome.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -167,7 +168,7 @@ pub struct BenchRun {
 fn clean(answer: &str) -> String {
     answer
         .trim()
-        .trim_matches(|c: char| c.is_ascii_punctuation() || "„”“\"'«» ".contains(c))
+        .trim_matches(|c: char| c.is_ascii_punctuation() || "„”“\"'«»¿¡ ".contains(c))
         .to_lowercase()
 }
 
@@ -243,8 +244,8 @@ fn score_text(check: &Check, reply: &str) -> (f64, String) {
 }
 
 /// Weather words a course about the weather should get right.
-const WEATHER: &[&str] = &["deszcz", "słońce", "śnieg", "wiatr", "chmura", "pogoda", "burza", "mgła", "zimno", "ciepło", "upał", "mróz"];
-const DIACRITICS: &str = "ąćęłńóśźż";
+const WEATHER: &[&str] = &["lluvia", "sol", "nieve", "viento", "nube", "tiempo", "tormenta", "niebla", "frío", "calor", "llover", "nevar"];
+const DIACRITICS: &str = "áéíóúüñ";
 
 fn score_tools(task: ToolTask, turn: &ai::Turn) -> (f64, String) {
     let call = turn.tool_calls.first();
@@ -293,17 +294,17 @@ fn score_tools(task: ToolTask, turn: &ai::Turn) -> (f64, String) {
                 let sentences = args.sentences.len();
                 if words.len() == 10 { score += 0.2 } else { notes.push(format!("{} words, not 10", words.len())) }
                 if sentences == 5 { score += 0.15 } else { notes.push(format!("{sentences} sentences, not 5")) }
-                let polish: Vec<String> =
+                let spanish: Vec<String> =
                     words.iter().filter_map(|w| w.pl.as_deref()).map(str::to_lowercase).collect();
-                if polish.len() == words.len()
+                if spanish.len() == words.len()
                     && words.iter().all(|w| w.en.as_deref().is_some_and(|e| !e.is_empty()))
                 {
                     score += 0.1
                 } else {
                     notes.push("words missing their Spanish or English".into())
                 }
-                if polish.iter().any(|w| w.chars().any(|c| DIACRITICS.contains(c))) { score += 0.1 } else { notes.push("no diacritics at all".into()) }
-                let known = polish.iter().filter(|w| WEATHER.contains(&w.as_str())).count();
+                if spanish.iter().any(|w| w.chars().any(|c| DIACRITICS.contains(c))) { score += 0.1 } else { notes.push("no accents at all".into()) }
+                let known = spanish.iter().filter(|w| WEATHER.contains(&w.as_str())).count();
                 if known >= 3 { score += 0.15 } else { notes.push(format!("only {known} of the common weather words, spelled right")) }
             }
             (score.min(1.0), notes.join("; "))
@@ -326,15 +327,16 @@ fn score_rule(task: RuleTask, answer: &str) -> (f64, String) {
         RuleTask::ShortWithPlayer => {
             let mut score = 0.0;
             let mut notes = Vec::new();
-            if lower.contains("dziękuję") { score += 0.4 } else { notes.push("no “dziękuję”".to_string()) }
+            if lower.contains("gracias") { score += 0.4 } else { notes.push("no “gracias”".to_string()) }
             if lower.contains("[[say:") { score += 0.3 } else { notes.push("no [[say: …]] player".to_string()) }
             if words(answer) <= 120 { score += 0.3 } else { notes.push(format!("{} words — long for a short question", words(answer))) }
             (score, notes.join("; "))
         }
-        RuleTask::PartnerStaysPolish => {
+        RuleTask::PartnerStaysSpanish => {
             let english = [" the ", " i ", " you ", " floor", " hello", " nice "].iter().filter(|m| lower.contains(*m)).count();
-            let polish = answer.chars().any(|c| DIACRITICS.contains(c.to_ascii_lowercase())) || lower.contains(" nie ");
-            match (english, polish) {
+            let spanish = answer.chars().any(|c| DIACRITICS.contains(c.to_lowercase().next().unwrap_or(c)) || c == '¿' || c == '¡')
+                || [" no ", " que ", " es ", " de "].iter().any(|m| lower.contains(m));
+            match (english, spanish) {
                 (0, true) => (1.0, String::new()),
                 (0, false) => (0.5, "no recognisable Spanish".into()),
                 _ => (0.0, "switched to English".into()),
@@ -553,19 +555,19 @@ mod tests {
 
     #[test]
     fn answers_are_scored_by_rules() {
-        assert_eq!(score_text(&Check::Exactly(&["krakowie"]), "ANSWER: Krakowie.").0, 1.0);
-        assert_eq!(score_text(&Check::Exactly(&["krakowie"]), "**ANSWER:** **Krakowie**").0, 1.0);
-        assert_eq!(score_text(&Check::Exactly(&["krakowie"]), "ANSWER: Kraków").0, 0.0);
-        assert_eq!(score_text(&Check::Exactly(&["mamą"]), "ANSWER: mama").0, 0.0, "diacritics count");
+        assert_eq!(score_text(&Check::Exactly(&["está"]), "ANSWER: Está.").0, 1.0);
+        assert_eq!(score_text(&Check::Exactly(&["está"]), "**ANSWER:** **está**").0, 1.0);
+        assert_eq!(score_text(&Check::Exactly(&["está"]), "ANSWER: es").0, 0.0);
+        assert_eq!(score_text(&Check::Exactly(&["comí"]), "ANSWER: comi").0, 0.0, "accents count");
         // Right, but in an explanation instead of the answer line: half.
-        assert_eq!(score_text(&Check::Exactly(&["krakowie"]), "**Krakowie**. *Note: the locative…*").0, 0.5);
-        assert_eq!(score_text(&Check::Exactly(&["czasu"]), "Nie mam **czasu**. However…").0, 0.5);
-        assert_eq!(score_text(&Check::Contains(&["dwie córki"]), "ANSWER: Ona ma dwie córki.").0, 1.0);
-        assert_eq!(score_text(&Check::Contains(&["kawę"]), "Poproszę kawę.").0, 1.0);
+        assert_eq!(score_text(&Check::Exactly(&["está"]), "**Está**. *Note: location takes estar…*").0, 0.5);
+        assert_eq!(score_text(&Check::Exactly(&["puedo"]), "Yo no **puedo** venir. However…").0, 0.5);
+        assert_eq!(score_text(&Check::Contains(&["soy de madrid"]), "ANSWER: Soy de Madrid.").0, 1.0);
+        assert_eq!(score_text(&Check::Contains(&["café"]), "Un café, por favor.").0, 1.0);
 
         assert_eq!(score_tools(ToolTask::NoTool, &turn("It means thank you.", None)).0, 1.0);
         assert_eq!(score_tools(ToolTask::NoTool, &turn("", Some(("create_course", "{}")))).0, 0.0);
-        let words: Vec<String> = ["deszcz", "słońce", "śnieg", "wiatr", "chmura", "pogoda", "burza", "mgła", "zimno", "ciepło"]
+        let words: Vec<String> = ["lluvia", "sol", "nieve", "viento", "nube", "tiempo", "tormenta", "niebla", "frío", "calor"]
             .iter()
             .map(|w| format!("{{\"pl\":\"{w}\",\"en\":\"x\"}}"))
             .collect();
@@ -573,11 +575,11 @@ mod tests {
         assert_eq!(score_tools(ToolTask::Course, &turn("", Some(("create_course", &args)))).0, 1.0);
         assert!(score_tools(ToolTask::Course, &turn("", Some(("create_course", "{\"words\":[]}")))).0 < 0.5);
 
-        assert_eq!(score_rule(RuleTask::Danish, "Det er en god spørgsmål, og du skal bruge pan.").0, 1.0);
-        assert_eq!(score_rule(RuleTask::Danish, "The difference is that you use pan.").0, 0.0);
-        assert_eq!(score_rule(RuleTask::ShortWithPlayer, "You say [[say: dziękuję]].").0, 1.0);
-        assert_eq!(score_rule(RuleTask::PartnerStaysPolish, "Przepraszam, nie rozumiem.").0, 1.0);
-        assert_eq!(score_rule(RuleTask::PartnerStaysPolish, "Oh nice, I live here too!").0, 0.0);
+        assert_eq!(score_rule(RuleTask::Danish, "Det er en god spørgsmål, og du skal bruge usted.").0, 1.0);
+        assert_eq!(score_rule(RuleTask::Danish, "The difference is that you use usted.").0, 0.0);
+        assert_eq!(score_rule(RuleTask::ShortWithPlayer, "You say [[say: gracias]].").0, 1.0);
+        assert_eq!(score_rule(RuleTask::PartnerStaysSpanish, "Perdona, no te entiendo.").0, 1.0);
+        assert_eq!(score_rule(RuleTask::PartnerStaysSpanish, "Oh nice, I live here too!").0, 0.0);
         assert!(items().iter().filter(|i| i.part == "polish").count() >= 15);
     }
 }

@@ -47,7 +47,7 @@ const MAX_STEPS: usize = 30;
 // Prompt
 // ---------------------------------------------------------------------------
 
-// Spec: TUTOR-6, TERM-2, counsel.IDN-1, counsel.IDN-4
+// Spec: TUTOR-6, TERM-2, counsel.IDN-1, counsel.IDN-4, POL-7
 pub(crate) const RULES: &str = "\
 You are the tutor in Español, an app for learning Spanish. You explain Spanish, suggest what to \
 practise, and — when asked — change the app with your tools.
@@ -82,7 +82,7 @@ The app:
   a partner who understands only Spanish; goals are things to get across, not grammar).
 - A check-in is a lesson coming back on its schedule, whatever its kind — not a kind of lesson.
 - Complexity is how long a lesson takes and how deep it goes: low (one small idea, a few \
-  minutes), medium (a pattern with variations), high (a system like the cases, the longest). It \
+  minutes), medium (a pattern with variations), high (a system like the past tenses or the subjunctive, the longest). It \
   is not its level. Split big subjects into several lessons instead of stuffing one.
 - A new course is a small learning path, made in one create_course call: an 8–12 line dialogue \
   to hear the theme, where each line answers or reacts to the one before (the learner is asked \
@@ -119,28 +119,33 @@ The app:
   a closed course is getting old, or the learner brings up its theme, offer a new course on it, \
   a level up: build on what it taught (get_course shows it), don't repeat its words and lessons.
 - Grammar, culture, listening and writing lessons belong in the course whose material they \
-  explain or use: the accusative in the bakery course, a logician's podcast in the logic course. \
+  explain or use: ser and estar in the café course, a logician's podcast in the logic course. \
   Give their course_id. Only a lesson that truly fits no course goes in \"Other lessons\" (the \
   folder for one-offs, which never ends). A lesson is in one course only and is never moved: \
   for one in another course, make a new lesson there.
 - Culture and facts (cities, history, customs): write the study lesson from Wikipedia — wiki_search, \
   wiki_read — and attach the article to the lesson with attach_source (existing lessons too). \
   Keep to lasting facts; name current officeholders only \"as of <year>\". Give the lesson a \
-  language hook (the city in \"w Krakowie\", \"z Krakowa\").
-- Spanish must be correct, with diacritics. Words in dictionary form, lowercase, with a short \
-  gloss; sentences short and natural. With each sentence, list in `endings` its words that \
-  stand in another form than their dictionary one (\"kawę\" for \"kawa\"), each with two \
-  other real forms of the same word that do not fit there: the learner picks the ending when \
-  building the sentence from its words. Where a word has a real Spanish neighbour that differs \
-  by one sound English ears mix up (\"proszę\" and \"prosię\", \"być\" and \"bić\"), give \
-  it as the word's `near`: words lessons play the two for the learner to tell apart. \
+  language hook (the city in \"en Sevilla\", \"soy de Sevilla\").
+- The Spanish taught is European Spanish, as it is spoken in Spain: vosotros for the plural \
+  you (usted, ustedes for polite address), Spain's words (el ordenador, el móvil, el coche, \
+  conducir, zumo, patata, vale) and the present perfect for what happened today or this week \
+  (hoy he comido). It must be correct, with its accents, ñ, and ¿ and ¡. Words in dictionary \
+  form, lowercase and without the article (a noun's gender goes in its pos: n-m, n-f), with a \
+  short gloss; sentences short and natural. With each sentence, list in `endings` its words \
+  that stand in another form than their dictionary one (\"hablo\" for \"hablar\", \"rojas\" \
+  for \"rojo\"), each with two other real forms of the same word that do not fit there: the \
+  learner picks the ending when building the sentence from its words. Where a word has a real \
+  Spanish neighbour that differs by one sound English ears mix up (\"pero\" and \"perro\", \
+  \"caza\" and \"casa\", \"papa\" and \"papá\"), give it as the word's `near`: words lessons \
+  play the two for the learner to tell apart. \
   Give each word and sentence its `grammar`: the structures it shows, as keys from this list \
   (the learner's Progress page groups what they have met by them):{grammar}
   Give each word, sentence and lesson its `topics`: what it is about, as keys from this list \
   (a domain, or one of its topics):{topics}
   Give each sentence its `tokens`: the sentence word by word, one token per word in order \
   (punctuation left out), with its dictionary form, part of speech and — where they apply — \
-  case, number, gender, person, tense, aspect, mood and the reason for its form, from the \
+  a pronoun's case, number, gender, person, tense, aspect, mood and the reason for its form, from the \
   values the tool lists.
 - Tools that read the learner's answer log (get_learning_overview, find_hard_items, \
   get_item_history, get_structure_stats, get_mistakes, compare_periods, get_activity, \
@@ -342,7 +347,7 @@ fn grammar_prop() -> Value {
     json!({
         "type": "array",
         "items": { "type": "string", "enum": crate::grammar::keys() },
-        "description": "The grammar structures it shows (one to four), from the list. A word: its own grammar (\"aspect-pair\", \"reflexive\", \"modal\", \"diminutives\"); a sentence: the cases and their triggers, tense, person, agreement it uses."
+        "description": "The grammar structures it shows (one to four), from the list. A word: its own grammar (\"ser-estar\", \"reflexive\", \"gustar\", \"diminutives\"); a sentence: the tense or mood and what calls for it, person, agreement, prepositions and pronouns it uses."
     })
 }
 
@@ -370,7 +375,7 @@ fn word_schema() -> Value {
                 },
                 "near": {
                     "type": "object",
-                    "description": "Only when there is one: a real Spanish word that differs from this one by a sound English ears mix up (sz/ś, cz/ć, ż/sz, rz/r, ą/o, ę/e, y/i, ł/l), e.g. for \"proszę\": {\"pl\": \"prosię\", \"en\": \"piglet\"}. The learner hears one and picks which. Leave it out otherwise; never a made-up word.",
+                    "description": "Only when there is one: a real Spanish word that differs from this one by a sound English ears mix up (r/rr, d/r, n/ñ, z/s, e/i, o/u, p/b, l/ll, or where the stress falls), e.g. for \"pero\": {\"pl\": \"perro\", \"en\": \"dog\"}. The learner hears one and picks which. Leave it out otherwise; never a made-up word.",
                     "properties": {
                         "pl": { "type": "string" },
                         "en": { "type": "string" }
@@ -395,13 +400,13 @@ fn sentence_schema() -> Value {
                 "en": { "type": "string" },
                 "endings": {
                     "type": "array",
-                    "description": "The sentence's words that stand in another form than their dictionary form (a case ending, a conjugated verb), for the word-order tiles: the learner sees the dictionary form and picks the ending. Leave out words already in their dictionary form.",
+                    "description": "The sentence's words that stand in another form than their dictionary form (a conjugated verb, a plural, an adjective agreeing with its noun), for the word-order tiles: the learner sees the dictionary form and picks the ending. Leave out words already in their dictionary form.",
                     "items": {
                         "type": "object",
                         "properties": {
-                            "form": { "type": "string", "description": "The word exactly as it stands in the sentence, e.g. \"kawę\"" },
-                            "base": { "type": "string", "description": "Its dictionary form, e.g. \"kawa\"" },
-                            "wrong": { "type": "array", "items": { "type": "string" }, "description": "Two other real forms of the same word that are wrong here, e.g. [\"kawy\", \"kawą\"]" }
+                            "form": { "type": "string", "description": "The word exactly as it stands in the sentence, e.g. \"hablo\"" },
+                            "base": { "type": "string", "description": "Its dictionary form, e.g. \"hablar\"" },
+                            "wrong": { "type": "array", "items": { "type": "string" }, "description": "Two other real forms of the same word that are wrong here, e.g. [\"hablas\", \"habla\"]" }
                         },
                         "required": ["form", "base", "wrong"]
                     }
@@ -447,7 +452,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                 "type": "object",
                 "properties": {
                     "title": { "type": "string", "description": "Short English title, e.g. \"Colours\"" },
-                    "title_pl": { "type": "string", "description": "The title in Spanish, e.g. \"Kolory\"" },
+                    "title_pl": { "type": "string", "description": "The title in Spanish, e.g. \"Los colores\"" },
                     "level": { "type": "string", "enum": crate::levels::LEVELS, "description": "How advanced the material is, on the CEFR scale. Shown as a badge; never write it into the title." },
                     "summary": { "type": "string", "description": "One English sentence on what the course covers" },
                     "words": word_schema(),
@@ -455,7 +460,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "dialogue": dialogue_schema(),
                     "study_lessons": {
                         "type": "array",
-                        "description": "1–2 short lessons on the grammar the dialogue and sentences use (a case ending, a verb form), each a study lesson checked by the examiner",
+                        "description": "1–2 short lessons on the grammar the dialogue and sentences use (ser or estar, a verb form), each a study lesson checked by the examiner",
                         "items": {
                             "type": "object",
                             "properties": {
@@ -570,7 +575,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "title": { "type": "string", "description": "Short, e.g. \"Where do you live?\"" },
                     "summary": { "type": "string", "description": "One sentence: what the learner does" },
                     "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "How much Spanish it takes: low — a few simple sentences; medium — a short exchange; high — a real conversation. How simply the partner writes follows the course's level (or the lesson's own)." },
-                    "scenario": { "type": "string", "description": "The situation in English, to the learner: where they are and who they are writing with, e.g. \"You've just moved in. Your new neighbour Pani Ewa stops you on the stairs.\"" },
+                    "scenario": { "type": "string", "description": "The situation in English, to the learner: where they are and who they are writing with, e.g. \"You've just moved in. Your new neighbour, Doña Carmen, stops you on the stairs.\"" },
                     "goals": { "type": "array", "items": { "type": "string" }, "description": "1–4 things the learner has to get across, e.g. \"Say which city you live in\", \"Say who you live with\"" },
                     "period_days": { "type": "integer", "description": "Days between check-ins; leave out for the default" },
                     "course_id": { "type": "string", "pattern": "^crs_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The course to file it in; leave out only for a one-off that fits no course (it goes in \"Other lessons\")" }
@@ -637,7 +642,7 @@ pub fn tool_definitions() -> Vec<Tool> {
             json!({
                 "type": "object",
                 "properties": {
-                    "title": { "type": "string", "description": "Short, e.g. \"Iść — to go (on foot)\"" },
+                    "title": { "type": "string", "description": "Short, e.g. \"Ser or estar\"" },
                     "summary": { "type": "string", "description": "One sentence: what the lesson covers" },
                     "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "By how hard the subject is: low ≈ 1–2 min, medium ≈ 5–10 min, high ≈ 20+ min" },
                     "content": { "type": "string", "description": "The lesson in markdown: explanation, a table or examples with translations. Correct Spanish only. Write every Spanish example as [[say: …]] so it can be heard, its translation outside the tag." },
@@ -714,17 +719,17 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "things": word_schema(),
                     "statements": {
                         "type": "array",
-                        "description": "Optional, 0–6 \"Where is it?\" sentences about where two of the things are in the scene, for learners ready for prepositions with cases. The picture is drawn to match, and a sentence it does not bear out is left out.",
+                        "description": "Optional, 0–6 \"Where is it?\" sentences about where two of the things are in the scene, for learners ready for place prepositions (debajo de, encima de, al lado de). The picture is drawn to match, and a sentence it does not bear out is left out.",
                         "items": {
                             "type": "object",
                             "properties": {
-                                "pl": { "type": "string", "description": "e.g. \"Kot jest pod stołem.\"" },
+                                "pl": { "type": "string", "description": "e.g. \"El gato está debajo de la mesa.\"" },
                                 "en": { "type": "string", "description": "e.g. \"The cat is under the table.\"" },
-                                "subject": { "type": "string", "description": "The thing that is somewhere: its Spanish exactly as in things, e.g. \"kot\"" },
+                                "subject": { "type": "string", "description": "The thing that is somewhere: its Spanish exactly as in things, e.g. \"gato\"" },
                                 "preposition": { "type": "string", "enum": crate::scenes::PREPOSITIONS },
-                                "object": { "type": "string", "description": "The thing it is placed by: its Spanish exactly as in things, e.g. \"stół\"" },
-                                "phrase": { "type": "string", "description": "The words of pl that say where, exactly as written there, e.g. \"pod stołem\"" },
-                                "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 phrases for a clearly different place, correctly inflected, e.g. [\"na stole\", \"obok stołu\"] — never one that could also be true (not \"nad\" for \"na\")" }
+                                "object": { "type": "string", "description": "The thing it is placed by: its Spanish exactly as in things, e.g. \"mesa\"" },
+                                "phrase": { "type": "string", "description": "The words of pl that say where, exactly as written there, e.g. \"debajo de la mesa\"" },
+                                "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 phrases for a clearly different place, written out in full, e.g. [\"sobre la mesa\", \"al lado de la mesa\"] — never one that could also be true (not \"encima de\" for \"sobre\")" }
                             },
                             "required": ["pl", "en", "subject", "preposition", "object", "phrase", "wrong"]
                         }
@@ -764,7 +769,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                         "items": {
                             "type": "object",
                             "properties": {
-                                "name": { "type": "string", "description": "As written in the story, e.g. \"Ola\"" },
+                                "name": { "type": "string", "description": "As written in the story, e.g. \"Lucía\"" },
                                 "look": { "type": "string", "description": "How they look, in English, short and concrete: \"a girl of about ten with a red raincoat and two dark plaits\"" },
                                 "gender": { "type": "string", "enum": ["f", "m"], "description": "The voice their lines are read in." }
                             },
@@ -796,7 +801,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                                     "type": "object",
                                     "description": "Asked after this panel: who, what or where.",
                                     "properties": {
-                                        "prompt": { "type": "string", "description": "e.g. \"Who is looking for the dog?\" or \"Gdzie śpi Burek?\"" },
+                                        "prompt": { "type": "string", "description": "e.g. \"Who is looking for the dog?\" or \"¿Dónde duerme Toby?\"" },
                                         "answer": { "type": "string" },
                                         "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 wrong answers, as long as the right one" }
                                     },

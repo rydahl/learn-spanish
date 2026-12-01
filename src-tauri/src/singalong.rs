@@ -6,7 +6,7 @@
 //! course the song is filed in (its listening lesson's), the words the song
 //! was written from (its origin: "Spanish = English"), and every word the
 //! learner has — matched to the sung forms. Spanish words change their
-//! endings ("kawę" is "kawa"), so a sung form also matches a word that
+//! endings ("cafés" is "café"), so a sung form also matches a word that
 //! shares all but its last letters (see [`same_word`]); the screen then
 //! shows the dictionary form with the meaning. Nothing is asked of a model
 //! and nothing is written: a word with no meaning offers the tutor instead.
@@ -48,7 +48,7 @@ pub fn form_of(token: &str) -> String {
 
 /// Whether a sung form is a form of a dictionary word: the same, or sharing
 /// all but the ending — at least three letters, and no more than the last
-/// letter of the shorter left over ("kawę" / "kawa", "mlekiem" / "mleko").
+/// letter of the shorter left over ("cafés" / "café", "galletas" / "galleta").
 pub fn same_word(form: &str, base: &str) -> bool {
     let (f, b): (Vec<char>, Vec<char>) = (form.chars().collect(), base.to_lowercase().chars().collect());
     if f == b {

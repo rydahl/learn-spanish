@@ -1,7 +1,9 @@
 # Español
 
-A Spanish learning app for English speakers. Everything is a small lesson —
-a quick drill, or a conversation with an examiner — filed in courses: the
+A European Spanish (Castilian, as spoken in Spain) learning app for English
+speakers. It began as Polski, an app for Polish, and keeps its design.
+
+Everything is a small lesson — a quick drill, or a conversation with an examiner — filed in courses: the
 small First steps demo, and courses on any theme you like, built for you by
 the tutor.
 
@@ -31,12 +33,13 @@ follow them. Code that meets a requirement says which, in a comment above it
 (`// Spec: MAST-7`), and so does a test that proves one.
 `bun run build` checks the spec (`bun run check:spec` alone).
 
-Dansk ([learn-danish](https://github.com/madsbuch/learn-danish)) has the same spec, item for
+Polski ([learn-polish](https://github.com/madsbuch/learn-polish)) and Dansk
+([learn-danish](https://github.com/madsbuch/learn-danish)) have the same spec, item for
 item and id for id; a requirement added or changed here is ported there.
 
 ## What's in it
 
-The app starts with one small **First steps / Pierwsze kroki** demo course
+The app starts with one small **First steps / Primeros pasos** demo course
 with a lesson of every type: a dialogue, words, typing, memory cards,
 pictures, a scene, sentences, gaps, a story, a study lesson, a listening
 lesson and a writing lesson, on saying hello and introducing yourself. The
@@ -165,7 +168,7 @@ SM-2 style scheduler (`src-tauri/src/srs.rs`) still tracks every word and
 sentence, so exercise difficulty follows each item's history: brand-new items
 are introduced on a card, then drilled with multiple choice; once an item has
 survived a few correct reps you have to type it from memory. Typing is forgiving
-about diacritics and case — `czesc` counts as `cześć`.
+about accents and case — `cancion` counts as `canción`.
 
 ### Wikipedia sources
 
@@ -408,10 +411,11 @@ line by line. Audio comes from whichever of these is available:
    do not sound like the same person. Both voices are chosen in Settings from
    Gemini's thirty, each with a preview button that speaks a Spanish sentence.
 
-   Not every TTS model speaks Spanish at all: `hexgrad/kokoro-82m` renders
-   *"Dzień dobry! Uczę się języka polskiego."* as *"Design dobry. Ach so,
-   Jesika polskiego."* Gemini and `x-ai/grok-voice-tts-1.0` both come back
-   verbatim, which is why Gemini is the one that is pinned.
+   Not every TTS model speaks every language well (when this app taught
+   Polish, `hexgrad/kokoro-82m` mangled a simple greeting); Gemini and
+   `x-ai/grok-voice-tts-1.0` both came back verbatim, which is why Gemini is
+   the one that is pinned. Its Spanish prompt asks for Castilian
+   pronunciation, as spoken in Spain.
 2. **The platform's own engine**, when the webview has one. Free and instant,
    but Android's WebView does not implement `speechSynthesis` at all, and macOS
    needs a Spanish system voice installed (System Settings → Accessibility →

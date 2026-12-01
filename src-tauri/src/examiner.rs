@@ -94,8 +94,8 @@ How to run the conversation:
   then ask the next question in the same message.
 - The last answer gets its feedback too: write that line in your message, then call \
   finish_assessment in the same message (and put the same line in its last_feedback).
-- Accept Spanish written without diacritics (\"czesc\" for \"cześć\"); mention the correct \
-  spelling but don't count it as wrong.
+- Accept Spanish written without its accents, ñ or ¿ ¡ (\"cancion\" for \"canción\"); mention \
+  the correct spelling but don't count it as wrong.
 - Cover every objective. Vary the questions: fill in a form, translate a short sentence, \
   pick the right option, explain a rule, use it in a new sentence.
 - Don't reveal answers to questions you have not asked yet. Keep messages short.
@@ -207,8 +207,8 @@ How to play it:
 {support}
 - You understand only Spanish. If the learner writes in English or any other language — even a \
   single word of it in place of Spanish — you don't understand that part: say so in Spanish, \
-  in character (\"Przepraszam, nie rozumiem…\", \"Co to znaczy?\") and wait for Spanish. \
-  Spanish without diacritics (\"czesc\") is fine; so are small mistakes when the meaning is clear.
+  in character (\"Perdona, no te entiendo…\", \"¿Qué significa eso?\") and wait for Spanish. \
+  Spanish without accents (\"cancion\") is fine; so are small mistakes when the meaning is clear.
 - When the meaning is unclear, ask in Spanish what they mean, as a real person would. Don't \
   correct their mistakes in the conversation.
 - Steer the conversation so the learner gets the chance to reach every goal — ask the \
@@ -743,10 +743,10 @@ pub async fn lesson_add_players(db: State<'_, Db>, lesson_id: LessonId) -> Resul
     }
     let prompt = format!(
         "Below is a Spanish lesson in markdown. Wrap every Spanish word, phrase or example sentence in \
-         [[say: …]] — for example **Poproszę bułkę.** becomes **[[say: Poproszę bułkę.]]** — so the \
+         [[say: …]] — for example **¿Me pone un café?** becomes **[[say: ¿Me pone un café?]]** — so the \
          learner can hear it. Change nothing else at all: not one character of the text, the \
          English, the markdown or the line breaks. Leave English, single letters and word endings \
-         (like -ę) untagged, and never tag inside a table header. Reply with only the lesson.\n\n{content}"
+         (like -ción) untagged, and never tag inside a table header. Reply with only the lesson.\n\n{content}"
     );
     let reply = crate::ai::complete_with(&key, &model, &[Wire::user(prompt)], 0.0, 8000).await?;
     let tagged = reply.text.trim().trim_start_matches("```markdown").trim_start_matches("```").trim_end_matches("```").trim().to_string();

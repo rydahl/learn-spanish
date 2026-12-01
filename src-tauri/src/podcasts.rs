@@ -298,24 +298,24 @@ fn format_rules(format: &str) -> &'static str {
 const WRITER_RULES: &str = r#"You write short learning podcasts that teach Spanish to an adult who speaks English. Every sentence is written as a pair: the Spanish, and the same meaning in English. How the pairs are heard depends on the format below. The learner listens, often more than once, without reading.
 
 Rules:
-- The Spanish must be natural, grammatical, correct Spanish with correct diacritics (ą ć ę ł ń ó ś ź ż) — what a Pole would say, not a word-for-word translation. The English must say the same thing, so the pair teaches.
+- The Spanish must be natural, grammatical, correct Spanish as it is spoken in Spain — vosotros, Spain's words, the present perfect for today's past — with its accents, ñ, and ¿ ¡ — what someone from Madrid would say, not a word-for-word translation. The English must say the same thing, so the pair teaches.
 - Split the episode into 3–6 parts, each with its own small focus. The first part opens the subject; the last part sums it up in a few of the most useful sentences again.
 - Work in the learner's words where they fit naturally.
-- Names stay as they are; use the Spanish form of a name when Poles use one (Kraków, Niemcy, Londyn).
+- Names stay as they are; use the Spanish form of a name when Spaniards use one (Londres, Alemania, Nueva York).
 - The title is in English; titlePl is the same title in Spanish; about is one English sentence saying what the episode is about.
 - "speaker" names who says a line: someone from "cast", or "" for the narrator. Who talks is given below.
 - "how" (optional) is how a line is said, in one to three English words — "surprised", "laughing", "whispering", "proudly". Use it where the feeling matters; leave it out for most lines.
 
 Reply with ONLY a JSON object, no prose, in exactly this shape:
 {
-  "title": "The salt mine under the town",
-  "titlePl": "Kopalnia soli pod miastem",
-  "about": "How the Wieliczka Salt Mine was dug, and what is inside it today.",
-  "cast": [{"name": "Kasia", "gender": "f", "character": "curious"}, {"name": "Marek", "gender": "m", "character": "knowledgeable"}],
+  "title": "The palace on the hill",
+  "titlePl": "El palacio de la colina",
+  "about": "How the Alhambra in Granada was built, and what is inside it today.",
+  "cast": [{"name": "Lucía", "gender": "f", "character": "curious"}, {"name": "Javier", "gender": "m", "character": "knowledgeable"}],
   "parts": [
     {"lines": [
-      {"speaker": "Kasia", "en": "Have you been down the mine?", "pl": "Byłeś w kopalni?"},
-      {"speaker": "Marek", "how": "laughing", "en": "Many times!", "pl": "Wiele razy!"}
+      {"speaker": "Lucía", "en": "Have you been to the Alhambra?", "pl": "¿Has estado en la Alhambra?"},
+      {"speaker": "Javier", "how": "laughing", "en": "Many times!", "pl": "¡Muchas veces!"}
     ]}
   ]
 }"#;
@@ -480,7 +480,7 @@ fn news_reading(stories: &[Vec<news::Headline>], background: &[wiki::Article], d
     let mut out = format!(
         "\nThis is a NEWS episode for {date}. Open with the date (in the Spanish too). Tell only what \
          the headlines and summaries below say: add no details, numbers, names or quotes they do not \
-         contain, and say where a story comes from (\"according to PAP\", \"według PAP\"). Explain \
+         contain, and say where a story comes from (\"according to EFE\", \"según EFE\"). Explain \
          background only from the Wikipedia articles given, and only where it helps. One part per \
          story, with a short opening and a short goodbye.\n"
     );
@@ -1113,7 +1113,7 @@ async fn render(app: &AppHandle, song_id: SongId) -> Result<()> {
     // Its page lists them now, in the reader.
     songs::notify(app, song_id);
 
-    let polish = if audio.slow { Delivery::PolishSlow } else { Delivery::Spanish };
+    let polish = if audio.slow { Delivery::SpanishSlow } else { Delivery::Spanish };
     let mut jobs = Vec::new();
     for section in &song.sections {
         for line in &section.lines {
