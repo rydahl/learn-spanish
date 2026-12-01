@@ -1,8 +1,8 @@
 //! Dictation: the app says a sentence, the learner writes what they heard.
 //!
 //! Checking is as forgiving as typing a word (practice::normalize): case,
-//! punctuation and spacing never count, and Polish letters typed without
-//! their marks ("prosze" for "proszę") are accepted — but pointed out, word
+//! punctuation and spacing never count, and accents typed without
+//! their marks ("cancion" for "canción") are accepted — but pointed out, word
 //! by word, so the learner sees which letters they missed. The answer comes
 //! back as a word-by-word comparison: right words, wrong ones with the right
 //! form, words left out, and words that were not said.
@@ -21,12 +21,12 @@ pub struct DiffWord {
     pub expected: String,
     /// What was typed in its place; empty for a word left out.
     pub given: String,
-    /// right | accents (right, but its Polish letters were left off or
+    /// right | accents (right, but its accents were left off or
     /// wrong: accepted, and shown) | wrong | missing | extra
     pub status: String,
 }
 
-/// A dictation checked: right when every word was heard (Polish letters
+/// A dictation checked: right when every word was heard (accents
 /// forgiven), with the comparison to show.
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -103,7 +103,7 @@ pub const NEARLY_WORDS: usize = 3;
 
 /// A sentence written (or said) all but one word right: of a sentence of
 /// three words or more, exactly one word wrong, left out or added — the
-/// rest right (Polish letters forgiven). Wrong, but nearly there: it counts
+/// rest right (accents forgiven). Wrong, but nearly there: it counts
 /// as almost (half XP, half a point; practice.rs).
 pub fn nearly(words: &[DiffWord]) -> bool {
     let said = words.iter().filter(|w| !w.expected.is_empty()).count();
@@ -179,53 +179,57 @@ mod tests {
     }
 
     #[test]
-    fn case_punctuation_and_polish_letters_are_forgiven_but_shown() {
-        let checked = check("Poproszę kawę z mlekiem.", "poprosze kawę, z MLEKIEM");
+    fn case_punctuation_and_accents_are_forgiven_but_shown() {
+        let checked = check("¿Me pone un café con leche?", "me pone un cafe, con LECHE");
         assert!(checked.correct);
         assert_eq!(
             statuses(&checked),
-            [("Poproszę", "poprosze", "accents"), ("kawę", "kawę", "right"), ("z", "z", "right"), ("mlekiem", "MLEKIEM", "right")]
+            [("Me", "me", "right"), ("pone", "pone", "right"), ("un", "un", "right"), ("café", "cafe", "accents"), ("con", "con", "right"), ("leche", "LECHE", "right")]
         );
-        // A wrong Polish letter is a letter to point out, not a wrong word.
-        assert_eq!(check("Mam kota.", "Mam kotą").words[1].status, "accents");
+        // A wrong accent is a letter to point out, not a wrong word.
+        assert_eq!(check("Tengo un gato.", "Tengo un gató").words[2].status, "accents");
     }
 
     #[test]
     fn a_word_left_out_does_not_make_the_rest_wrong() {
-        let checked = check("Gdzie jest dworzec?", "gdzie dworzec");
+        let checked = check("¿Dónde está la estación?", "donde la estacion");
         assert!(!checked.correct);
-        assert_eq!(statuses(&checked), [("Gdzie", "gdzie", "right"), ("jest", "", "missing"), ("dworzec", "dworzec", "right")]);
+        assert_eq!(
+            statuses(&checked),
+            [("Dónde", "donde", "accents"), ("está", "", "missing"), ("la", "la", "right"), ("estación", "estacion", "accents")]
+        );
     }
 
     #[test]
     fn a_wrong_word_shows_the_right_one_and_extras_are_marked() {
-        let checked = check("Kupuję chleb w piekarni.", "kupuje chleba w w piekarni");
+        let checked = check("Compro pan en la panadería.", "compro panes en en la panaderia");
         assert!(!checked.correct);
         assert_eq!(
             statuses(&checked),
             [
-                ("Kupuję", "kupuje", "accents"),
-                ("chleb", "chleba", "wrong"),
-                ("w", "w", "right"),
-                ("", "w", "extra"),
-                ("piekarni", "piekarni", "right"),
+                ("Compro", "compro", "right"),
+                ("pan", "panes", "wrong"),
+                ("en", "en", "right"),
+                ("", "en", "extra"),
+                ("la", "la", "right"),
+                ("panadería", "panaderia", "accents"),
             ]
         );
     }
 
     #[test]
     fn a_misspelt_word_goes_against_the_word_it_was_meant_for() {
-        let checked = check("Poproszę kawę z mlekiem.", "poprosze kawe mlekem");
+        let checked = check("Quiero un café con leche.", "quiero un cafe leshe");
         assert_eq!(
-            statuses(&checked)[2..],
-            [("z", "", "missing"), ("mlekiem", "mlekem", "wrong")]
+            statuses(&checked)[3..],
+            [("con", "", "missing"), ("leche", "leshe", "wrong")]
         );
-        assert!(likeness("mlekiem", "mlekem") > likeness("z", "mlekem"));
+        assert!(likeness("leche", "leshe") > likeness("con", "leshe"));
     }
 
     #[test]
     fn nothing_typed_is_every_word_missing() {
-        let checked = check("Nie rozumiem — przepraszam.", "  ");
+        let checked = check("No entiendo — perdone.", "  ");
         assert!(!checked.correct);
         assert_eq!(checked.words.len(), 3, "the dash is not a word");
         assert!(checked.words.iter().all(|w| w.status == "missing"));
@@ -233,10 +237,10 @@ mod tests {
 
     #[test]
     fn one_word_off_a_longer_sentence_is_nearly() {
-        assert!(nearly(&check("Poproszę kawę z mlekiem.", "poprosze kawe z mlekem").words), "one word wrong");
-        assert!(nearly(&check("Poproszę kawę z mlekiem.", "poprosze kawe mlekiem").words), "one word left out");
-        assert!(!nearly(&check("Mam psa.", "mam duzego psa").words), "too short to be nearly");
-        assert!(!nearly(&check("Poproszę kawę z mlekiem.", "poprosze herbate mlekem").words), "two off");
-        assert!(!nearly(&check("Poproszę kawę z mlekiem.", "poprosze kawe z mlekiem").words), "all right is not nearly");
+        assert!(nearly(&check("Quiero un café con leche.", "quiero un cafe con leshe").words), "one word wrong");
+        assert!(nearly(&check("Quiero un café con leche.", "quiero un cafe leche").words), "one word left out");
+        assert!(!nearly(&check("Tengo perro.", "tengo gran perro").words), "too short to be nearly");
+        assert!(!nearly(&check("Quiero un café con leche.", "quiero un te con leshe").words), "two off");
+        assert!(!nearly(&check("Quiero un café con leche.", "quiero un cafe con leche").words), "all right is not nearly");
     }
 }

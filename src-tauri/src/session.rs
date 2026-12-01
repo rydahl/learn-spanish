@@ -16,7 +16,7 @@ use crate::ids::*;
 /// "What comes next?" cards in a dialogue lesson; a dictation of one more
 /// line follows them.
 pub(crate) const DIALOGUE_GAPS: usize = 2;
-/// Cards in the memory game: this many Polish/English pairs.
+/// Cards in the memory game: this many Spanish/English pairs.
 pub(crate) const MEMORY_PAIRS: usize = 6;
 /// The fewest pairs a memory game or round is played with.
 pub(crate) const MEMORY_PAIRS_MIN: usize = 4;
@@ -929,7 +929,7 @@ fn short_gloss(meaning: &str) -> String {
     meaning.split([',', ';']).next().unwrap_or(meaning).trim().to_string()
 }
 
-/// Up to `count` Polish/English pairs from `words`, in their order, no two
+/// Up to `count` Spanish/English pairs from `words`, in their order, no two
 /// alike on either side — two cards that read the same would make a
 /// matching game unwinnable. `pictures`: a pictured word brings its picture
 /// for its second card (in place of the English), no picture twice.
@@ -951,7 +951,7 @@ pub(crate) fn pick_pairs(words: &[&WordRow], count: usize, pictures: bool) -> Ve
     pairs
 }
 
-/// Face-down cards: find each Polish word's English partner.
+/// Face-down cards: find each Spanish word's English partner.
 pub(crate) fn memory_game(words: &[&WordRow], key: String, item_id: LessonId, rng: &mut impl rand::Rng) -> Option<Exercise> {
     let mut pool: Vec<&WordRow> = words.to_vec();
     pool.shuffle(rng);

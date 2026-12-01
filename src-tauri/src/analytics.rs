@@ -154,7 +154,7 @@ impl Titles {
         Ok(Titles { words, sentences, lessons })
     }
 
-    /// The item's Polish and English, or the lesson's title for a card
+    /// The item's Spanish and English, or the lesson's title for a card
     /// about a whole lesson; what was expected when it is gone.
     fn of(&self, row: &Row) -> (String, String) {
         if let Some(w) = self.words.get(&row.item_id) {
@@ -201,7 +201,7 @@ pub struct AttemptView {
     pub exercise_label: String,
     pub item_kind: String,
     pub item_id: String,
-    /// The item's Polish (or what was expected, when it is gone).
+    /// The item's Spanish (or what was expected, when it is gone).
     pub item: String,
     pub lesson_id: Option<LessonId>,
     pub correct: bool,
@@ -220,7 +220,7 @@ pub struct AttemptView {
 pub fn exercise_label(kind: &str) -> String {
     match kind {
         "recognise" => "Pick the meaning",
-        "produce" => "Pick the Polish",
+        "produce" => "Pick the Spanish",
         "type" => "Write it",
         "wordOrder" => "Build the sentence",
         "wordOrderTwo" => "Build it, two endings",
@@ -274,7 +274,7 @@ pub(crate) fn view(row: &Row, titles: &Titles, with_words: bool) -> AttemptView 
     }
 }
 
-/// Mistakes by class, most first. A right answer with its Polish letters
+/// Mistakes by class, most first. A right answer with its accents
 /// forgiven is not counted: it was right.
 pub fn class_counts<'a>(rows: impl Iterator<Item = &'a Row>) -> Vec<ClassCount> {
     let mut counts: BTreeMap<&str, i64> = BTreeMap::new();
@@ -409,7 +409,7 @@ pub struct Overview {
     /// Minutes practised (the day log's, over the period).
     pub minutes: i64,
     pub mistakes: Vec<ClassCount>,
-    /// Right answers whose Polish letters were forgiven.
+    /// Right answers whose accents were forgiven.
     pub letters_forgiven: i64,
     pub daily: Vec<DayPoint>,
     /// The same length of time just before, for the trend (none for "all").
@@ -854,7 +854,7 @@ pub fn met_word(conn: &mut Conn, word_id: WordId) -> Result<MetWordDetail> {
         Some(w) => w,
         None => MetWord { id: word_id, pl: info.pl.clone(), en: info.en.clone(), pos: info.pos.clone(), courses: vec![], strength: Strength::New, attempts: 0, wrong: 0, score: 0.0, last_at: None, image: info.image },
     };
-    // Every lesson that teaches the same word (the same Polish), where it
+    // Every lesson that teaches the same word (the same Spanish), where it
     // is met.
     let mut lessons: Vec<Ref<LessonId>> = Vec::new();
     for other in titles.words.values().filter(|w| w.pl.to_lowercase() == info.pl.to_lowercase()) {

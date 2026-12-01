@@ -299,7 +299,7 @@ export function Music({
       info={
         <>
           <p>
-            Short lines in English, then straight into Polish — and a Polish chorus that gets stuck in your head. Play
+            Short lines in English, then straight into Spanish — and a Spanish chorus that gets stuck in your head. Play
             them on repeat.
           </p>
           <p>
@@ -308,7 +308,7 @@ export function Music({
           </p>
           <p>
             Or make a <b>podcast</b>: a short spoken episode on a subject you like, written from a Wikipedia article.
-            Every sentence is said in English, then in Polish.
+            Every sentence is said in English, then in Spanish.
           </p>
         </>
       }

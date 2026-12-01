@@ -37,7 +37,7 @@ const GAMES: { kind: QuickGameKind; title: string; icon: string; blurb: string }
   { kind: "match", title: "Match pairs", icon: "🔗", blurb: "Eight pairs against the clock" },
   { kind: "flip", title: "Flip and match", icon: "🃏", blurb: "Memory cards: a word and its picture" },
   { kind: "dictation", title: "Dictation", icon: "✍️", blurb: "Write down five sentences you hear" },
-  { kind: "sounds", title: "Sound pairs", icon: "👂", blurb: "Proszę or prosię? Tell them apart" },
+  { kind: "sounds", title: "Sound pairs", icon: "👂", blurb: "Pero or perro? Tell them apart" },
   { kind: "say", title: "Say it", icon: "🎙️", blurb: "Say five sentences you've met out loud" },
 ];
 
@@ -362,7 +362,7 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 /**
- * Match pairs: the Polish words on the left, their meanings on the right,
+ * Match pairs: the Spanish words on the left, their meanings on the right,
  * each column shuffled. Tap one of each; a pair stays matched, anything else
  * shakes and counts as a slip.
  */
@@ -421,7 +421,7 @@ function MatchPairs({
 
   return (
     <>
-      <Text variant="eyebrow">Tap a Polish word, then its meaning</Text>
+      <Text variant="eyebrow">Tap a Spanish word, then its meaning</Text>
       <div className="match-grid">
         <div className="match-column">
           {left.map((pair) => (

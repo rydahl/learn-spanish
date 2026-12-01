@@ -84,7 +84,7 @@ export function PictureCard({ exercise, fill = false }: { exercise: Exercise; fi
 /** The box a typed answer goes in. Enter checks, or moves on once checked. */
 export function TypedField({ typed, setTyped, isChecked, inputRef, onEnter }: ExerciseProps) {
   return (
-    <Field label="Your answer" hint={'Polish letters are optional — "czesc" counts as "cześć".'}>
+    <Field label="Your answer" hint={'Accents are optional — "cancion" counts as "canción".'}>
       <input
         ref={inputRef}
         value={typed}

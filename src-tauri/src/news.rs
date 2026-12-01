@@ -1,5 +1,5 @@
-//! Today's news in Polish, for news podcasts: the latest stories from the
-//! RSS feeds of Polish news outlets, and each chosen story's own short
+//! Today's news in Spanish, for news podcasts: the latest stories from the
+//! RSS feeds of Spanish news outlets, and each chosen story's own short
 //! summary.
 //!
 //! A feed gives a headline, a link, when it was published, usually a picture,
@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use crate::error::{Error, Result};
 
 /// The country, as episodes name it.
-pub const PLACE: &str = "Poland";
+pub const PLACE: &str = "Spain";
 
 /// The feeds read, as (outlet, address). Several sections of one outlet
 /// give a broader mix; the same story in two of them is told once. A feed

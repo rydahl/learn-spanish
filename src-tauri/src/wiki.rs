@@ -1,6 +1,6 @@
 //! Wikipedia as the source of study lessons — culture especially: a lesson
-//! on Kraków is written from the Kraków article, the article is kept with
-//! the lesson (readable in the app, offline, in English and in Polish), and
+//! on Madrid is written from the Madrid article, the article is kept with
+//! the lesson (readable in the app, offline, in English and in Spanish), and
 //! every three months the lesson is checked against the article again.
 //!
 //! Wikipedia's APIs need no key. Articles are CC BY-SA: the reader shows
@@ -16,6 +16,10 @@ use crate::files;
 use crate::schema::{lessons, songs, wiki_sources};
 #[allow(unused_imports)]
 use crate::ids::*;
+
+/// The Wikipedia of the language learnt: its articles are offered beside the
+/// source's own.
+const LEARNT: &str = "es";
 
 /// How often a lesson's lesson is compared with its sources again.
 // Spec: WIKI-5
@@ -36,7 +40,7 @@ pub struct Article {
     /// The whole article, as markdown.
     pub content: String,
     pub thumbnail: Option<String>,
-    /// The same article's title on Polish Wikipedia.
+    /// The same article's title on Spanish Wikipedia.
     pub polish_title: Option<String>,
     /// The article as Wikipedia lays it out (HTML), for the reader; fetched
     /// only by `fetch_with_layout`.
@@ -242,7 +246,7 @@ pub fn lead(markdown: &str) -> String {
 }
 
 /// Fetches an article: its text, revision, address, picture, and the
-/// title of its Polish version.
+/// title of its Spanish version.
 pub async fn fetch(lang: &str, title: &str) -> Result<Article> {
     let body: PagesBody = get(
         lang,
@@ -256,7 +260,7 @@ pub async fn fetch(lang: &str, title: &str) -> Result<Article> {
             ("rvprop", "ids"),
             ("piprop", "thumbnail"),
             ("pithumbsize", "640"),
-            ("lllang", "pl"),
+            ("lllang", LEARNT),
             ("inprop", "url"),
         ],
     )
@@ -351,7 +355,7 @@ pub struct Source {
     pub url: String,
     pub summary: String,
     pub image_file_id: Option<FileId>,
-    /// Polish Wikipedia has it too.
+    /// Spanish Wikipedia has it too.
     pub polish_title: Option<String>,
     pub checked_at: i64,
 }
@@ -395,7 +399,7 @@ pub fn sources_of_song(conn: &mut Conn, song_id: SongId) -> Result<Vec<Source>> 
 }
 
 /// Stores an article as a source of a study lesson (replacing an earlier
-/// copy of the same article), with its Polish version's text and its picture.
+/// copy of the same article), with its Spanish version's text and its picture.
 pub fn store(
     conn: &mut Conn,
     lesson_id: LessonId,
@@ -510,13 +514,13 @@ pub async fn attach(db: &Db, lesson_id: LessonId, lang: &str, title: &str) -> Re
     attach_to(db, Owner::Lesson(lesson_id), lang, title).await
 }
 
-/// Fetches an article with its layout, its Polish version and its picture,
+/// Fetches an article with its layout, its Spanish version and its picture,
 /// and keeps it as a lesson's or an episode's source.
 pub async fn attach_to(db: &Db, owner: Owner, lang: &str, title: &str) -> Result<Source> {
     let article = fetch_with_layout(lang, title).await?;
-    // Reading practice: the Polish version, when there is one.
+    // Reading practice: the Spanish version, when there is one.
     let polish = match (&article.polish_title, lang) {
-        (Some(pl), l) if l != "pl" => fetch_with_layout("pl", pl).await.ok(),
+        (Some(pl), l) if l != LEARNT => fetch_with_layout(LEARNT, pl).await.ok(),
         _ => None,
     };
     let picture = match &article.thumbnail {
@@ -669,7 +673,7 @@ pub async fn fact_check(db: &Db, lesson_id: LessonId, force: bool) -> Result<Fac
         changed = true;
         let article = fetch_with_layout(lang, article_title).await?;
         let polish = match (&article.polish_title, lang.as_str()) {
-            (Some(pl), l) if l != "pl" => fetch_with_layout("pl", pl).await.ok(),
+            (Some(pl), l) if l != LEARNT => fetch_with_layout(LEARNT, pl).await.ok(),
             _ => None,
         };
         store(&mut db.lock(), lesson_id, &article, polish.as_ref(), None)?;
@@ -708,14 +712,14 @@ async fn correct_lesson(db: &Db, lesson_id: LessonId) -> Result<Option<String>> 
     }
     let messages = vec![
         crate::ai::Wire::system(
-            "You keep a short lesson in a Polish-learning app accurate against its sources. You \
+            "You keep a short lesson in a Spanish-learning app accurate against its sources. You \
              answer with JSON only.",
         ),
         crate::ai::Wire::user(format!(
             "The lesson:\n{content}\n\nWhat the learner should be able to do: {objectives}\n\n\
              The sources, as they read today:\n{reading}\n\n\
              Is anything in the lesson now wrong or out of date according to the sources — a figure, \
-             a name, an officeholder, a date? Wording, style, the Polish teaching, and things the \
+             a name, an officeholder, a date? Wording, style, the Spanish teaching, and things the \
              sources do not mention are fine: do not touch those.\n\
              Answer {{\"outdated\": false}}, or {{\"outdated\": true, \"changes\": \"one or two \
              sentences: what was out of date and what it is now\", \"lesson\": \"the whole lesson, \
@@ -773,7 +777,7 @@ pub async fn lesson_sources(db: State<'_, Db>, lesson_id: LessonId) -> Result<Ve
     sources_of(&mut db.lock(), lesson_id)
 }
 
-/// One source's article for the reader, in its own language or in Polish.
+/// One source's article for the reader, in its own language or in Spanish.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ArticleView {
@@ -808,7 +812,7 @@ pub async fn source_article(db: State<'_, Db>, source_id: SourceId, polish: bool
     let (lang, title, url, content, html, pl_title, pl_url, pl_content, pl_html) = row;
     let (mut view, in_polish) = match (polish, pl_title, pl_url, pl_content) {
         (true, Some(title), Some(url), Some(content)) => {
-            (ArticleView { lang: "pl".into(), title, url, content, html: pl_html }, true)
+            (ArticleView { lang: LEARNT.into(), title, url, content, html: pl_html }, true)
         }
         _ => (ArticleView { lang, title, url, content, html }, false),
     };

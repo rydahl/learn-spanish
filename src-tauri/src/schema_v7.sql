@@ -309,7 +309,7 @@ CREATE TABLE IF NOT EXISTS wiki_sources (
     summary       TEXT    NOT NULL,     -- the lead section
     content       TEXT    NOT NULL,     -- the whole article, as markdown
     image_file_id TEXT REFERENCES files(id) ON DELETE SET NULL,
-    pl_title      TEXT,                 -- the same article on Polish Wikipedia
+    pl_title      TEXT,                 -- the same article on Spanish Wikipedia
     pl_url        TEXT,
     pl_content    TEXT,
     html          TEXT,                 -- the article as Wikipedia lays it out, for the reader

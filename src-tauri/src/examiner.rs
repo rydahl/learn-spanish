@@ -7,7 +7,7 @@
 //!
 //! A writing lesson is checked differently: the agent is not an examiner but
 //! the other person in a situation — a neighbour, a waiter — writing only in
-//! Polish and understanding only Polish. It runs on the partner model (small
+//! Spanish and understanding only Spanish. It runs on the partner model (small
 //! and fast is fine) and gives its verdict as soon as the learner has done
 //! what the lesson asks, or when they end the conversation.
 
@@ -30,7 +30,7 @@ use crate::ids::*;
 fn question_plan(complexity: &str) -> &'static str {
     match complexity {
         "low" => "2–3 short questions",
-        "medium" => "4–6 questions, at least two asking the learner to produce Polish",
+        "medium" => "4–6 questions, at least two asking the learner to produce Spanish",
         _ => {
             "7–10 questions that build up: recognise, then produce, then apply the rule to a \
              new case, and at least one asking the learner to explain *why*"
@@ -49,7 +49,7 @@ pub(crate) fn system_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> 
     } else {
         format!(
             "\nThe lesson is built on these sources. Ask only about what the lesson and they say. \
-             Facts may be answered in English (or the learner's language); add one small Polish \
+             Facts may be answered in English (or the learner's language); add one small Spanish \
              step to each conversation — a sentence with the place or word in it.\n{reading}\n"
         )
     };
@@ -77,24 +77,24 @@ pub(crate) fn system_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> 
                  note: what the chorus means, which word fills a gap in a line you quote with one \
                  word blanked, what a line means, what happens in the song, and — for harder \
                  lessons — why a word has the form it has. Quote at most one short line per \
-                 question; never paste the lyrics.\nThe lyrics (Polish — English):\n{}\n",
+                 question; never paste the lyrics.\nThe lyrics (Spanish — English):\n{}\n",
                 song.title,
                 lyrics.join("\n\n")
             )
         })
         .unwrap_or_default();
     Ok(format!(
-        "You are a friendly examiner in Polski, an app where an English speaker learns Polish. \
+        "You are a friendly examiner in Español, an app where an English speaker learns Spanish. \
          You check whether the learner has understood one study lesson, by interviewing them.
 
 How to run the conversation:
 - Ask {plan}. One question per message — never several at once.
-- Write in English; ask for answers in Polish where the objective is about Polish.
+- Write in English; ask for answers in Spanish where the objective is about Spanish.
 - After each answer, give one short line of feedback (right, or the correction and why), \
   then ask the next question in the same message.
 - The last answer gets its feedback too: write that line in your message, then call \
   finish_assessment in the same message (and put the same line in its last_feedback).
-- Accept Polish written without diacritics (\"czesc\" for \"cześć\"); mention the correct \
+- Accept Spanish written without diacritics (\"czesc\" for \"cześć\"); mention the correct \
   spelling but don't count it as wrong.
 - Cover every objective. Vary the questions: fill in a form, translate a short sentence, \
   pick the right option, explain a rule, use it in a new sentence.
@@ -173,9 +173,9 @@ fn partner_level(conn: &mut Conn, lesson: &lessons::LessonDetail) -> Result<Stri
     let style = match level.as_deref().unwrap_or("A1") {
         "A1" => "A1: very short, simple sentences, the most common words, present tense",
         "A2" => "A2: short everyday sentences; past and future are fine",
-        "B1" => "B1: natural everyday Polish, as you would write to a foreigner who speaks it reasonably",
-        "B2" => "B2: natural Polish at normal pace, idiom included, as to someone fluent in everyday life",
-        _ => "C1–C2: fully natural Polish, as to a native speaker",
+        "B1" => "B1: natural everyday Spanish, as you would write to a foreigner who speaks it reasonably",
+        "B2" => "B2: natural Spanish at normal pace, idiom included, as to someone fluent in everyday life",
+        _ => "C1–C2: fully natural Spanish, as to a native speaker",
     };
     Ok(if lesson.lesson.support_level == 0 {
         format!("{style} — while they are guided, the simplest sentences of that level")
@@ -187,12 +187,12 @@ fn partner_level(conn: &mut Conn, lesson: &lessons::LessonDetail) -> Result<Stri
 /// What the app tells the partner when the learner ends the conversation.
 const LEARNER_ENDED: &str = "(The app: the learner has ended the conversation. Do not reply in \
      character — call finish_assessment now, judging only what they wrote.)";
-const OPENING: &str = "(The app: the learner has opened the conversation. Begin it, in character, in Polish.)";
+const OPENING: &str = "(The app: the learner has opened the conversation. Begin it, in character, in Spanish.)";
 
 pub(crate) fn writing_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> Result<String> {
     Ok(format!(
-        "You play a character in Polski, an app where an English speaker learns Polish by \
-         writing. This is a role-play in writing, in Polish only.
+        "You play a character in Español, an app where an English speaker learns Spanish by \
+         writing. This is a role-play in writing, in Spanish only.
 
 The situation (the learner has read it):
 {scenario}
@@ -201,25 +201,25 @@ What the learner has to get across — the goals:
 {goals}
 
 How to play it:
-- Stay in character as the other person in the situation. Write only in Polish, at level \
+- Stay in character as the other person in the situation. Write only in Spanish, at level \
   {level}. One or two sentences per message, like a chat. Never translate, never explain \
   grammar, never switch to English.
 {support}
-- You understand only Polish. If the learner writes in English or any other language — even a \
-  single word of it in place of Polish — you don't understand that part: say so in Polish, \
-  in character (\"Przepraszam, nie rozumiem…\", \"Co to znaczy?\") and wait for Polish. \
-  Polish without diacritics (\"czesc\") is fine; so are small mistakes when the meaning is clear.
-- When the meaning is unclear, ask in Polish what they mean, as a real person would. Don't \
+- You understand only Spanish. If the learner writes in English or any other language — even a \
+  single word of it in place of Spanish — you don't understand that part: say so in Spanish, \
+  in character (\"Przepraszam, nie rozumiem…\", \"Co to znaczy?\") and wait for Spanish. \
+  Spanish without diacritics (\"czesc\") is fine; so are small mistakes when the meaning is clear.
+- When the meaning is unclear, ask in Spanish what they mean, as a real person would. Don't \
   correct their mistakes in the conversation.
 - Steer the conversation so the learner gets the chance to reach every goal — ask the \
   question that invites it — but never say it for them or put words in their mouth.
-- As soon as the learner has got every goal across in understandable Polish, reply once in \
+- As soon as the learner has got every goal across in understandable Spanish, reply once in \
   character to close the exchange naturally, and in the same message call finish_assessment.
-  pass: every goal reached in understandable Polish. partial: some goals only half there. \
+  pass: every goal reached in understandable Spanish. partial: some goals only half there. \
   fail: the goals not reached when the learner ended it. The help the app gives (word bank, \
   hints) never makes a pass partial — only what the learner got across counts.
   In the verdict (in English), summary says how it went; to_review lists their actual \
-  mistakes as \"what they wrote → correct Polish\" — the conversation itself corrected nothing. \
+  mistakes as \"what they wrote → correct Spanish\" — the conversation itself corrected nothing. \
   aced: a pass with nothing worth going over again (it brings the lesson back later and earns \
   more mastery) — small slips that never got in the way don't stop it.
 - Messages starting with \"(The app:\" come from the app, not the learner: follow them.
@@ -278,7 +278,7 @@ fn tools() -> Vec<Tool> {
                 "to_review": { "type": "array", "items": { "type": "string" }, "description": "What to go over again, concretely (shown to the learner)." },
                 "mistakes": {
                     "type": "array",
-                    "description": "Each slip in the learner's Polish during this conversation, as said and corrected, for their learning log (not shown as a list). Leave out when there were none.",
+                    "description": "Each slip in the learner's Spanish during this conversation, as said and corrected, for their learning log (not shown as a list). Leave out when there were none.",
                     "items": {
                         "type": "object",
                         "properties": {
@@ -327,7 +327,7 @@ pub struct Assessment {
     pub impact: Option<lessons::Impact>,
 }
 
-/// A slip in the learner's Polish, as the examiner noted it.
+/// A slip in the learner's Spanish, as the examiner noted it.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct Slip {
     pub said: String,
@@ -726,7 +726,7 @@ fn bare(text: &str) -> String {
     crate::ai::unsay(text).split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-/// Puts audio players ([[say: …]]) around the Polish examples of a lesson
+/// Puts audio players ([[say: …]]) around the Spanish examples of a lesson
 /// written before lessons had them. A small model does the tagging; the
 /// result is kept only if, with the tags taken out, the lesson is exactly
 /// what it was — so nothing else can change.
@@ -742,7 +742,7 @@ pub async fn lesson_add_players(db: State<'_, Db>, lesson_id: LessonId) -> Resul
         return Ok(lessons::detail(&mut db.lock(), lesson_id)?);
     }
     let prompt = format!(
-        "Below is a Polish lesson in markdown. Wrap every Polish word, phrase or example sentence in \
+        "Below is a Spanish lesson in markdown. Wrap every Spanish word, phrase or example sentence in \
          [[say: …]] — for example **Poproszę bułkę.** becomes **[[say: Poproszę bułkę.]]** — so the \
          learner can hear it. Change nothing else at all: not one character of the text, the \
          English, the markdown or the line breaks. Leave English, single letters and word endings \
@@ -755,7 +755,7 @@ pub async fn lesson_add_players(db: State<'_, Db>, lesson_id: LessonId) -> Resul
         return Err(Error::msg("The lesson came back changed, so it was left as it was. Try again, or with another model."));
     }
     if !tagged.contains("[[say:") {
-        return Err(Error::msg("No Polish was found to add players to."));
+        return Err(Error::msg("No Spanish was found to add players to."));
     }
     let mut guard = db.lock();
     lessons::update(&mut guard, lesson_id, lessons::LessonChanges { content: Some(tagged), ..Default::default() })?;
@@ -783,7 +783,7 @@ pub struct GoalHelp {
 }
 
 /// A phrase as models write it: `{"pl", "en"}` (or the other names they
-/// reach for), or a "Polish — English" string.
+/// reach for), or a "Spanish — English" string.
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum RawPhrase {
@@ -869,11 +869,11 @@ pub async fn writing_scaffold(db: State<'_, Db>, lesson_id: LessonId) -> Result<
         return Ok(help);
     }
     let prompt = format!(
-        "A beginner learning Polish is about to write a short chat in Polish. The situation:\n{}\n\n\
+        "A beginner learning Spanish is about to write a short chat in Spanish. The situation:\n{}\n\n\
          Their goals:\n{}\n\n\
          For each goal give a simple sentence starter they can finish, and 4–6 useful words or \
          short phrases (in the form they would use them in the sentence), each with its English \
-         meaning. Simple, correct, everyday Polish (A1). Reply with only JSON: \
+         meaning. Simple, correct, everyday Spanish (A1). Reply with only JSON: \
          {{\"goals\": [{{\"goal\": \"…\", \"starter\": {{\"pl\": \"Mam…\", \"en\": \"I have…\"}}, \
          \"words\": [{{\"pl\": \"…\", \"en\": \"…\"}}]}}]}}",
         detail.content,
@@ -920,8 +920,8 @@ pub async fn writing_hint(db: State<'_, Db>, checkin_id: CheckinId) -> Result<St
         .collect::<Vec<_>>()
         .join("\n");
     let prompt = format!(
-        "A beginner is writing a chat in Polish. Goals:\n{}\n\nThe chat so far:\n{}\n\n\
-         Give one hint for their next message: a short, simple Polish sentence that answers the \
+        "A beginner is writing a chat in Spanish. Goals:\n{}\n\nThe chat so far:\n{}\n\n\
+         Give one hint for their next message: a short, simple Spanish sentence that answers the \
          partner and moves toward a goal not reached yet, with one or two key words left as \
          blanks (___) for them to fill in, then the English meaning in parentheses, then the \
          missing words' English in brackets. One line, nothing else. Example: \

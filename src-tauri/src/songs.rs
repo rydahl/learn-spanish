@@ -3,8 +3,8 @@
 //! replayed forever — kie.ai deletes generated files after 14 days.
 //!
 //! The song shape is the one that works for learning: verses pair a short
-//! English line with the same line in Polish, sung right after it, and the
-//! chorus is a single Polish sentence repeated until it sticks.
+//! English line with the same line in Spanish, sung right after it, and the
+//! chorus is a single Spanish sentence repeated until it sticks.
 
 
 use std::time::Duration;
@@ -50,7 +50,7 @@ fn unreachable(error: reqwest::Error) -> Error {
 // Types shared with the frontend
 // ---------------------------------------------------------------------------
 
-/// One phrase of a song: the English line and the Polish line sung after it.
+/// One phrase of a song: the English line and the Spanish line sung after it.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct SongLine {
@@ -76,7 +76,7 @@ pub struct SongSection {
 #[serde(default, rename_all = "camelCase")]
 pub struct SongDraft {
     pub title: String,
-    /// The hook: the one Polish sentence the song is built to plant.
+    /// The hook: the one Spanish sentence the song is built to plant.
     pub chorus_pl: String,
     pub chorus_en: String,
     /// Suno style prompt: genre, tempo, voice.
@@ -113,7 +113,7 @@ pub struct SongOrigin {
     /// Changes asked for while refining the draft, in order.
     pub revisions: Vec<String>,
     /// What a podcast was written from — its Wikipedia article, and the same
-    /// article in Polish when there is one — kept so it can be read later.
+    /// article in Spanish when there is one — kept so it can be read later.
     pub sources: Vec<Source>,
     /// The article's picture, used as the episode's cover.
     pub source_image: String,
@@ -152,7 +152,7 @@ pub struct SongOrigin {
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
 pub struct WriterInput {
-    /// "Polish = English", as given.
+    /// "Spanish = English", as given.
     pub words: Vec<String>,
     pub sentences: Vec<String>,
     /// Words the learner keeps forgetting.
@@ -245,7 +245,7 @@ pub struct TimedLine {
     pub text: String,
     /// "pl" or "en" when the line matches the song's lyrics, else "".
     pub lang: String,
-    /// For a Polish line, its English meaning.
+    /// For a Spanish line, its English meaning.
     pub gloss: Option<String>,
     /// Set on the first line of a section: "Verse 1", "Chorus".
     pub section: Option<String>,
@@ -336,7 +336,7 @@ fn section_label(kind: &str) -> &'static str {
 }
 
 /// Lyrics in the form Suno sings. Verses give each English line and then its
-/// Polish twin; the chorus is sung in Polish only, so the hook is pure Polish.
+/// Spanish twin; the chorus is sung in Spanish only, so the hook is pure Spanish.
 pub fn render_lyrics(draft: &SongDraft) -> String {
     let mut out = String::new();
     let mut verse = 0;
@@ -415,7 +415,7 @@ pub fn normalize_draft(mut draft: SongDraft) -> Result<SongDraft> {
     draft.sections.retain(|s| !s.lines.is_empty());
 
     if draft.chorus_pl.is_empty() {
-        // Fall back to the first Polish line of the first chorus.
+        // Fall back to the first Spanish line of the first chorus.
         draft.chorus_pl = draft
             .sections
             .iter()
@@ -475,20 +475,20 @@ fn read_draft(reply: &str) -> Result<SongDraft> {
 // Songwriter prompt
 // ---------------------------------------------------------------------------
 
-const SONGWRITER_RULES: &str = r#"You write songs that teach Polish to an adult who speaks English, at the level the brief gives (a beginner when it gives none). The learner will listen to each song many times, so it must be catchy, clear and correct.
+const SONGWRITER_RULES: &str = r#"You write songs that teach Spanish to an adult who speaks English, at the level the brief gives (a beginner when it gives none). The learner will listen to each song many times, so it must be catchy, clear and correct.
 
 How the songs work:
-- Verses are made of pairs: a short English line, then the same meaning in Polish. Both are sung, English first. 2–7 words per line.
-- The chorus is ONE Polish sentence (the hook) that the learner should get stuck in their head. It is sung only in Polish, usually 2–4 times. Give its English meaning.
+- Verses are made of pairs: a short English line, then the same meaning in Spanish. Both are sung, English first. 2–7 words per line.
+- The chorus is ONE Spanish sentence (the hook) that the learner should get stuck in their head. It is sung only in Spanish, usually 2–4 times. Give its English meaning.
 - Follow the structure and length given in the brief exactly; Suno sings as long as the lyrics are.
-- Polish must be natural, grammatical and use correct diacritics (ą ć ę ł ń ó ś ź ż). Write at the brief's level — never simpler than it asks: for a beginner, the present tense and everyday words; higher up, the grammar and vocabulary of that level.
+- Spanish must be natural, grammatical and use correct diacritics (ą ć ę ł ń ó ś ź ż). Write at the brief's level — never simpler than it asks: for a beginner, the present tense and everyday words; higher up, the grammar and vocabulary of that level.
 - Words the requirements name come first. The target words are extras to reuse where they fit; repeating a word across verses helps it stick.
 - style is a Suno style prompt under 200 characters: genre, tempo, mood, voice. Always include "clear vocals" and "clear diction". Never name real artists.
 
 Reply with ONLY a JSON object, no prose, in exactly this shape:
 {
   "title": "short title",
-  "chorusPl": "the Polish hook sentence",
+  "chorusPl": "the Spanish hook sentence",
   "chorusEn": "its English meaning",
   "style": "suno style prompt",
   "vocalGender": "f" | "m" | "",

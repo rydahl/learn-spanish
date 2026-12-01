@@ -594,7 +594,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS ai_costs_ref ON ai_costs(ref) WHERE ref IS NOT
 
 -- Wikipedia articles a study lesson is built on: its sources. The text is
 -- kept (offline reading, fact checks), with the revision it was read at;
--- a Polish version alongside when there is one. They go with their lesson.
+-- a Spanish version alongside when there is one. They go with their lesson.
 CREATE TABLE IF NOT EXISTS wiki_sources (
     id            INTEGER PRIMARY KEY,
     -- Whose source it is: a study lesson's or a podcast episode's.
@@ -609,7 +609,7 @@ CREATE TABLE IF NOT EXISTS wiki_sources (
     summary       TEXT    NOT NULL,     -- the lead section
     content       TEXT    NOT NULL,     -- the whole article, as markdown
     image_file_id INTEGER REFERENCES files(id) ON DELETE SET NULL,
-    pl_title      TEXT,                 -- the same article on Polish Wikipedia
+    pl_title      TEXT,                 -- the same article on Spanish Wikipedia
     pl_url        TEXT,
     pl_content    TEXT,
     html          TEXT,                 -- the article as Wikipedia lays it out, for the reader
@@ -1222,7 +1222,7 @@ pub(crate) fn table_exists(conn: &mut Conn, table: &str) -> Result<bool> {
 }
 
 /// Databases from before version 3 carried a Danish column on every item and
-/// made each Polish headword globally unique. Both go: the app teaches Polish
+/// made each Spanish headword globally unique. Both go: the app teaches Spanish
 /// from English only, and programmes may repeat a course word. The tables are
 /// rebuilt with their row ids intact, so review history survives.
 fn upgrade_to_english_only(conn: &mut Conn) -> Result<()> {
@@ -1291,7 +1291,7 @@ fn upgrade_to_english_only(conn: &mut Conn) -> Result<()> {
         DROP TABLE conversation_lines;
         ALTER TABLE conversation_lines_v3 RENAME TO conversation_lines;
 
-        -- The old per-topic chats were Polish role-play; the tutor is now an
+        -- The old per-topic chats were Spanish role-play; the tutor is now an
         -- assistant for the whole app and starts a fresh conversation.
         DROP TABLE IF EXISTS chat_messages;
         DELETE FROM settings WHERE key = 'source_language';

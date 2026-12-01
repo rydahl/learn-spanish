@@ -90,7 +90,7 @@ export function Grow({ children }: { children?: ReactNode }) {
 
 type TextVariant = "display" | "headline" | "title" | "lead" | "body" | "small" | "caption" | "eyebrow";
 
-/** Text on the type scale. `tone` dims it; `polish` marks Polish to learn. */
+/** Text on the type scale. `tone` dims it; `polish` marks Spanish to learn. */
 export function Text({
   variant = "body",
   tone,

@@ -18,7 +18,7 @@ export function KeyShare({ settings, onSettings }: { settings: Settings; onSetti
   const startScan = async () => {
     try {
       if (!(await cameraAllowed())) {
-        toast("Polski needs the camera to scan. Allow it in the app's settings.");
+        toast("Español needs the camera to scan. Allow it in the app's settings.");
         await openAppSettings().catch(() => undefined);
         return;
       }
@@ -45,7 +45,7 @@ export function KeyShare({ settings, onSettings }: { settings: Settings; onSetti
       info={
         <>
           <p>
-            Copy your API keys to another device without typing them: show the QR code here and scan it with Polski on
+            Copy your API keys to another device without typing them: show the QR code here and scan it with Español on
             the other device (Settings → Your data → Other devices → Scan).
           </p>
           <p>The QR code holds the keys themselves, so only show it to a device you own.</p>

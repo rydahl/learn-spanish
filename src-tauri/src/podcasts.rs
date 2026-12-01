@@ -1,5 +1,5 @@
 //! Learning podcasts: short spoken episodes that say every sentence first in
-//! English and then in Polish, the same pairing that makes the songs work.
+//! English and then in Spanish, the same pairing that makes the songs work.
 //!
 //! A writer drafts the script on a subject the learner cares about — from
 //! up to five Wikipedia articles, or as a short story with none; the speech model reads each sentence; the clips are
@@ -31,8 +31,8 @@ use crate::wiki;
 use crate::ids::*;
 
 /// The formats an episode can take, each a way of writing and reading it
-/// (see `format_of`). "pairs": each sentence in English, then in Polish.
-/// "immersion": only Polish is spoken, in simpler sentences; the English
+/// (see `format_of`). "pairs": each sentence in English, then in Spanish.
+/// "immersion": only Spanish is spoken, in simpler sentences; the English
 /// meaning is shown with each line but not said.
 pub const DEFAULT_FORMAT: &str = "pairs";
 
@@ -52,7 +52,7 @@ const LEAD_IN: f64 = 0.6;
 const BETWEEN_REPEATS: f64 = 1.0;
 /// Also the quiet at the very end.
 const AFTER_PAIR: f64 = 1.2;
-/// Between sentences when only Polish is heard.
+/// Between sentences when only Spanish is heard.
 const AFTER_SENTENCE: f64 = 0.8;
 const BETWEEN_PARTS: f64 = 2.0;
 
@@ -61,17 +61,17 @@ const BETWEEN_PARTS: f64 = 2.0;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
 pub struct PodcastAudio {
-    /// Seconds of silence after the English, before the Polish: time to say
+    /// Seconds of silence after the English, before the Spanish: time to say
     /// it yourself first.
     pub pause: f64,
-    /// How many times the Polish is said.
+    /// How many times the Spanish is said.
     pub repeats: u32,
-    /// The Polish read slowly.
+    /// The Spanish read slowly.
     pub slow: bool,
-    /// "two": the English and the Polish in different voices; "one": both in
+    /// "two": the English and the Spanish in different voices; "one": both in
     /// the same voice.
     pub voices: String,
-    /// The English is said before each Polish sentence. Off: only Polish
+    /// The English is said before each Spanish sentence. Off: only Spanish
     /// is heard (the English meaning still shows with the lyrics).
     pub english: bool,
     /// Who speaks besides the narrator, each with a voice of their own.
@@ -97,7 +97,7 @@ pub struct CastMember {
 // Spec: POD-4
 const CAST_LIMIT: usize = 4;
 
-/// Voices for the English when the cast speaks the Polish: calm, clear
+/// Voices for the English when the cast speaks the Spanish: calm, clear
 /// narrators, the first not in the cast.
 const ENGLISH_NARRATORS: &[&str] = &["Charon", "Sulafat", "Iapetus", "Erinome", "Schedar", "Achernar"];
 
@@ -139,7 +139,7 @@ pub struct PodcastRequest {
     pub articles: Vec<String>,
     /// A short story, written from no articles.
     pub story: bool,
-    /// Today's news from Polish outlets (about `topic`, if one is given),
+    /// Today's news from Spanish outlets (about `topic`, if one is given),
     /// with Wikipedia for background.
     pub news: bool,
     /// Who talks: "narrator", "hosts" or "characters"; empty: hosts for
@@ -155,7 +155,7 @@ pub struct PodcastRequest {
     pub based_on: Option<SongId>,
     /// "composer" or "tutor"; empty: the composer.
     pub made_by: String,
-    /// The Polish voice: "f" or "m".
+    /// The Spanish voice: "f" or "m".
     pub vocal_gender: String,
     /// When refining: the current draft and what to change about it.
     pub previous: Option<SongDraft>,
@@ -199,9 +199,9 @@ fn existing_titles(conn: &mut Conn) -> Result<Vec<String>> {
         .load(conn)?)
 }
 
-const TOPIC_RULES: &str = r#"You suggest subjects for short learning podcasts in Polish for an adult learner who speaks English. An episode is written from English Wikipedia articles (one to five), or it is a short made-up story written from none.
+const TOPIC_RULES: &str = r#"You suggest subjects for short learning podcasts in Spanish for an adult learner who speaks English. An episode is written from English Wikipedia articles (one to five), or it is a short made-up story written from none.
 
-Suggest 6 subjects. Most should follow what the learner is interested in; one or two may be about Poland (its history, places, nature, people, food or customs) in a way that connects to those interests. Prefer concrete, story-like subjects (a person, a place, an event, an animal, an invention) over abstract ones. Usually one article is enough; give two or three when the subject brings several together (a person and their invention). Make one of the six a short story with no articles. Give the exact titles of real English Wikipedia articles. Avoid subjects that already have an episode.
+Suggest 6 subjects. Most should follow what the learner is interested in; one or two may be about Spain (its history, places, nature, people, food or customs) in a way that connects to those interests. Prefer concrete, story-like subjects (a person, a place, an event, an animal, an invention) over abstract ones. Usually one article is enough; give two or three when the subject brings several together (a person and their invention). Make one of the six a short story with no articles. Give the exact titles of real English Wikipedia articles. Avoid subjects that already have an episode.
 
 Reply with ONLY a JSON object:
 {"ideas": [{"topic": "short title for the episode", "articles": ["Exact Wikipedia article title"], "why": "a few words on why it suits the learner"}]}"#;
@@ -277,9 +277,9 @@ fn format_of(format: &str) -> &'static str {
 fn format_rules(format: &str) -> &'static str {
     match format {
         "immersion" => {
-            "Format: Polish only. The learner hears ONLY the Polish; the English is never said, it \
+            "Format: Spanish only. The learner hears ONLY the Spanish; the English is never said, it \
              is shown with each line as its meaning.\n\
-             - Simple Polish a beginner can follow by ear: 3–9 words per sentence, one idea each, \
+             - Simple Spanish a beginner can follow by ear: 3–9 words per sentence, one idea each, \
              mostly present tense, the most common words, simple word order.\n\
              - Let the context carry the meaning: say things in an order that makes them easy to \
              guess, and come back to the key words often, in slightly different sentences.\n\
@@ -295,14 +295,14 @@ fn format_rules(format: &str) -> &'static str {
     }
 }
 
-const WRITER_RULES: &str = r#"You write short learning podcasts that teach Polish to an adult who speaks English. Every sentence is written as a pair: the Polish, and the same meaning in English. How the pairs are heard depends on the format below. The learner listens, often more than once, without reading.
+const WRITER_RULES: &str = r#"You write short learning podcasts that teach Spanish to an adult who speaks English. Every sentence is written as a pair: the Spanish, and the same meaning in English. How the pairs are heard depends on the format below. The learner listens, often more than once, without reading.
 
 Rules:
-- The Polish must be natural, grammatical, correct Polish with correct diacritics (ą ć ę ł ń ó ś ź ż) — what a Pole would say, not a word-for-word translation. The English must say the same thing, so the pair teaches.
+- The Spanish must be natural, grammatical, correct Spanish with correct diacritics (ą ć ę ł ń ó ś ź ż) — what a Pole would say, not a word-for-word translation. The English must say the same thing, so the pair teaches.
 - Split the episode into 3–6 parts, each with its own small focus. The first part opens the subject; the last part sums it up in a few of the most useful sentences again.
 - Work in the learner's words where they fit naturally.
-- Names stay as they are; use the Polish form of a name when Poles use one (Kraków, Niemcy, Londyn).
-- The title is in English; titlePl is the same title in Polish; about is one English sentence saying what the episode is about.
+- Names stay as they are; use the Spanish form of a name when Poles use one (Kraków, Niemcy, Londyn).
+- The title is in English; titlePl is the same title in Spanish; about is one English sentence saying what the episode is about.
 - "speaker" names who says a line: someone from "cast", or "" for the narrator. Who talks is given below.
 - "how" (optional) is how a line is said, in one to three English words — "surprised", "laughing", "whispering", "proudly". Use it where the feeling matters; leave it out for most lines.
 
@@ -327,14 +327,14 @@ fn cast_rules(cast: &str) -> &'static str {
             "Who talks: one narrator tells it all. \"cast\" is empty and every \"speaker\" is \"\"."
         }
         "characters" => {
-            "Who talks: a small cast of 2–4 characters with Polish first names (both women and men), \
+            "Who talks: a small cast of 2–4 characters with Spanish first names (both women and men), \
              and a narrator. Tell it mostly through what the characters say to each other — a radio \
              play — with the narrator (speaker \"\") only for a few lines that set the scene. Give each \
              character a one-word character (\"cheerful\", \"grumpy\", \"shy\", \"wise\") and let it \
              show in what they say."
         }
         _ => {
-            "Who talks: two podcast hosts, a woman and a man with Polish first names, talking about the \
+            "Who talks: two podcast hosts, a woman and a man with Spanish first names, talking about the \
              subject together — one curious, asking and reacting; the other knowledgeable, explaining. \
              Short turns, real reactions (\"Really?\", \"Wait — how long?\"), each building on the \
              other. Every line has a speaker; no narrator."
@@ -353,9 +353,9 @@ fn cast_of(cast: &str, story: bool) -> &'static str {
     }
 }
 
-const NEWS_PICKER: &str = r#"You pick stories for a short news podcast for an adult learning Polish. You are given the latest headlines from Polish news outlets, numbered, newest first, some with the start of a summary.
+const NEWS_PICKER: &str = r#"You pick stories for a short news podcast for an adult learning Spanish. You are given the latest headlines from Spanish news outlets, numbered, newest first, some with the start of a summary.
 
-Choose 4–6 different stories worth telling: a mix (politics, society, the economy, culture, science, sport, something light) rather than all crime or accidents, and nothing graphic. When several headlines are the same story, group their numbers. Prefer the last day's news; where there is a choice, prefer stories that touch what the learner cares about. If the learner asked for a subject (perhaps in English — the headlines are Polish), choose only stories about it, as few as there are; if none are, reply {"stories": []}.
+Choose 4–6 different stories worth telling: a mix (politics, society, the economy, culture, science, sport, something light) rather than all crime or accidents, and nothing graphic. When several headlines are the same story, group their numbers. Prefer the last day's news; where there is a choice, prefer stories that touch what the learner cares about. If the learner asked for a subject (perhaps in English — the headlines are Spanish), choose only stories about it, as few as there are; if none are, reply {"stories": []}.
 
 For each story name 0–2 English Wikipedia articles that give useful background — the people, places or organisations it is about — by their exact titles, only articles that surely exist.
 
@@ -478,7 +478,7 @@ fn parse_picks(reply: &str, count: usize) -> (Vec<Vec<usize>>, Vec<String>) {
 /// and Wikipedia for background.
 fn news_reading(stories: &[Vec<news::Headline>], background: &[wiki::Article], date: &str) -> String {
     let mut out = format!(
-        "\nThis is a NEWS episode for {date}. Open with the date (in the Polish too). Tell only what \
+        "\nThis is a NEWS episode for {date}. Open with the date (in the Spanish too). Tell only what \
          the headlines and summaries below say: add no details, numbers, names or quotes they do not \
          contain, and say where a story comes from (\"according to PAP\", \"według PAP\"). Explain \
          background only from the Wikipedia articles given, and only where it helps. One part per \
@@ -533,7 +533,7 @@ async fn find_articles(topic: &str, titles: &[String]) -> Vec<wiki::Article> {
 }
 
 /// The articles as the episode records them. The reader shows each article's
-/// Polish version beside it, so that is not a source of its own.
+/// Spanish version beside it, so that is not a source of its own.
 fn sources_of(articles: &[wiki::Article]) -> Vec<Source> {
     articles
         .iter()
@@ -544,7 +544,7 @@ fn sources_of(articles: &[wiki::Article]) -> Vec<Source> {
 /// What the writer works from, and how to treat it.
 fn reading(articles: &[wiki::Article], story: bool) -> String {
     if story {
-        return "\nThis is a short original STORY, not a factual piece: invent characters (with Polish \
+        return "\nThis is a short original STORY, not a factual piece: invent characters (with Spanish \
                 names), a place, a small problem and how it is solved, in everyday situations. \
                 Keep it warm and easy to follow by ear.\n"
             .to_string();
@@ -1027,12 +1027,12 @@ pub fn spawn_render(app: AppHandle, song_id: SongId) {
 }
 
 /// Keeps the articles an episode was written from as its sources, for the
-/// in-app reader: each with its layout, its Polish version and its picture.
+/// in-app reader: each with its layout, its Spanish version and its picture.
 /// Done once, while the episode is recorded; an article that cannot be
 /// fetched now is simply left out (its link stays in the episode's origin).
 async fn keep_sources(db: &Db, song_id: SongId, sources: &[Source]) {
     let kept = wiki::sources_of_song(&mut db.lock(), song_id).unwrap_or_default();
-    // Episodes from before kept the Polish article as a source of its own.
+    // Episodes from before kept the Spanish article as a source of its own.
     let wanted: Vec<&Source> = sources.iter().filter(|s| s.lang != "pl" || sources.len() == 1).collect();
     for source in wanted {
         if kept.iter().any(|k| k.lang == source.lang && k.title == source.title) {
@@ -1096,7 +1096,7 @@ async fn render(app: &AppHandle, song_id: SongId) -> Result<()> {
             .first(conn)
             .optional()?;
         // With a cast, the English is a calm narrator of its own, apart
-        // from everyone who speaks Polish.
+        // from everyone who speaks Spanish.
         let english_voice = if audio.cast.is_empty() {
             ai::voice_for(conn, english_gender)
         } else {
@@ -1113,7 +1113,7 @@ async fn render(app: &AppHandle, song_id: SongId) -> Result<()> {
     // Its page lists them now, in the reader.
     songs::notify(app, song_id);
 
-    let polish = if audio.slow { Delivery::PolishSlow } else { Delivery::Polish };
+    let polish = if audio.slow { Delivery::PolishSlow } else { Delivery::Spanish };
     let mut jobs = Vec::new();
     for section in &song.sections {
         for line in &section.lines {
@@ -1254,7 +1254,7 @@ impl Tape {
     }
 }
 
-/// Joins the clips (one per English and per Polish sentence, in the order
+/// Joins the clips (one per English and per Spanish sentence, in the order
 /// `render` made them) into one episode, with the pauses `audio` asks for,
 /// and notes when each sentence is said.
 pub fn assemble(sections: &[SongSection], clips: &[Vec<u8>], audio: &PodcastAudio) -> Result<Episode> {
@@ -1270,7 +1270,7 @@ pub fn assemble(sections: &[SongSection], clips: &[Vec<u8>], audio: &PodcastAudi
         }
         for (index, line) in section.lines.iter().enumerate() {
             let mut label = (index == 0 && parts > 1).then(|| format!("Part {}", part + 1));
-            // Without the English, only a line that has no Polish says it.
+            // Without the English, only a line that has no Spanish says it.
             let say_english = !line.en.is_empty() && (audio.english || line.pl.is_empty());
             if say_english {
                 let (start, end) = tape.record(next()?)?;
@@ -1281,7 +1281,7 @@ pub fn assemble(sections: &[SongSection], clips: &[Vec<u8>], audio: &PodcastAudi
                     lang: "en".into(),
                     gloss: None,
                     section: label.take(),
-                    // Said by the speaker only when there is no Polish.
+                    // Said by the speaker only when there is no Spanish.
                     speaker: (line.pl.is_empty() && !line.speaker.is_empty()).then(|| line.speaker.clone()),
                 });
                 if !line.pl.is_empty() {
@@ -1372,7 +1372,7 @@ mod tests {
     #[test]
     fn immersion_says_only_the_polish_but_shows_the_meaning() {
         let sections = vec![SongSection { kind: "verse".into(), lines: vec![line("Hello", "Cześć"), line("Thanks", "Dziękuję")] }];
-        // Only the two Polish clips are made.
+        // Only the two Spanish clips are made.
         let clips: Vec<Vec<u8>> = (0..2).map(|_| clip(500)).collect();
         let episode = assemble(&sections, &clips, &PodcastAudio::for_format("immersion")).unwrap();
         let lines: Vec<(&str, &str, Option<&str>)> =
@@ -1523,7 +1523,7 @@ mod tests {
         let articles = vec![article(1, "Wieliczka Salt Mine", &"b".repeat(20_000)), article(2, "Kraków", "Kraków is a city.")];
         let sources = sources_of(&articles);
         assert_eq!(sources.iter().map(|s| s.title.as_str()).collect::<Vec<_>>(), ["Wieliczka Salt Mine", "Kraków"]);
-        assert!(sources.iter().all(|s| s.lang == "en"), "the Polish versions are not sources of their own");
+        assert!(sources.iter().all(|s| s.lang == "en"), "the Spanish versions are not sources of their own");
 
         let text = reading(&articles, false);
         assert!(text.contains("### “Wieliczka Salt Mine”") && text.contains("Kraków is a city."));

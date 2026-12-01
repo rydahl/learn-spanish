@@ -31,9 +31,9 @@ const FIRST_ID = 42;
 const DAYS_AHEAD = 7;
 
 const GENERIC = [
-  { title: "Czas na polski!", body: "A drill and a conversation — about ten minutes." },
-  { title: "Dzień dobry!", body: "Your lessons are waiting in Polski." },
-  { title: "Pięć minut?", body: "One short drill keeps the Polish warm." },
+  { title: "¡Hora de español!", body: "A drill and a conversation — about ten minutes." },
+  { title: "¡Buenos días!", body: "Your lessons are waiting in Español." },
+  { title: "¿Cinco minutos?", body: "One short drill keeps the Spanish warm." },
 ];
 
 export async function ensurePermission(): Promise<boolean> {
@@ -87,7 +87,7 @@ export async function syncReminder(options: {
       const nudge =
         offset === 0 && (options.due ?? 0) > 0
           ? {
-              title: options.streak ? `Your ${options.streak}-day streak is waiting` : "Czas na polski!",
+              title: options.streak ? `Your ${options.streak}-day streak is waiting` : "¡Hora de español!",
               body: `${options.due} lesson${options.due === 1 ? " is" : "s are"} due today.`,
             }
           : GENERIC[(at.getDate() + offset) % GENERIC.length];
@@ -112,7 +112,7 @@ export async function sendTestNotification(): Promise<boolean> {
   if (!(await ensurePermission())) return false;
   try {
     await sendNotification({
-      title: "Cześć! 👋",
+      title: "¡Hola! 👋",
       body: "Reminders are working. See you at practice time.",
     });
     return true;
@@ -121,7 +121,7 @@ export async function sendTestNotification(): Promise<boolean> {
   }
 }
 
-const ASKED_FOR_WORK = "polski.notifications.askedForWork";
+const ASKED_FOR_WORK = "espanol.notifications.askedForWork";
 
 /**
  * The first time the app works in the background (the tutor writing, a
@@ -143,13 +143,13 @@ export function askForNotificationsWhenWorking(): Promise<UnlistenFn> {
       } catch {
         return;
       }
-      toast("Polski shows a quiet notification while it works in the background, so the work carries on with the screen off.", "info");
+      toast("Español shows a quiet notification while it works in the background, so the work carries on with the screen off.", "info");
       await ensurePermission();
     })();
   });
 }
 
-const ASKED_FOR_DOWNLOADS = "polski.notifications.askedForDownloads";
+const ASKED_FOR_DOWNLOADS = "espanol.notifications.askedForDownloads";
 
 /**
  * When the learner starts a course downloading (switching it to offline,
@@ -177,7 +177,7 @@ export async function askForNotificationsToFollowDownloads(): Promise<void> {
   } catch {
     return;
   }
-  toast("Allow notifications to follow the download, even with Polski closed.", "info");
+  toast("Allow notifications to follow the download, even with Español closed.", "info");
   await ensurePermission();
 }
 

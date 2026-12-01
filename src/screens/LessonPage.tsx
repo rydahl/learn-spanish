@@ -82,7 +82,7 @@ export function LessonPage({
   const [revealAll, setRevealAll] = useState(false);
   /** The level's explanation, open. */
   const [levelInfo, setLevelInfo] = useState(false);
-  /** Adding audio players to the lesson's Polish. */
+  /** Adding audio players to the lesson's Spanish. */
   const [addingPlayers, setAddingPlayers] = useState(false);
   /** Whether a key and a chat model are set, for what this lesson needs. */
   const [ai, setAi] = useState<{ key: boolean; model: boolean } | null>(null);
@@ -175,7 +175,7 @@ export function LessonPage({
       case "writing":
         return (
           <Text variant="small" tone="dim" as="p">
-            Write only in Polish — your partner doesn't understand anything else. The conversation ends when you've got
+            Write only in Spanish — your partner doesn't understand anything else. The conversation ends when you've got
             every goal across.{" "}
             {lesson.supportLevel === 0
               ? "Guided: a word bank and hints help you, and your partner asks simple questions. Pass it and the help steps back."
@@ -220,7 +220,7 @@ export function LessonPage({
                   }
                 }}
               >
-                🔊 Add players to the Polish
+                🔊 Add players to the Spanish
               </Button>
             ) : null}
           </Section>

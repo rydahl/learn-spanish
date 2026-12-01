@@ -140,7 +140,7 @@ pub fn resolve(conn: &mut Conn, context: Option<&PracticeContext>, lesson_id: Op
 }
 
 /// The way a kind of card asks, for the log: what it shows → what the
-/// learner gives ("pl→en": Polish shown, its meaning picked).
+/// learner gives ("pl→en": Spanish shown, its meaning picked).
 pub fn direction(exercise: &str) -> &'static str {
     match exercise {
         "recognise" => "pl→en",
@@ -253,7 +253,7 @@ pub struct NewAttempt<'a> {
     /// What the card showed (the prompt as displayed, and the rest).
     pub prompt: &'a str,
     pub card: Option<&'a CardShown>,
-    /// The Polish the card is about, when it is not the item's own (a
+    /// The Spanish the card is about, when it is not the item's own (a
     /// dialogue line, a story question): its words are linked.
     pub pl: &'a str,
     pub checkin_id: Option<CheckinId>,
@@ -337,7 +337,7 @@ pub const EVENT_KINDS: &[(&str, &str)] = &[
     ("spot_explored", "a thing tapped in a scene's picture"),
     ("meaning_tapped", "a word's meaning opened in lyrics or a story (word)"),
     ("talk_opened", "\"Talk about it\" opened on a word, sentence or line"),
-    ("audio_played", "Polish played outside an answer (slow)"),
+    ("audio_played", "Spanish played outside an answer (slow)"),
     ("card_skipped", "a card left out (reason: speaking_off, mic_refused, no_mic)"),
     ("game_started", "a quick game started (game)"),
     ("game_finished", "a quick game finished (game, ms, answered)"),
@@ -373,7 +373,7 @@ pub struct EventDetails {
     pub almost: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
-    /// The Polish it was about (a tapped word, a word played).
+    /// The Spanish it was about (a tapped word, a word played).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub word: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

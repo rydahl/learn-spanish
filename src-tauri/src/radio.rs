@@ -67,7 +67,7 @@ pub fn format(conn: &mut Conn) -> String {
 // Bridges
 // ---------------------------------------------------------------------------
 
-/// One line of a bridge: Polish, and its English.
+/// One line of a bridge: Spanish, and its English.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct BridgeLine {
@@ -176,7 +176,7 @@ pub(crate) fn bridge_played(conn: &mut Conn, id: BridgeId) -> Result<()> {
 }
 
 /// Checks a bridge the agent wrote: one to `radio.bridge-lines` lines, each
-/// with its Polish.
+/// with its Spanish.
 // Spec: RADIO-5
 fn clean_lines(lines: Vec<BridgeLine>) -> Result<Vec<BridgeLine>> {
     let lines: Vec<BridgeLine> = lines
@@ -185,7 +185,7 @@ fn clean_lines(lines: Vec<BridgeLine>) -> Result<Vec<BridgeLine>> {
         .filter(|l| !l.pl.is_empty())
         .collect();
     if lines.is_empty() {
-        return Err(Error::msg("A bridge needs at least one line with its Polish."));
+        return Err(Error::msg("A bridge needs at least one line with its Spanish."));
     }
     if lines.len() > BRIDGE_LINES {
         return Err(Error::msg(format!("A bridge is at most {BRIDGE_LINES} lines.")));
@@ -232,7 +232,7 @@ async fn make_bridge(
             clips.push(speech::pcm_clip(db, &line.en, &english_voice, Delivery::English, "").await?);
         }
         if !line.pl.is_empty() {
-            clips.push(speech::pcm_clip(db, &line.pl, &polish_voice, Delivery::Polish, "").await?);
+            clips.push(speech::pcm_clip(db, &line.pl, &polish_voice, Delivery::Spanish, "").await?);
         }
     }
     let episode = crate::podcasts::assemble(std::slice::from_ref(&section), &clips, &audio)?;
@@ -919,7 +919,7 @@ fn spawn_session(app: AppHandle, generation: u64) {
 // ---------------------------------------------------------------------------
 
 const RULES: &str = "\
-You run Polski Radio, a music station for someone learning Polish. You are \
+You run Radio Español, a music station for someone learning Spanish. You are \
 its mixing agent and its presenter: you decide what plays, order new songs \
 for it, now and then a podcast or the news, and you speak between every two \
 items.
@@ -956,14 +956,14 @@ its id when it fits, so the song uses its words and is filed there. Draw \
 podcast subjects from their interests.
 
 Bridges:
-- A bridge is one to three short lines, each a Polish sentence and its \
+- A bridge is one to three short lines, each a Spanish sentence and its \
 English, as a presenter speaks between records: introduce what comes next \
 (role intro, about that item), or say something about the station, the time \
 of day or what was just heard (role station, or role outro about the item \
 that just played).
 - Make them lively and warm, not a summary: a word or two from the next \
 item's chorus or subject, so the bridge prepares the ear for it.
-- Polish at the listener's level: short and clear. No ids, no markup, no \
+- Spanish at the listener's level: short and clear. No ids, no markup, no \
 emoji in what is said.
 - Bridges are kept. Reuse them most of the time: look with find_bridges \
 first (about the item, then about the station) and reuse one by its id. \
@@ -1075,7 +1075,7 @@ fn tools() -> Vec<Tool> {
         tool(
             "make_news",
             "Ordering the news…",
-            "Orders a news episode from today's Polish headlines, ready in a few minutes.",
+            "Orders a news episode from today's Spanish headlines, ready in a few minutes.",
             json!({
                 "type": "object",
                 "properties": { "about": { "type": "string", "description": "A subject to lean towards; empty for the day's news." } }
@@ -1592,7 +1592,7 @@ async fn order(app: &AppHandle, db: &Db, generation: u64, name: &str, arguments:
 pub(crate) fn shapes(conn: &mut Conn) -> (RadioState, Vec<ProgrammeItem>) {
     let id = BridgeId::new();
     let file = files::store(conn, files::BRIDGE_AUDIO, "bridge-shape.mp3", "audio/mpeg", b"bridge").unwrap();
-    let lines = [BridgeLine { pl: "Słuchasz Polskiego Radia.".into(), en: "You are listening to Polski Radio.".into() }];
+    let lines = [BridgeLine { pl: "Estás escuchando Radio Español.".into(), en: "You are listening to Radio Español.".into() }];
     let timed = [TimedLine {
         start: 0.6,
         end: 2.0,

@@ -6,7 +6,7 @@
  * and they play instantly. Whether they play is a per-device preference.
  */
 
-const STORAGE_KEY = "polski.sounds";
+const STORAGE_KEY = "espanol.sounds";
 
 let context: AudioContext | null = null;
 

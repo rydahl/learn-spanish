@@ -223,12 +223,12 @@ fn report(result: Result<tauri_plugin_songplayer::WorkReport, String>) {
     match result {
         Ok(report) => {
             if let Some(reason) = report.refused {
-                note_once("refused", format!("Android would not keep Polski working in the background: {reason}"));
+                note_once("refused", format!("Android would not keep Español working in the background: {reason}"));
             }
             if !report.notifications_allowed {
                 note_once(
                     "notifications",
-                    "Polski works in the background without its notification: notifications are off for Polski".into(),
+                    "Español works in the background without its notification: notifications are off for Español".into(),
                 );
             }
         }

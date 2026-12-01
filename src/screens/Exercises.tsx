@@ -27,9 +27,9 @@ import type { Lesson, LessonOverview, Stats, CourseProgress } from "../lib/schem
 
 function greeting(): string {
   const hour = new Date().getHours();
-  if (hour < 11) return "Dzień dobry";
-  if (hour < 18) return "Cześć";
-  return "Dobry wieczór";
+  if (hour < 11) return "Buenos días";
+  if (hour < 18) return "Buenas tardes";
+  return "Buenas noches";
 }
 
 /** What "Add levels" asks the tutor. */
@@ -152,7 +152,7 @@ export function Exercises({
           <Logo size={40} />
           <div className="screen-header__titles">
             <Text variant="eyebrow">{greeting()} · a little every day</Text>
-            <h1>Polski</h1>
+            <h1>Español</h1>
           </div>
           <IconButton icon={<SearchIcon />} label="Search words and sentences" onClick={onOpenSearch} />
         </header>
@@ -317,14 +317,14 @@ export function Exercises({
               <List>
                 <EmptyState
                   icon="✨"
-                  title="Build your first Polish course"
+                  title="Build your first Spanish course"
                   action={
                     <Button variant="primary" size="sm" onClick={() => onOpenTutor()}>
                       Create a course
                     </Button>
                   }
                 >
-                  Tell the tutor what you want to learn — everyday conversation, life in Poland, or a course you enjoy.
+                  Tell the tutor what you want to learn — everyday conversation, life in Spain, or a course you enjoy.
                 </EmptyState>
               </List>
             ) : (

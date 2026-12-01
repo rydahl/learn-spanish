@@ -10,10 +10,10 @@ import type { AudioCacheStats, Voice } from "../../lib/schemas";
 import { megabytes } from "../AudioScreen";
 import { useSettingsActions, type SettingsPageProps } from "./actions";
 
-/** Spoken when testing a voice, so you can hear whether it handles Polish. */
-const VOICE_TEST_LINE = "Dzień dobry! Uczę się języka polskiego.";
+/** Spoken when testing a voice, so you can hear whether it handles Spanish. */
+const VOICE_TEST_LINE = "¡Buenos días! Estoy aprendiendo español.";
 
-/** Settings → Voices & sound: the Polish voices and their speed, the audio kept, answer sounds. */
+/** Settings → Voices & sound: the Spanish voices and their speed, the audio kept, answer sounds. */
 export function SoundSettings({
   settings,
   onSettings,
@@ -50,10 +50,10 @@ export function SoundSettings({
   return (
     <Screen title="Voices & sound" onBack={onBack} nav={false}>
       <Section
-        title="Polish voices"
+        title="Spanish voices"
         info={
           <p>
-            Android has no built-in Polish speech, so the speaker buttons use Gemini on OpenRouter. Dialogue lines use
+            Android has no built-in Spanish speech, so the speaker buttons use Gemini on OpenRouter. Dialogue lines use
             the voice matching the speaker. Each line is made once, then kept on the device.
           </p>
         }

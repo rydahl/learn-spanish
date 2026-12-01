@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * The app mark: a speech bubble carrying Ł, the letter only Polish has.
+ * The app mark: a speech bubble carrying Ñ, the letter Spanish is known by.
  * Same artwork as public/icon.svg (which the app icons are rendered from),
  * minus the drop shadow so it stays crisp at small sizes.
  */
@@ -25,10 +25,17 @@ export function Logo({ size = 36 }: { size?: number }) {
         d="M362 228h300a150 150 0 0 1 150 150v188a150 150 0 0 1-150 150H448l-118 98c-14 12-35 1-32-17l14-92A150 150 0 0 1 212 566V378a150 150 0 0 1 150-150z"
       />
       <g fill="url(#logo-red)">
-        <rect x="440" y="326" width="92" height="300" rx="20" />
-        <rect x="440" y="542" width="226" height="84" rx="20" />
-        <rect x="386" y="430" width="200" height="62" rx="31" transform="rotate(-30 486 461)" />
+        <rect x="398" y="362" width="80" height="268" rx="20" />
+        <rect x="566" y="362" width="80" height="268" rx="20" />
+        <path d="M418 362h40a20 20 0 0 1 17 9.5l152 249a6 6 0 0 1-5 9.5h-40a20 20 0 0 1-17-9.5l-152-249a6 6 0 0 1 5-9.5z" />
       </g>
+      <path
+        d="M416 322c30-44 72-44 106-18s76 26 106-18"
+        fill="none"
+        stroke="url(#logo-red)"
+        strokeWidth="36"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -344,7 +351,7 @@ export function StudyIcon() {
   );
 }
 
-/** A writing lesson: a conversation written in Polish. */
+/** A writing lesson: a conversation written in Spanish. */
 export function WriteIcon() {
   return (
     <Glyph>

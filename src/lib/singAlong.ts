@@ -16,11 +16,11 @@ const MIN_LINE_S = 1;
 export interface LyricToken {
   /** Spaces and punctuation before the word. */
   before: string;
-  /** The word as written ("Kawę"). */
+  /** The word as written ("Café"). */
   word: string;
   /** Punctuation after it. */
   after: string;
-  /** Lowercased, for looking it up ("kawę"): empty for a dash alone. */
+  /** Lowercased, for looking it up ("café"): empty for a dash alone. */
   form: string;
 }
 
@@ -37,11 +37,10 @@ export function tokens(text: string): LyricToken[] {
   return out;
 }
 
-/** Folded for comparing what was typed: no case, no Polish marks. */
+/** Folded for comparing what was typed: no case, no accents. */
 export function fold(text: string): string {
   return text
     .toLowerCase()
-    .replace(/ł/g, "l")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}]/gu, "");
@@ -49,38 +48,49 @@ export function fold(text: string): string {
 
 /** Short words that make poor blanks when nothing better is there. */
 const SMALL_WORDS = new Set([
-  "jest",
-  "jestem",
-  "jesteś",
-  "się",
-  "nie",
-  "tak",
-  "ale",
-  "albo",
-  "czy",
-  "jak",
-  "też",
-  "tylko",
-  "przez",
-  "przy",
-  "przed",
-  "który",
-  "która",
-  "które",
-  "mnie",
-  "ciebie",
-  "jego",
-  "jej",
-  "nas",
-  "was",
-  "ich",
-  "tam",
+  "es",
+  "soy",
+  "eres",
+  "está",
+  "estoy",
+  "se",
+  "no",
+  "sí",
+  "pero",
+  "o",
+  "que",
+  "cómo",
+  "también",
+  "solo",
+  "por",
+  "para",
+  "con",
+  "sin",
+  "muy",
+  "ya",
+  "aquí",
+  "allí",
+  "ahora",
+  "todavía",
+  "me",
+  "te",
+  "le",
+  "lo",
+  "la",
+  "nos",
+  "os",
+  "les",
+  "su",
+  "sus",
+  "mi",
   "tu",
-  "tutaj",
-  "bardzo",
-  "teraz",
-  "jeszcze",
-  "już",
+  "del",
+  "al",
+  "una",
+  "unos",
+  "unas",
+  "las",
+  "los",
 ]);
 
 export interface Blank {
@@ -107,7 +117,7 @@ function shuffleSeeded<T>(items: T[], seed: number): T[] {
 const letters = (word: string) => [...word].length;
 
 /**
- * The blanks of a song: at most one per Polish line, spaced so each can be
+ * The blanks of a song: at most one per Spanish line, spaced so each can be
  * answered in time. The word is one of the song's course words if the line
  * has one, else a word with a known meaning, else its longest content word.
  * The wrong choices are other blanks' words first (they sound like they

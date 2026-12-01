@@ -23,7 +23,7 @@ use diesel::sql_types::Text;
 use crate::db::Conn;
 use crate::error::Result;
 
-/// Days kept one per day. Fewer than Tally keeps: Polski's database holds
+/// Days kept one per day. Fewer than Tally keeps: Español's database holds
 /// song audio, so each copy can be large — a week of daily copies and a few
 /// weekly ones still cover noticing a sync mistake weeks later.
 // Spec: SYNC-17
@@ -35,7 +35,7 @@ pub const WEEKLY_UNTIL: i64 = 28;
 /// day; the app may run for days, or start just before midnight).
 pub const EVERY: std::time::Duration = std::time::Duration::from_secs(3600);
 
-const PREFIX: &str = "polski-";
+const PREFIX: &str = "espanol-";
 const SUFFIX: &str = ".sqlite";
 
 /// The folder the snapshots of the database at `db_path` go in.
@@ -208,15 +208,15 @@ mod tests {
         let dir = dir_for(&path).unwrap();
         assert_eq!(dir, root.join("snapshots"));
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("polski-2025-01-01.sqlite"), b"old").unwrap();
+        std::fs::write(dir.join("espanol-2025-01-01.sqlite"), b"old").unwrap();
         std::fs::write(dir.join("notes.txt"), b"not ours").unwrap();
 
         // Taken while the app holds the database open, as it does.
         let written = run(&path, &dir, "2026-11-16").unwrap().unwrap();
         assert!(run(&path, &dir, "2026-11-16").unwrap().is_none(), "one a day");
-        assert!(!dir.join("polski-2025-01-01.sqlite").exists());
+        assert!(!dir.join("espanol-2025-01-01.sqlite").exists());
         assert!(dir.join("notes.txt").exists());
-        assert!(!dir.join("polski-2026-11-16.partial").exists());
+        assert!(!dir.join("espanol-2026-11-16.partial").exists());
 
         // The snapshot is a whole database…
         let mut snap = Conn::establish(&written.to_string_lossy()).unwrap();

@@ -8,7 +8,7 @@ export function builtSentence(exercise: Exercise, { built, forms }: AnswerState)
   return built.map((i) => tileText(exercise, forms, i)).join(" ");
 }
 
-/** The English, and the tiles to build its Polish from. */
+/** The English, and the tiles to build its Spanish from. */
 function Tiles({ eyebrow, exercise, built, setBuilt, forms, setForms, isChecked }: ExerciseProps & { eyebrow: string }) {
   return (
     <>
@@ -41,7 +41,7 @@ function tiles<const K extends ExerciseKind>(kind: K, eyebrow: string) {
 }
 
 /*
- * Build the Polish sentence from its words, as tiles: drag them into the
+ * Build the Spanish sentence from its words, as tiles: drag them into the
  * line (or tap), reorder them, and pick the ending of a word that needs
  * another form than its dictionary one (see components/SentenceTiles). Three
  * kinds, easiest first, as the lesson's level and the sentence's
@@ -49,8 +49,8 @@ function tiles<const K extends ExerciseKind>(kind: K, eyebrow: string) {
  * from two, each from every form the sentence keeps.
  */
 // Spec: DRILL-10
-export const wordOrderSet = tiles("wordOrderSet", "Put the Polish in order");
+export const wordOrderSet = tiles("wordOrderSet", "Put the Spanish in order");
 // Spec: DRILL-10
-export const wordOrderTwo = tiles("wordOrderTwo", "Build the Polish sentence");
+export const wordOrderTwo = tiles("wordOrderTwo", "Build the Spanish sentence");
 // Spec: DRILL-10
-export const wordOrder = tiles("wordOrder", "Build the Polish sentence");
+export const wordOrder = tiles("wordOrder", "Build the Spanish sentence");

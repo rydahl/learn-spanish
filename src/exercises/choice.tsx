@@ -4,7 +4,7 @@ import { Options, pickedAnswer } from "./shared";
 import { defineExercise } from "./types";
 
 /**
- * Pick the translation. "recognise" shows the Polish (with its sound) and asks
+ * Pick the translation. "recognise" shows the Spanish (with its sound) and asks
  * for the English; "produce" goes the other way.
  */
 export const recogniseProduce = defineExercise({

@@ -248,7 +248,7 @@ pub async fn get_course_progress(db: State<'_, Db>) -> Result<Vec<CourseProgress
     stats::course_progress(conn)
 }
 
-/// Words in one course, or in all of them, whose Polish or English contains
+/// Words in one course, or in all of them, whose Spanish or English contains
 /// `needle`, in course order, each once.
 fn matching_words(conn: &mut Conn, course_id: Option<CourseId>, needle: &str) -> Result<Vec<Word>> {
     let mut query = course_words::table
@@ -481,7 +481,7 @@ pub async fn export_database( app: tauri::AppHandle, db: State<'_, Db>, include_
             .bind::<Text, _>(snapshot.to_string_lossy().to_string())
             .execute(conn)?;
         let (y, m, d) = civil_date(db::today(conn));
-        format!("polski-{y:04}-{m:02}-{d:02}.sqlite")
+        format!("espanol-{y:04}-{m:02}-{d:02}.sqlite")
     };
 
     if !include_keys {

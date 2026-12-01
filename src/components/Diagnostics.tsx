@@ -54,7 +54,7 @@ export function Diagnostics() {
       .then((version) => setVersion(AppVersionSchema.parse(version)))
       .catch(() => setVersion("?"));
   }, []);
-  const build = `Polski ${version} · ${buildLabel()}`;
+  const build = `Español ${version} · ${buildLabel()}`;
 
   const load = useCallback(() => {
     api

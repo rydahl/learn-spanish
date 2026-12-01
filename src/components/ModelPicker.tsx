@@ -136,7 +136,7 @@ const FAMILIES = {
 
 const PICKS: Record<Job, { family: keyof typeof FAMILIES; why: string }[]> = {
   tutor: [
-    { family: "value", why: "Best value — good Polish and reliable tools at a fraction of the price" },
+    { family: "value", why: "Best value — good Spanish and reliable tools at a fraction of the price" },
     { family: "quality", why: "Top quality — for the courses and lessons you keep" },
   ],
   songwriter: [
@@ -154,7 +154,7 @@ const PICKS: Record<Job, { family: keyof typeof FAMILIES; why: string }[]> = {
   pictures: [],
   "scene spots": [{ family: "value", why: "Best value — reads pictures well and boxes things accurately" }],
   hearing: [
-    { family: "value", why: "Best value — hears Polish well, writes down what was said as said" },
+    { family: "value", why: "Best value — hears Spanish well, writes down what was said as said" },
     { family: "light", why: "Lighter and faster — fine in a quiet room" },
   ],
 };

@@ -1,5 +1,5 @@
 //! Story lessons' stories: a short illustrated story told panel by panel —
-//! a picture and one to three Polish sentences under it, and a question
+//! a picture and one to three Spanish sentences under it, and a question
 //! after each panel. The tutor writes it (create_story_lesson): who is in
 //! it, with a short description of how each one looks, and its panels.
 //!
@@ -54,7 +54,7 @@ pub const FAILED: &str = "failed";
 /// How every panel is drawn, so a story's pictures read as one book — and
 /// as the app's other pictures.
 pub const STORY_STYLE: &str = "Style: a flat, colourful vector illustration with simple shapes and soft \
-    light, like a picture book, the same in every panel of the story. A hint of Poland where it fits. \
+    light, like a picture book, the same in every panel of the story. A hint of Spain where it fits. \
     Landscape, 4:3. No text, letters, words, numbers or speech bubbles anywhere in the image.";
 
 // ---------------------------------------------------------------------------
@@ -84,7 +84,7 @@ pub struct Line {
 }
 
 /// The question after a panel, as stored: in English on a low lesson, in
-/// Polish on harder ones (the tutor writes it so).
+/// Spanish on harder ones (the tutor writes it so).
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct Question {
     pub prompt: String,
@@ -310,7 +310,7 @@ fn in_panel<'a>(characters: &'a [Character], picture: &str, lines: &[Line]) -> V
 /// the same thing.
 pub fn panel_prompt(number: usize, total: usize, picture: &str, setting: &str, characters: &[Character], lines: &[Line]) -> String {
     let mut prompt = format!(
-        "Draw picture {number} of {total} of an illustrated children's story for a Polish lesson. This picture shows: {}.",
+        "Draw picture {number} of {total} of an illustrated children's story for a Spanish lesson. This picture shows: {}.",
         picture.trim().trim_end_matches('.')
     );
     if !setting.trim().is_empty() {
@@ -434,7 +434,7 @@ pub fn check(input: &NewStory) -> Result<()> {
         }
         for line in &panel.lines {
             if line.pl.trim().is_empty() || line.en.trim().is_empty() {
-                problems.push(format!("{at}: every sentence needs its Polish and its English."));
+                problems.push(format!("{at}: every sentence needs its Spanish and its English."));
             }
             if !line.speaker.trim().is_empty() && !input.characters.iter().any(|c| same(&c.name, &line.speaker)) {
                 problems.push(format!(
@@ -466,7 +466,7 @@ pub fn check(input: &NewStory) -> Result<()> {
     let mut unseen: Vec<&str> = Vec::new();
     for (i, word) in input.words.iter().enumerate() {
         if word.pl.trim().is_empty() || word.en.trim().is_empty() {
-            problems.push("Every word needs its Polish and its English.".into());
+            problems.push("Every word needs its Spanish and its English.".into());
         } else if !in_story(&word.pl, &text, &forms) {
             unseen.push(word.pl.trim());
         }
@@ -474,7 +474,7 @@ pub fn check(input: &NewStory) -> Result<()> {
             problems.push(format!("“{}” is listed twice.", word.pl));
         }
     }
-    // Polish words change shape ("pies", "psa"; "spać", "śpi"), so a word not
+    // Spanish words change shape ("pies", "psa"; "spać", "śpi"), so a word not
     // found as written may still be there: only a list that is mostly not
     // in the story is sent back.
     if unseen.len() * 3 > input.words.len() {
@@ -883,13 +883,13 @@ mod tests {
         let burek = Character { name: "Burek".into(), look: "a small brown dog with one white ear".into(), gender: "m".into() };
         let cast = [ola(), burek];
         let lines = [Line { pl: "Gdzie jest Burek?".into(), en: "Where is Burek?".into(), speaker: "Ola".into() }];
-        let one = panel_prompt(1, 5, "Ola looks for her dog in the rain.", "a small Polish town in autumn", &cast, &lines);
-        let five = panel_prompt(5, 5, "The dog sleeps by the stove.", "a small Polish town in autumn", &cast, &[]);
+        let one = panel_prompt(1, 5, "Ola looks for her dog in the rain.", "a small Spanish town in autumn", &cast, &lines);
+        let five = panel_prompt(5, 5, "The dog sleeps by the stove.", "a small Spanish town in autumn", &cast, &[]);
         for prompt in [&one, &five] {
             assert!(prompt.contains("Ola — a girl of about ten with a red raincoat and two dark plaits"), "{prompt}");
             assert!(prompt.contains("Burek — a small brown dog with one white ear"), "{prompt}");
-            assert!(prompt.contains(STORY_STYLE) && prompt.contains("a small Polish town in autumn"), "{prompt}");
-            assert!(!prompt.contains("Gdzie"), "no Polish in a picture prompt, or it may be written into the picture");
+            assert!(prompt.contains(STORY_STYLE) && prompt.contains("a small Spanish town in autumn"), "{prompt}");
+            assert!(!prompt.contains("Gdzie"), "no Spanish in a picture prompt, or it may be written into the picture");
         }
         assert!(one.contains("picture 1 of 5") && one.contains("In this picture: Ola."), "{one}");
         assert!(!five.contains("In this picture"), "nobody named: all of them described, none singled out");

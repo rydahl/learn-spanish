@@ -62,7 +62,7 @@ pub struct RawFilter {
     /// With `item_id`: only where it had this role.
     #[serde(default)]
     pub role: Option<String>,
-    /// Text: words and sentences whose Polish or English has it, and
+    /// Text: words and sentences whose Spanish or English has it, and
     /// answers whose prompt, given or expected has it.
     #[serde(default)]
     pub search: Option<String>,
@@ -170,7 +170,7 @@ pub struct RawRow {
     pub lesson: String,
     pub item_kind: String,
     pub item_id: String,
-    /// The item's Polish and English (a lesson's title for a card about it).
+    /// The item's Spanish and English (a lesson's title for a card about it).
     pub item: String,
     pub item_en: String,
     pub answer: Option<AnswerView>,
@@ -889,7 +889,7 @@ pub async fn learning_log_export(app: tauri::AppHandle, db: State<'_, Db>, filte
         let rows = all_rows(conn, &filter)?;
         let offset = db::get_setting_i64(conn, "tz_offset_minutes", 0);
         let (y, m, d) = crate::commands::civil_date(db::today(conn));
-        (export_text(&rows, &format, offset)?, format!("polski-learning-log-{y:04}-{m:02}-{d:02}.{format}"))
+        (export_text(&rows, &format, offset)?, format!("espanol-learning-log-{y:04}-{m:02}-{d:02}.{format}"))
     };
     let (sender, receiver) = tokio::sync::oneshot::channel();
     app.dialog()

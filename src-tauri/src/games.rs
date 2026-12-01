@@ -1,5 +1,5 @@
 //! Quick games: a minute's play over words the learner has already met, from
-//! Home, outside the daily five. *Match pairs* (eight Polish–English pairs,
+//! Home, outside the daily five. *Match pairs* (eight Spanish–English pairs,
 //! against the clock), *Flip and match* (memory cards: a word and its
 //! picture where it has one, else its English; counted in moves),
 //! *Dictation* (five sentences the learner has met, said aloud, written
@@ -86,7 +86,7 @@ fn check(game: &str) -> Result<()> {
     }
 }
 
-/// The words the learner has met (has a review of), each Polish word once.
+/// The words the learner has met (has a review of), each Spanish word once.
 fn met_words(conn: &mut Conn) -> Result<Vec<WordRow>> {
     let ids: Vec<WordId> = reviews::table
         .filter(reviews::kind.eq("word"))

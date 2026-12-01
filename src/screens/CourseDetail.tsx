@@ -351,7 +351,7 @@ export function CourseDetail({
       {renaming ? (
         <Sheet title="Rename course" onClose={() => setRenaming(null)}>
           <Stack gap={4}>
-            <Field label="Title in Polish">
+            <Field label="Title in Spanish">
               <input
                 value={renaming.titlePl}
                 onChange={(event) => setRenaming({ ...renaming, titlePl: event.target.value })}

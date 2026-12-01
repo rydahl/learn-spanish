@@ -48,9 +48,9 @@ export class MicError extends Error {
 export function micHelp(problem: MicProblem): string {
   switch (problem) {
     case "denied":
-      if (os === "android") return "Polski isn't allowed to use the microphone. Allow it in Settings → Apps → Polski → Permissions → Microphone.";
-      if (os === "ios") return "Polski isn't allowed to use the microphone. Allow it in Settings → Polski → Microphone.";
-      if (os === "macos") return "Polski isn't allowed to use the microphone. Allow it in System Settings → Privacy & Security → Microphone.";
+      if (os === "android") return "Español isn't allowed to use the microphone. Allow it in Settings → Apps → Español → Permissions → Microphone.";
+      if (os === "ios") return "Español isn't allowed to use the microphone. Allow it in Settings → Español → Microphone.";
+      if (os === "macos") return "Español isn't allowed to use the microphone. Allow it in System Settings → Privacy & Security → Microphone.";
       return "The microphone isn't allowed. Allow it in your browser's site settings.";
     case "missing":
       return "No microphone was found. Plug one in, or skip speaking for now.";

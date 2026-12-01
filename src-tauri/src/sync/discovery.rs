@@ -11,7 +11,7 @@
 //! Plain broadcast rather than mDNS: a phone can send one without holding a
 //! multicast lock, and the answer comes back to it directly.
 //!
-//! The messages: `POLSKI/1 Q <tag> <me>` and `POLSKI/1 R <tag> <id> <port>`.
+//! The messages: `ESPANOL/1 Q <tag> <me>` and `ESPANOL/1 R <tag> <id> <port>`.
 
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -208,27 +208,27 @@ mod tests {
     #[test]
     fn junk_is_ignored() {
         assert_eq!(parse_query("hello"), None);
-        assert_eq!(parse_reply("POLSKI/1 R tag id notaport"), None);
-        assert_eq!(parse_reply("POLSKI/1 R tag id 47812"), Some(("tag", "id", 47812)));
+        assert_eq!(parse_reply("ESPANOL/1 R tag id notaport"), None);
+        assert_eq!(parse_reply("ESPANOL/1 R tag id 47812"), Some(("tag", "id", 47812)));
         // Another app's answers are not ours.
         assert_eq!(parse_reply("TALLY/1 R tag id 47812"), None);
-        assert_eq!(parse_query("POLSKI/1 Q tag me"), Some(("tag", "me")));
+        assert_eq!(parse_query("ESPANOL/1 Q tag me"), Some(("tag", "me")));
     }
 
     #[test]
     fn probes_go_to_the_broadcast_address_and_last_known_peers() {
         let t = targets(&["192.168.1.5:47812".into(), "garbage".into(), "192.168.1.5:50000".into()], app::DISCOVERY_PORT);
-        assert_eq!(t, vec!["255.255.255.255:47811".parse().unwrap(), "192.168.1.5:47811".parse().unwrap()]);
+        assert_eq!(t, vec!["255.255.255.255:47841".parse().unwrap(), "192.168.1.5:47841".parse().unwrap()]);
         // Its own ports, not Tally's (47821/47822) or Dansk's (47831/47832):
         // two apps on one device would otherwise fight over the discovery port.
-        assert_eq!((app::DISCOVERY_PORT, app::SYNC_PORT), (47811, 47812));
+        assert_eq!((app::DISCOVERY_PORT, app::SYNC_PORT), (47841, 47842));
     }
 
     #[test]
     fn a_vault_tag_is_eight_bytes_of_its_hash() {
         let tag = vault_tag("v");
         assert_eq!(tag.len(), 16);
-        assert_eq!(tag, hex::encode(&Sha256::digest(b"polski-vault:v")[..8]));
+        assert_eq!(tag, hex::encode(&Sha256::digest(b"espanol-vault:v")[..8]));
         assert_ne!(vault_tag("w"), tag);
     }
 }

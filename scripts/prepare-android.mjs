@@ -18,13 +18,13 @@ if (activities.length !== 1) throw new Error(`Expected one MainActivity, found $
 const activity = readFileSync(join(root, "src-tauri/android/MainActivity.kt"), "utf8");
 const packageName = (source) => source.match(/^package\s+(\S+)/m)?.[1];
 if (packageName(readFileSync(activities[0], "utf8")) !== packageName(activity)) {
-  throw new Error("Generated Android package does not match Polski's MainActivity.");
+  throw new Error("Generated Android package does not match Español's MainActivity.");
 }
 const manifestPath = join(main, "AndroidManifest.xml");
 const manifest = readFileSync(manifestPath, "utf8");
 let matched = false;
 const patched = manifest.replace(/<activity\b[^>]*>/g, (tag) => {
-  if (!/android:name="(?:\.|com\.madsbuch\.learnpolish\.)MainActivity"/.test(tag)) return tag;
+  if (!/android:name="(?:\.|com\.rydahl\.learnspanish\.)MainActivity"/.test(tag)) return tag;
   matched = true;
   if (/android:windowSoftInputMode="[^"]*"/.test(tag)) {
     return tag.replace(/android:windowSoftInputMode="[^"]*"/, 'android:windowSoftInputMode="adjustResize"');
@@ -101,4 +101,4 @@ writeFileSync(join(main, "res/xml/data_extraction_rules.xml"), rules);
 writeFileSync(activities[0], activity);
 writeFileSync(manifestPath, noBackup);
 cpSync(join(root, "src-tauri/icons/android"), join(main, "res"), { recursive: true });
-console.log("Prepared Polski's Android package, keyboard handling, backup rules and launcher icons.");
+console.log("Prepared Español's Android package, keyboard handling, backup rules and launcher icons.");

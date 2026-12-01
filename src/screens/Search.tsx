@@ -22,7 +22,7 @@ type Kind = "words" | "sentences";
 /** Enough to scroll through, few enough to stay responsive on a phone. */
 const PAGE = 200;
 
-/** Every word and sentence in the app, searchable in Polish or English. */
+/** Every word and sentence in the app, searchable in Spanish or English. */
 export function Search({ courses, onBack }: { courses: CourseProgress[]; onBack: () => void }) {
   const [section, setSection] = useState<Kind>("words");
   const [query, setQuery] = useState("");
@@ -64,7 +64,7 @@ export function Search({ courses, onBack }: { courses: CourseProgress[]; onBack:
         <input
           type="search"
           value={query}
-          placeholder={`Search ${section} in Polish or English`}
+          placeholder={`Search ${section} in Spanish or English`}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}

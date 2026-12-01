@@ -16,7 +16,7 @@ import { placeUnder, useDismiss, WordPopover, type Tapped } from "./WordPopover"
  * in view, and tapping a line jumps there. Without Suno's timings the lyrics
  * are shown whole, so there is always something to read along with.
  *
- * Tapping a Polish word shows what it means (singalong.rs: the song's
+ * Tapping a Spanish word shows what it means (singalong.rs: the song's
  * course, what it was written from, the learner's words), or offers the
  * tutor when nothing is known. *Sing along* turns some words into blanks a
  * few seconds before their line, to fill before the line ends — from three
@@ -217,7 +217,7 @@ export function FollowLyrics({ item }: { item: TakeItem }) {
     setMarks((m) => ({ ...m, [active]: right ? "right" : "missed" }));
   }
 
-  /** A Polish line's words, each tappable; in Sing along, its blank. */
+  /** A Spanish line's words, each tappable; in Sing along, its blank. */
   function words(text: string, i: number, polish: boolean, gloss: string | null) {
     if (!polish) return text;
     const blank = singing ? blanks.get(i) : undefined;

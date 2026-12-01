@@ -24,7 +24,7 @@ export function WordChat({
 }: {
   itemKind: string;
   itemId: string;
-  /** The Polish, shown as the sheet's title. */
+  /** The Spanish, shown as the sheet's title. */
   title: string;
   /** For a line of a conversation ("line"): what it means; for a word of a song ("lyric") or a story ("story"): its line. */
   meaning?: string;

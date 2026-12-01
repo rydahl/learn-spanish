@@ -1,12 +1,12 @@
 //! What kind of mistake an answer was: worked out in Rust when the answer
 //! is graded, and written with it to the learning log (learnlog.rs), so the
-//! screens and the tutor can say *what* the learner finds hard — the Polish
-//! letters, the endings, the order, a sound, a preposition — not just how
+//! screens and the tutor can say *what* the learner finds hard — the
+//! accents, the endings, the order, a sound, a preposition — not just how
 //! often they miss.
 //!
 //! One class per answer, the most telling one that fits, in this order:
 //! a sound contrast or a preposition (the card was about exactly that), the
-//! Polish letters alone, the order alone, an ending, a typo, some words
+//! accents alone, the order alone, an ending, a typo, some words
 //! right (a sentence), and otherwise a word not known.
 
 use serde::{Deserialize, Serialize};
@@ -18,7 +18,7 @@ use crate::tiles::{self, Ending};
 
 /// Every class, with what the screens call it.
 pub const CLASSES: &[(&str, &str)] = &[
-    ("diacritics", "Polish letters"),
+    ("diacritics", "Accents"),
     ("ending", "Endings"),
     ("word_order", "Word order"),
     ("sound_contrast", "Sounds"),
@@ -41,7 +41,8 @@ pub(crate) const PICKED: &[&str] = &[
 ];
 
 /// Prepositions of place, for a scene's statements.
-const PREPOSITIONS: &[&str] = &["pod", "na", "w", "we", "nad", "przed", "za", "obok", "przy", "między", "koło", "u", "do", "z", "od", "naprzeciwko", "wokół"];
+/// The first word of each place phrase ("debajo" of "debajo de").
+const PREPOSITIONS: &[&str] = &["debajo", "encima", "sobre", "en", "dentro", "al", "junto", "delante", "detrás", "cerca", "lejos", "entre", "enfrente"];
 
 /// An answer, as graded: everything the classes are told apart by.
 #[derive(Debug, Default)]
@@ -56,14 +57,14 @@ pub struct Graded<'a> {
     pub options: &'a [String],
     /// What the card showed (a true-or-false scene card: the statement).
     pub prompt: &'a str,
-    /// The Polish the card is about (a scene card: the true sentence).
+    /// The Spanish the card is about (a scene card: the true sentence).
     pub pl: &'a str,
     /// A sentence's endings (word-order tiles).
     pub endings: &'a [Ending],
 }
 
 /// One word of a sentence, compared: what was expected, what was given,
-/// and how it went (r right, a Polish letters off, w wrong, e wrong ending,
+/// and how it went (r right, a accents off, w wrong, e wrong ending,
 /// m missing, x extra, o out of order).
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WordResult {
@@ -90,7 +91,7 @@ impl Mistake {
 }
 
 /// Lower case, letters kept as written (unlike [`normalize`], which folds
-/// the Polish letters away).
+/// the accents away).
 fn plain(text: &str) -> String {
     tiles::fold(text)
 }
@@ -116,15 +117,15 @@ pub fn distance(a: &str, b: &str) -> usize {
 }
 
 /// The same word with another ending: a shared stem of at least three
-/// letters (Polish letters folded), and short different tails ("kawę" and
-/// "kawą", "dom" and "domu", "czytam" and "czytasz").
+/// letters (accents folded), and short different tails ("rojo" and
+/// "roja", "casa" and "casas", "hablo" and "hablas").
 pub fn same_stem(a: &str, b: &str) -> bool {
     let (a, b) = (normalize(a), normalize(b));
     let (ac, bc): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
     let shared = ac.iter().zip(&bc).take_while(|(x, y)| x == y).count();
     let raw_differ = a != b || ac.len() != bc.len();
     let (ta, tb): (Vec<char>, Vec<char>) = (ac[shared..].to_vec(), bc[shared..].to_vec());
-    // Letters swapped round ("dziekjue" for "dziekuje") are a slip of the
+    // Letters swapped round ("garcias" for "gracias") are a slip of the
     // fingers, not an ending.
     let mut sa = ta.clone();
     let mut sb = tb.clone();
@@ -132,20 +133,20 @@ pub fn same_stem(a: &str, b: &str) -> bool {
     sb.sort_unstable();
     let swapped = !ta.is_empty() && sa == sb;
     // So is a letter dropped or added before an ending that is still there
-    // ("jablo" for "jabłko").
+    // ("manzna" for "manzana").
     let (short, long) = if ta.len() <= tb.len() { (&ta, &tb) } else { (&tb, &ta) };
     let dropped = !short.is_empty() && long.ends_with(short);
     shared >= 3 && ta.len() <= 4 && tb.len() <= 4 && !swapped && !dropped && (raw_differ || shared < ac.len())
 }
 
-/// Only the Polish letters differ ("czesc" for "cześć", "zolw" for "żółw").
+/// Only the accents differ ("cancion" for "canción", "ano" for "año").
 fn only_diacritics(expected: &str, given: &str) -> bool {
     let (e, g) = (plain(expected), plain(given));
     e != g && normalize(&e) == normalize(&g) && !normalize(&e).is_empty()
 }
 
 /// The first word of each, when they differ: the preposition of a place
-/// phrase ("pod stołem" → "pod").
+/// phrase ("debajo de la mesa" → "debajo").
 fn first_word(text: &str) -> String {
     words(text).into_iter().next().unwrap_or_default()
 }
@@ -169,7 +170,7 @@ pub fn classify(g: &Graded) -> Mistake {
         return gaps(g);
     }
     if g.correct {
-        // Right, but with Polish letters left off (typing forgives them).
+        // Right, but with accents left off (typing forgives them).
         return if only_diacritics(g.expected, given) { Mistake::of("diacritics", format!("{}→{}", plain(g.expected), plain(given))) } else { Mistake::default() };
     }
     if normalize(given).is_empty() {
@@ -195,7 +196,7 @@ fn one_answer(exercise: &str, expected: &str, given: &str) -> Mistake {
         return Mistake::of("diacritics", what);
     }
     let (ew, gw) = (words(expected), words(given));
-    // Picking an English meaning: endings and sounds are Polish matters.
+    // Picking an English meaning: endings and sounds are Spanish matters.
     let polish = exercise != "recognise";
     if ew.len() > 1 && ew.len() == gw.len() {
         let (mut a, mut b) = (ew.iter().map(|w| normalize(w)).collect::<Vec<_>>(), gw.iter().map(|w| normalize(w)).collect::<Vec<_>>());
@@ -393,90 +394,97 @@ mod tests {
     }
 
     #[test]
-    fn polish_letters_left_off() {
-        assert_eq!(wrong("type", "żółw", "zolw").class, "diacritics");
+    fn accents_left_off() {
+        assert_eq!(wrong("type", "pingüino", "pinguino").class, "diacritics");
         // Typing forgives them: right, but noted.
-        let right = classify(&Graded { exercise: "type", expected: "cześć", given: "czesc", correct: true, ..Graded::default() });
-        assert_eq!((right.class, right.detail.as_str()), ("diacritics", "cześć→czesc"));
-        let clean = classify(&Graded { exercise: "type", expected: "cześć", given: "Cześć!", correct: true, ..Graded::default() });
+        let right = classify(&Graded { exercise: "type", expected: "canción", given: "cancion", correct: true, ..Graded::default() });
+        assert_eq!((right.class, right.detail.as_str()), ("diacritics", "canción→cancion"));
+        let clean = classify(&Graded { exercise: "type", expected: "canción", given: "¡Canción!", correct: true, ..Graded::default() });
         assert_eq!(clean.class, "");
     }
 
     #[test]
     fn endings_word_order_typos_and_unknown_words() {
-        let ending = wrong("type", "kawę", "kawy");
-        assert_eq!((ending.class, ending.detail.as_str()), ("ending", "kawę→kawy"));
-        assert_eq!(wrong("type", "w domu", "w dom").class, "ending");
-        assert_eq!(wrong("type", "czytam", "czytasz").class, "ending");
-        assert_eq!(wrong("type", "Mam kota", "Kota mam").class, "word_order");
-        assert_eq!(wrong("type", "dziękuję", "dziekjue").class, "typo");
-        assert_eq!(wrong("type", "jabłko", "jablo").class, "typo");
-        assert_eq!(wrong("produce", "kot", "kod").class, "lookalike", "a pick is never a typo");
-        assert_eq!(wrong("type", "pies", "samochód").class, "unknown_word");
-        assert_eq!(wrong("type", "pies", "").detail, "no answer");
+        let ending = wrong("type", "hablo", "hablas");
+        assert_eq!((ending.class, ending.detail.as_str()), ("ending", "hablo→hablas"));
+        assert_eq!(wrong("type", "la casa roja", "la casa rojo").class, "ending");
+        assert_eq!(wrong("type", "casas", "casa").class, "ending");
+        assert_eq!(wrong("type", "Tengo un gato", "Un gato tengo").class, "word_order");
+        assert_eq!(wrong("type", "gracias", "garcias").class, "typo");
+        assert_eq!(wrong("type", "manzana", "manzna").class, "typo");
+        assert_eq!(wrong("produce", "gato", "pato").class, "lookalike", "a pick is never a typo");
+        assert_eq!(wrong("type", "perro", "coche").class, "unknown_word");
+        assert_eq!(wrong("type", "perro", "").detail, "no answer");
         // A gloss with alternatives: the nearest counts.
         assert_eq!(wrong("recognise", "piece, bit", "bite").class, "lookalike");
     }
 
     #[test]
     fn sounds_heard_as_their_neighbour() {
-        let m = wrong("type", "proszę", "prosię");
-        assert_eq!((m.class, m.contrast.as_str(), m.detail.as_str()), ("sound_contrast", "sz or ś", "sz→si"));
-        let options = vec!["kąt".to_string(), "kot".to_string()];
-        let missed = classify(&Graded { exercise: "soundPair", expected: "kąt", given: "kot", options: &options, ..Graded::default() });
-        assert_eq!((missed.class, missed.contrast.as_str(), missed.detail.as_str()), ("sound_contrast", "ą or o, a", "ą→o"));
-        let heard = classify(&Graded { exercise: "soundPair", expected: "kot", given: "kot", correct: true, options: &options, ..Graded::default() });
-        assert_eq!((heard.class, heard.contrast.as_str(), heard.detail.as_str()), ("", "ą or o, a", "o"));
+        let m = wrong("type", "perro", "pero");
+        assert_eq!((m.class, m.contrast.as_str(), m.detail.as_str()), ("sound_contrast", "r or rr", "rr→r"));
+        let options = vec!["papa".to_string(), "papá".to_string()];
+        let missed = classify(&Graded { exercise: "soundPair", expected: "papá", given: "papa", options: &options, ..Graded::default() });
+        assert_eq!((missed.class, missed.contrast.as_str(), missed.detail.as_str()), ("sound_contrast", "Where the stress falls", "á→a"));
+        let heard = classify(&Graded { exercise: "soundPair", expected: "papa", given: "papa", correct: true, options: &options, ..Graded::default() });
+        assert_eq!((heard.class, heard.contrast.as_str(), heard.detail.as_str()), ("", "Where the stress falls", "a"));
     }
 
     #[test]
     fn prepositions_in_a_scene() {
-        let pick = wrong("sceneWhere", "pod stołem", "na stole");
-        assert_eq!((pick.class, pick.detail.as_str()), ("preposition", "pod→na"));
+        let pick = wrong("sceneWhere", "debajo de la mesa", "encima de la mesa");
+        assert_eq!((pick.class, pick.detail.as_str()), ("preposition", "debajo→encima"));
         let believed = classify(&Graded {
             exercise: "sceneWhere",
-            expected: "Fałsz",
-            given: "Prawda",
-            prompt: "Kot jest na stole.",
-            pl: "Kot jest pod stołem.",
+            expected: "Falso",
+            given: "Verdadero",
+            prompt: "El gato está encima de la mesa.",
+            pl: "El gato está debajo de la mesa.",
             ..Graded::default()
         });
-        assert_eq!((believed.class, believed.detail.as_str()), ("preposition", "pod→na"));
-        let doubted = classify(&Graded { exercise: "sceneWhere", expected: "Prawda", given: "Fałsz", prompt: "Kot jest pod stołem.", pl: "Kot jest pod stołem.", ..Graded::default() });
-        assert_eq!(doubted.detail, "pod→?");
+        assert_eq!((believed.class, believed.detail.as_str()), ("preposition", "debajo→encima"));
+        let doubted = classify(&Graded {
+            exercise: "sceneWhere",
+            expected: "Verdadero",
+            given: "Falso",
+            prompt: "El gato está debajo de la mesa.",
+            pl: "El gato está debajo de la mesa.",
+            ..Graded::default()
+        });
+        assert_eq!(doubted.detail, "debajo→?");
     }
 
     #[test]
     fn sentences_word_by_word() {
-        let checked = crate::dictation::check("Poproszę kawę z mlekiem.", "Poprosze kawy z mlekiem");
-        let m = classify(&Graded { exercise: "dictation", expected: "Poproszę kawę z mlekiem.", given: "Poprosze kawy z mlekiem", correct: checked.correct, diff: &checked.words, ..Graded::default() });
-        assert_eq!((m.class, m.detail.as_str()), ("ending", "aerr"));
-        let checked = crate::dictation::check("Mieszkam w Krakowie.", "Mieszkam w domu.");
+        let checked = crate::dictation::check("Hablo español con mi madre.", "Hablas espanol con mi madre");
+        let m = classify(&Graded { exercise: "dictation", expected: "Hablo español con mi madre.", given: "Hablas espanol con mi madre", correct: checked.correct, diff: &checked.words, ..Graded::default() });
+        assert_eq!((m.class, m.detail.as_str()), ("ending", "earrr"));
+        let checked = crate::dictation::check("Vivo en Madrid.", "Vivo en casa.");
         let m = classify(&Graded { exercise: "dictation", expected: "", given: "", correct: checked.correct, diff: &checked.words, ..Graded::default() });
         assert_eq!((m.class, m.words.len()), ("partial", 3));
-        let spoken = crate::speaking::check("Chcę żyć", "Chcę szyć");
+        let spoken = crate::speaking::check("Tengo un perro", "Tengo un pero");
         let m = classify(&Graded { exercise: "sayIt", correct: spoken.correct, diff: &spoken.words, ..Graded::default() });
-        assert_eq!((m.class, m.contrast.as_str()), ("sound_contrast", "ż or sz"));
-        let letters = crate::dictation::check("Dzień dobry", "Dzien dobry");
+        assert_eq!((m.class, m.contrast.as_str()), ("sound_contrast", "r or rr"));
+        let letters = crate::dictation::check("Buenos días", "Buenos dias");
         let m = classify(&Graded { exercise: "dictation", correct: letters.correct, diff: &letters.words, ..Graded::default() });
         assert_eq!(m.class, "diacritics");
     }
 
     #[test]
     fn tiles_tell_endings_from_order() {
-        let endings = vec![Ending { form: "kawę".into(), base: "kawa".into(), wrong: vec!["kawy".into(), "kawą".into()] }];
-        let m = classify(&Graded { exercise: "wordOrder", expected: "Poproszę kawę.", given: "Poproszę kawą.", endings: &endings, ..Graded::default() });
-        assert_eq!((m.class, m.detail.as_str()), ("ending", "kawę→kawą"));
-        assert_eq!(m.words.iter().map(|w| w.s).collect::<String>(), "re");
-        let m = classify(&Graded { exercise: "wordOrder", expected: "Ja mam kota.", given: "Mam ja kota.", endings: &endings, ..Graded::default() });
-        assert_eq!((m.class, m.detail.as_str()), ("word_order", "oor"));
+        let endings = vec![Ending { form: "hablo".into(), base: "hablar".into(), wrong: vec!["hablas".into(), "habla".into()] }];
+        let m = classify(&Graded { exercise: "wordOrder", expected: "Yo hablo español.", given: "Yo hablas español.", endings: &endings, ..Graded::default() });
+        assert_eq!((m.class, m.detail.as_str()), ("ending", "hablo→hablas"));
+        assert_eq!(m.words.iter().map(|w| w.s).collect::<String>(), "rer");
+        let m = classify(&Graded { exercise: "wordOrder", expected: "Yo tengo un gato.", given: "Tengo yo un gato.", endings: &endings, ..Graded::default() });
+        assert_eq!((m.class, m.detail.as_str()), ("word_order", "oorr"));
     }
 
     #[test]
     fn gaps_one_by_one() {
-        let m = wrong("gapFill", "kawę | mleka | herbatę", "kawę | mleko | herbatę");
+        let m = wrong("gapFill", "hablo | casas | roja", "hablo | casa | roja");
         assert_eq!((m.class, m.words.iter().map(|w| w.s).collect::<String>().as_str()), ("ending", "rer"));
-        let m = wrong("gapFill", "kawę | mleka | herbatę", "kawę | pies | dom");
+        let m = wrong("gapFill", "hablo | casas | roja", "hablo | perro | coche");
         assert_eq!(m.class, "partial");
     }
 }

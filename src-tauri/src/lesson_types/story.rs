@@ -1,5 +1,5 @@
 //! Stories: a short illustrated story read panel by panel — a picture, one
-//! to three Polish sentences under it (each to hear, normally or slowly, in
+//! to three Spanish sentences under it (each to hear, normally or slowly, in
 //! the voice of whoever says it; each word tappable for its meaning) — with
 //! a quick question after each panel: who, what or where; which picture
 //! shows a sentence; or which of two things happened first. Its last page
@@ -21,7 +21,7 @@ pub const TYPE: LessonType = LessonType {
     id: "story",
     name: "Story",
     icon: "story",
-    description: "A short illustrated story told panel by panel — a picture and one to three Polish sentences under it, to hear and to tap for meanings — with a quick question after each panel, then its new words practised. It stays readable as a picture book on its page.",
+    description: "A short illustrated story told panel by panel — a picture and one to three Spanish sentences under it, to hear and to tap for meanings — with a quick question after each panel, then its new words practised. It stays readable as a picture book on its page.",
     tutor_hint: "For reading and listening in context (create_story_lesson): 4–8 panels at the lesson's level, built from the course's words, with 1–4 characters each described by how they look so every picture shows them the same.",
     run: Run::Exercises(build),
     path: PathGroup::Sentences,

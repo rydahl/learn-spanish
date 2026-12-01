@@ -177,10 +177,10 @@ export function describeHeld(held: SyncHeld[]): string {
 export function syncErrorText(error: string): string {
   const e = error.toLowerCase();
   if (e.includes("no answer") || e.includes("refused") || e.includes("unreachable") || e.includes("couldn't reach"))
-    return "Couldn't reach the other device. Is Polski open on it, on the same Wi-Fi?";
-  if (e.includes("different version")) return "The other device runs another version of Polski. Update both.";
+    return "Couldn't reach the other device. Is Español open on it, on the same Wi-Fi?";
+  if (e.includes("different version")) return "The other device runs another version of Español. Update both.";
   if (e.includes("expired or was already used")) return "That code has expired or was used already. Show a new one.";
-  if (e.includes("not a polski pairing code") || e.includes("damaged")) return "That isn't a Polski code, or it was cut short.";
+  if (e.includes("not an espanol pairing code") || e.includes("damaged")) return "That isn't an Español code, or it was cut short.";
   if (e.includes("removed from this vault") || e.includes("no longer) in this vault"))
     return "This device was removed from your devices. Join again to sync.";
   if (e.includes("a sync is running")) return "A sync is running. Try again in a moment.";

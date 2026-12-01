@@ -411,7 +411,7 @@ function MathTex({ tex, display = false }: { tex: string; display?: boolean }) {
   );
 }
 
-/** `[[say: …]]`: the Polish, with buttons to hear it normally and slowly. */
+/** `[[say: …]]`: the Spanish, with buttons to hear it normally and slowly. */
 function Say({ body }: { body: string }) {
   const voice = /^([fm]):\s*(.+)$/.exec(body);
   const gender = voice ? voice[1] : undefined;

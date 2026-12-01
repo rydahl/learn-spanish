@@ -138,7 +138,7 @@ pub fn links_for(conn: &mut Conn, a: &NewAttempt) -> Result<Vec<Link>> {
             out.extend(words_in(conn, a, text, None, &[], a.lesson_id, "in_line")?);
         }
         Some("lesson") if !a.pl.trim().is_empty() && a.exercise != "checkin" => {
-            // A card about a whole lesson with Polish on it (a story
+            // A card about a whole lesson with Spanish on it (a story
             // question, a scene card): the words in it.
             let role = role_in(&lesson_type(conn, a.lesson_id)?);
             let found = words_in(conn, a, a.pl, None, &[], a.lesson_id, role)?;

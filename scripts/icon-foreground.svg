@@ -18,9 +18,9 @@
     </filter>
   </defs>
       <g filter="url(#shadow)" transform="translate(512 512) scale(0.62) translate(-512 -490)">
-    <!-- Speech bubble: Polish is something you speak. -->
+    <!-- Speech bubble: Spanish is something you speak. -->
     <path fill="#fff" d="M362 228h300a150 150 0 0 1 150 150v188a150 150 0 0 1-150 150H448l-118 98c-14 12-35 1-32-17l14-92A150 150 0 0 1 212 566V378a150 150 0 0 1 150-150z"/>
-    <!-- Ł: the letter that only Polish has. -->
+    <!-- Ł: the letter that only Spanish has. -->
     <g fill="url(#red)">
       <rect x="440" y="326" width="92" height="300" rx="20"/>
       <rect x="440" y="542" width="226" height="84" rx="20"/>

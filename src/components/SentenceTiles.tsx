@@ -6,11 +6,11 @@ import { hapticTick } from "../lib/haptics";
 import type { Exercise, TileEnding } from "../lib/schemas";
 
 /*
- * Sentence tiles: build the Polish sentence from its words. Drag a tile into
+ * Sentence tiles: build the Spanish sentence from its words. Drag a tile into
  * the sentence line (or tap it: it goes to the end), drag it along the line
  * to move it, out of the line to take it back. A tile whose word needs
  * another ending shows its dictionary form ("kawa") with a dotted line under
- * it; once placed, tap it to pick the ending ("kawę"). Tapping a placed
+ * it; once placed, tap it to pick the ending ("hablo"). Tapping a placed
  * tile without endings takes it back out.
  *
  * Motion: a picked-up tile lifts (it scales up a touch and casts a shadow)
@@ -20,7 +20,7 @@ import type { Exercise, TileEnding } from "../lib/schemas";
  * untransformed, as DESIGN.md's Motion rules ask inside a scroller).
  */
 
-/** Lower case without punctuation, Polish letters kept: how the core compares tiles (tiles.rs). */
+/** Lower case without punctuation, accents kept: how the core compares tiles (tiles.rs). */
 export function foldTile(text: string) {
   return text
     .split(/\s+/)

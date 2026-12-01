@@ -1,6 +1,6 @@
 # Governing principles
 
-What Polski is for, and the rules that settle design questions. When a change
+What Español is for, and the rules that settle design questions. When a change
 is unclear, or two parts of the app disagree, these decide. They come from the
 app's owner; change them only on their word.
 
@@ -82,7 +82,7 @@ app's owner; change them only on their word.
 13. **Lesson types are modular.** A lesson type is declared in one place, and
     nothing else branches on it (see `ADDING_A_LESSON_TYPE.md`).
 
-14. **Polski and Dansk are separate codebases.** They share features, not
+14. **Español and Dansk are separate codebases.** They share features, not
     code, and may diverge.
 
 15. **Ids are tagged, and shown as titles.** Every row has a TypeID that says

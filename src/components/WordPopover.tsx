@@ -5,7 +5,7 @@ import { useBackLayer } from "../lib/navigation";
 import type { GlossWord } from "../lib/schemas";
 
 /*
- * What a tapped Polish word means, in a small popover under it (or over it
+ * What a tapped Spanish word means, in a small popover under it (or over it
  * when there is no room below): its dictionary form when it was a form of
  * it, its meaning, and the tutor to talk to about it — or, when nothing is
  * known, the tutor to ask. Shared by the music player's transcript

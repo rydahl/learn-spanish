@@ -163,9 +163,9 @@ jobs:
           "$tools/apksigner" sign \
             --ks key.jks --ks-pass env:KEYSTORE_PASSWORD \
             --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \
-            --out out/Polski-android-universal.apk aligned.apk
-          "$tools/apksigner" verify --print-certs out/Polski-android-universal.apk
-          "$tools/zipalign" -c -P 16 4 out/Polski-android-universal.apk
+            --out out/Espanol-android-universal.apk aligned.apk
+          "$tools/apksigner" verify --print-certs out/Espanol-android-universal.apk
+          "$tools/zipalign" -c -P 16 4 out/Espanol-android-universal.apk
           # apksigner also writes a v4 signature file for incremental installs;
           # it is not needed to install the APK, so keep it out of the release.
           rm -f out/*.idsig
@@ -225,7 +225,7 @@ jobs:
             find src-tauri/target/universal-apple-darwin/release/bundle -maxdepth 2 >&2 || true
             exit 1
           fi
-          cp "${dmgs[0]}" out/Polski-macos-universal.dmg
+          cp "${dmgs[0]}" out/Espanol-macos-universal.dmg
           ls -lh out
 
       - uses: actions/upload-artifact@v7
@@ -272,14 +272,14 @@ jobs:
 
           ### Install
 
-          **Android** — download `Polski-android-universal.apk`, then open it on the
+          **Android** — download `Espanol-android-universal.apk`, then open it on the
           phone and allow installation from this source. Notifications need to be
           granted once, in the app's Settings screen.
 
-          **macOS** — download `Polski-macos-universal.dmg` (Apple Silicon and Intel,
-          macOS 10.15 or later), open it and drag Polski into Applications. The app is
+          **macOS** — download `Espanol-macos-universal.dmg` (Apple Silicon and Intel,
+          macOS 10.15 or later), open it and drag Español into Applications. The app is
           not notarized yet, so the first launch is blocked: either run
-          `xattr -dr com.apple.quarantine /Applications/Polski.app` in Terminal, or try to
+          `xattr -dr com.apple.quarantine /Applications/Español.app` in Terminal, or try to
           open it once and then choose *Open Anyway* in System Settings → Privacy &
           Security.
 

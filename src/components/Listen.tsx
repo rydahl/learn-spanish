@@ -45,7 +45,7 @@ export function ListenButtons({ text, gender }: { text: string; gender?: string 
 }
 
 /**
- * The letters of `right` that `typed` had otherwise ("prosze" for "proszę"):
+ * The letters of `right` that `typed` had otherwise ("cancion" for "canción"):
  * the word with those letters marked. Folding is letter for letter, so the
  * two line up.
  */
@@ -69,14 +69,14 @@ function MarkedLetters({ right, typed }: { right: string; typed: string }) {
 
 const STATUS_LABEL: Record<DiffWord["status"], string> = {
   right: "right",
-  accents: "right, mind the Polish letters",
+  accents: "right, mind the accents",
   wrong: "wrong",
   missing: "missing",
   extra: "not in the sentence",
 };
 
 /**
- * A dictation, word by word: right words in green, a word with its Polish
+ * A dictation, word by word: right words in green, a word with its Spanish
  * letters left off in green with the letters marked, a wrong word struck
  * through with the right one after it, a word left out shown dashed, and a
  * word that wasn't said struck through. The words land one after another,
@@ -113,7 +113,7 @@ export function DictationDiff({ words, label = "What you wrote, word by word" }:
       </p>
       {accents > 0 ? (
         <Text variant="caption" tone="dim">
-          Polish letters marked: accepted without them, but mind them.
+          Accents marked: accepted without them, but mind them.
         </Text>
       ) : null}
     </Stack>

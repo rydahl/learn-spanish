@@ -312,7 +312,7 @@ pub fn other_course(conn: &mut Conn) -> Result<CourseId> {
     ensure(conn, OTHER, OTHER_TITLES.0, OTHER_TITLES.1, "One-off lessons that belong to no course.")
 }
 
-/// The Other lessons folder's English and Polish titles.
+/// The Other lessons folder's English and Spanish titles.
 pub const OTHER_TITLES: (&str, &str) = ("Other lessons", "Inne lekcje");
 
 /// The open-ended course of older databases ("Grammar & culture"), for
@@ -474,7 +474,7 @@ pub fn order_lessons(conn: &mut Conn, course_id: CourseId, lesson_ids: &[LessonI
 // Items
 // ---------------------------------------------------------------------------
 
-/// The Polish of every word a course's lessons own, lowercased.
+/// The Spanish of every word a course's lessons own, lowercased.
 fn course_words_known(conn: &mut Conn, course_id: CourseId) -> Result<HashSet<String>> {
     Ok(course_words::table
         .filter(course_words::course_id.eq(course_id))
@@ -485,7 +485,7 @@ fn course_words_known(conn: &mut Conn, course_id: CourseId) -> Result<HashSet<St
         .collect())
 }
 
-/// The Polish of every sentence a course's lessons own, lowercased.
+/// The Spanish of every sentence a course's lessons own, lowercased.
 fn course_sentences_known(conn: &mut Conn, course_id: CourseId) -> Result<HashSet<String>> {
     Ok(course_sentences::table
         .filter(course_sentences::course_id.eq(course_id))
@@ -634,7 +634,7 @@ pub fn extend(
 }
 
 /// Puts items into one lesson, after what it has. Items it already holds (by
-/// their Polish) are skipped; returns how many.
+/// their Spanish) are skipped; returns how many.
 pub fn insert_items(conn: &mut Conn, lesson_id: LessonId, items: &Items) -> Result<i64> {
     let mut skipped = 0;
 
@@ -742,7 +742,7 @@ pub fn insert_items(conn: &mut Conn, lesson_id: LessonId, items: &Items) -> Resu
     Ok(skipped)
 }
 
-/// Removes words or sentences (matched on their Polish text) from a course's
+/// Removes words or sentences (matched on their Spanish text) from a course's
 /// lessons, along with their review history. A drill left with nothing to
 /// practise goes too.
 pub fn remove_items(

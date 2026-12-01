@@ -1,6 +1,6 @@
 # Sync between devices
 
-Polski keeps one learner's data on several devices (a phone and a computer)
+Español keeps one learner's data on several devices (a phone and a computer)
 in step, directly between them on the same network. No server. The design is
 Tally's sync engine (`madsbuch/tally`, `src-tauri/src/sync/`), ported from
 sqlx to Diesel and fitted to this schema. Where this file and Tally differ,
@@ -110,13 +110,13 @@ this file says why.
 
 ## Transport (as Tally)
 
-- **Discovery:** UDP broadcast on port 47811, `POLSKI/1 Q <tag> <me>` answered
-  by `POLSKI/1 R <tag> <id> <port>`; the tag is the first 8 bytes of
-  `sha256("polski-vault:" + vault_id)`. (Dansk: `DANSK/1`, `dansk-vault:`, and
+- **Discovery:** UDP broadcast on port 47841, `ESPANOL/1 Q <tag> <me>` answered
+  by `ESPANOL/1 R <tag> <id> <port>`; the tag is the first 8 bytes of
+  `sha256("espanol-vault:" + vault_id)`. (Polski: `POLSKI/1`, `polski-vault:` and ports 47811/47812; Dansk: `DANSK/1`, `dansk-vault:`, and
   its own ports, 47831/47832, so the two apps never meet. Tally, on 47821/47822,
   is a third: each app on one device needs its own discovery port, since only
   one can answer on a port.)
-- **Connection:** TCP (preferred port 47812), Noise `XX_25519_ChaChaPoly_BLAKE2s`
+- **Connection:** TCP (preferred port 47842), Noise `XX_25519_ChaChaPoly_BLAKE2s`
   for sync and `XXpsk3` with the QR's one-time token for pairing; messages in
   MessagePack, chunked, at most 256 MiB; a peer's static key must be in
   `vault_devices` and not in `vault_revocations`.
@@ -129,7 +129,7 @@ this file says why.
   connected.
 - **Discovery answers** that couldn't start (another program on the port) are
   tried again every round.
-- **Pairing:** the QR holds `polski-pair:1:` + the vault, the host's id, name,
+- **Pairing:** the QR holds `espanol-pair:1:` + the vault, the host's id, name,
   key and addresses, and a token valid for 10 minutes, used once.
 - **Protocol:** `Hello` → `Seen` → the client pulls → `YourTurn` → the server
   pulls → `Finished` → digests compared (skipped when nothing changed).

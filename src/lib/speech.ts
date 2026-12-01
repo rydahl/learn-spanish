@@ -1,10 +1,10 @@
 /**
- * Polish audio, from one of two sources:
+ * Spanish audio, from one of two sources:
  *
  *  1. OpenRouter, synthesised in Rust and cached in SQLite. Works everywhere,
  *     including Android's WebView, which does not implement `speechSynthesis`.
  *  2. The platform's own speech engine, when it has one. Free and instant, but
- *     absent on Android and silent without a Polish voice installed.
+ *     absent on Android and silent without a Spanish voice installed.
  *
  * The AI voice wins when it is configured, because it is the only option that
  * is guaranteed to work on the phone.
@@ -29,12 +29,12 @@ const aiVoiceReady = () => hasKey && hasVoice;
 /** Names the actual blocker, rather than blaming whichever engine ran last. */
 function unavailableReason(): string {
   if (hasVoice && !hasKey) {
-    return "Add your OpenRouter API key in Settings → AI — the Polish voice needs it.";
+    return "Add your OpenRouter API key in Settings → AI — the Spanish voice needs it.";
   }
   if (hasKey && !hasVoice) {
-    return "Choose a Polish voice in Settings → Voices & sound to hear this.";
+    return "Choose a Spanish voice in Settings → Voices & sound to hear this.";
   }
-  return "No speech on this device yet. Set up an OpenRouter key in Settings → AI to hear Polish.";
+  return "No speech on this device yet. Set up an OpenRouter key in Settings → AI to hear Spanish.";
 }
 
 // ---------------------------------------------------------------- native path
@@ -50,7 +50,11 @@ function polishVoice(): SpeechSynthesisVoice | null {
   const voices = speechSynthesis.getVoices();
   // Voices load asynchronously on some platforms; don't cache an empty answer.
   if (voices.length === 0) return null;
-  cachedVoice = voices.find((v) => v.lang.toLowerCase().startsWith("pl")) ?? null;
+  // Castilian first (es-ES), then any Spanish voice.
+  cachedVoice =
+    voices.find((v) => v.lang.toLowerCase().replace("_", "-") === "es-es") ??
+    voices.find((v) => v.lang.toLowerCase().startsWith("es")) ??
+    null;
   return cachedVoice;
 }
 
@@ -69,7 +73,7 @@ function speakNatively(text: string, rate: number): boolean {
   try {
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "pl-PL";
+    utterance.lang = "es-ES";
     utterance.rate = rate * speed;
     const voice = polishVoice();
     if (voice) utterance.voice = voice;
@@ -133,7 +137,7 @@ export function usingAiVoice(): boolean {
 export class SpeechError extends Error {}
 
 /**
- * Speaks Polish. Resolves once playback has started; rejects only when the AI
+ * Speaks Spanish. Resolves once playback has started; rejects only when the AI
  * voice was asked for and could not deliver, so the UI can explain why.
  */
 export async function speak(text: string, gender = "", rate = 0.85): Promise<void> {

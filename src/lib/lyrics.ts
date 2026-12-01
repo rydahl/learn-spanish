@@ -2,12 +2,12 @@
  * Lyrics as plain text, so a draft can be edited in one textarea:
  *
  *   [Verse]
- *   Good morning | Dzień dobry
+ *   Good morning | Buenos días
  *   [Chorus]
- *   A coffee with milk, please | Poproszę kawę z mlekiem
+ *   A coffee with milk, please | Un café con leche, por favor
  *
- * English on the left, Polish on the right. Verses sing both, English first;
- * the chorus sings only the Polish.
+ * English on the left, Spanish on the right. Verses sing both, English first;
+ * the chorus sings only the Spanish.
  */
 import type { SongSection, SongSectionKind } from "./schemas";
 
@@ -60,7 +60,7 @@ export function textToSections(text: string): SongSection[] {
       sections.push(current);
     }
     const bar = line.indexOf("|");
-    // A line without "|" is taken as Polish only.
+    // A line without "|" is taken as Spanish only.
     current.lines.push(
       bar < 0 ? { en: "", pl: line } : { en: line.slice(0, bar).trim(), pl: line.slice(bar + 1).trim() },
     );

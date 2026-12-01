@@ -343,7 +343,7 @@ pub fn untagged_count(conn: &mut Conn) -> Result<i64> {
 }
 
 /// Untagged lessons, words and sentences, a page of them, for the tutor:
-/// (id, Polish or title, English, course).
+/// (id, Spanish or title, English, course).
 pub fn untagged(conn: &mut Conn, course_id: Option<CourseId>, limit: i64) -> Result<Vec<(String, String, String, String)>> {
     #[derive(QueryableByName)]
     struct Row {

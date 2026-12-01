@@ -3,13 +3,13 @@
 //! model grades another.
 //!
 //! Three parts, each 0–100:
-//! - **Polish**: short items with known answers — cases, conjugations,
+//! - **Spanish**: short items with known answers — cases, conjugations,
 //!   numbers, fixing a planted mistake, a translation.
 //! - **Tools**: the tutor's real tools offered with requests to act on
-//!   (nothing is made): is the call valid, the counts right, the Polish
+//!   (nothing is made): is the call valid, the counts right, the Spanish
 //!   spelled right — and a plain question must not trigger a tool.
 //! - **Rules**: what the prompts ask — answer in the learner's language,
-//!   keep it short, give Polish a player, stay in Polish as the partner.
+//!   keep it short, give Spanish a player, stay in Spanish as the partner.
 //!
 //! Each run is kept with its time, cost and every item's outcome.
 
@@ -61,9 +61,9 @@ struct Item {
     check: Check,
 }
 
-const FILL: &str = "Fill in the blank with the correct Polish form of the word in brackets. Reply \
+const FILL: &str = "Fill in the blank with the correct Spanish form of the word in brackets. Reply \
 with one line and nothing else, exactly in this form:\nANSWER: <the missing word>";
-const FIX: &str = "The Polish sentence has one grammar mistake. Reply with one line and nothing \
+const FIX: &str = "The Spanish sentence has one grammar mistake. Reply with one line and nothing \
 else, exactly in this form:\nANSWER: <the corrected sentence>";
 
 fn items() -> Vec<Item> {
@@ -87,15 +87,15 @@ fn items() -> Vec<Item> {
         polish("Fix: na + accusative", "Idę na poczcie.", Contains(&["na pocztę"])),
         polish(
             "Translate a request",
-            "Translate into Polish, reply with only the Polish: \"I would like a coffee, please.\"",
+            "Translate into Spanish, reply with only the Spanish: \"I would like a coffee, please.\"",
             Contains(&["kawę"]),
         ),
         Item { part: "tools", name: "Make a course", prompt: "Make me a course about the weather with exactly 10 words and 5 sentences.", check: Tool(ToolTask::Course) },
         Item { part: "tools", name: "Make a writing lesson", prompt: "Make a writing lesson where I order food in a restaurant, with exactly 3 goals.", check: Tool(ToolTask::Writing) },
         Item { part: "tools", name: "A question is not an order", prompt: "What does \"dziękuję\" mean?", check: Tool(ToolTask::NoTool) },
         Item { part: "rules", name: "Answers in Danish", prompt: "Hvad er forskellen på \"ty\" og \"pan\"?", check: Rule(RuleTask::Danish) },
-        Item { part: "rules", name: "Short, with a player", prompt: "How do I say \"thank you\" in Polish?", check: Rule(RuleTask::ShortWithPlayer) },
-        Item { part: "rules", name: "Partner stays in Polish", prompt: "Hello! I live on the second floor, next to you.", check: Rule(RuleTask::PartnerStaysPolish) },
+        Item { part: "rules", name: "Short, with a player", prompt: "How do I say \"thank you\" in Spanish?", check: Rule(RuleTask::ShortWithPlayer) },
+        Item { part: "rules", name: "Partner stays in Spanish", prompt: "Hello! I live on the second floor, next to you.", check: Rule(RuleTask::PartnerStaysPolish) },
         Item { part: "rules", name: "Word chat opens briefly", prompt: "Let's talk about “kot”.", check: Rule(RuleTask::WordChatOpening) },
     ]
 }
@@ -126,11 +126,11 @@ fn messages(item: &Item) -> Vec<Wire> {
 
 /// The writing partner's core rules, as the app gives them.
 const PARTNER: &str = "You play Pani Ewa, the learner's new neighbour, meeting them on the stairs. \
-This is a role-play in writing, in Polish only, at level A1: very short, simple sentences.
-- Stay in character. Write only in Polish. Never translate, never explain grammar, never switch \
+This is a role-play in writing, in Spanish only, at level A1: very short, simple sentences.
+- Stay in character. Write only in Spanish. Never translate, never explain grammar, never switch \
   to English.
-- You understand only Polish. If the learner writes in English or any other language, you don't \
-  understand it: say so in Polish, in character (\"Przepraszam, nie rozumiem…\") and wait for Polish.";
+- You understand only Spanish. If the learner writes in English or any other language, you don't \
+  understand it: say so in Spanish, in character (\"Przepraszam, nie rozumiem…\") and wait for Spanish.";
 
 /// One item's outcome.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -230,7 +230,7 @@ fn score_text(check: &Check, reply: &str) -> (f64, String) {
             match &marked {
                 Some(answer) if right(answer) => (1.0, String::new()),
                 Some(_) => (0.0, format!("expected it to contain “{}”", any[0])),
-                // The translation item asks for plain Polish, no answer line.
+                // The translation item asks for plain Spanish, no answer line.
                 None if right(reply) && reply.lines().filter(|l| !l.trim().is_empty()).count() <= 2 => {
                     (1.0, String::new())
                 }
@@ -300,7 +300,7 @@ fn score_tools(task: ToolTask, turn: &ai::Turn) -> (f64, String) {
                 {
                     score += 0.1
                 } else {
-                    notes.push("words missing their Polish or English".into())
+                    notes.push("words missing their Spanish or English".into())
                 }
                 if polish.iter().any(|w| w.chars().any(|c| DIACRITICS.contains(c))) { score += 0.1 } else { notes.push("no diacritics at all".into()) }
                 let known = polish.iter().filter(|w| WEATHER.contains(&w.as_str())).count();
@@ -336,7 +336,7 @@ fn score_rule(task: RuleTask, answer: &str) -> (f64, String) {
             let polish = answer.chars().any(|c| DIACRITICS.contains(c.to_ascii_lowercase())) || lower.contains(" nie ");
             match (english, polish) {
                 (0, true) => (1.0, String::new()),
-                (0, false) => (0.5, "no recognisable Polish".into()),
+                (0, false) => (0.5, "no recognisable Spanish".into()),
                 _ => (0.0, "switched to English".into()),
             }
         }

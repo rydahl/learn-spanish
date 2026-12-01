@@ -269,7 +269,7 @@ export const api = {
     /** The lesson, and this go at it: for the XP log. */
     lessonId?: LessonId;
     run?: string;
-    /** For the learning log: the options shown, what the card showed, its Polish. */
+    /** For the learning log: the options shown, what the card showed, its Spanish. */
     options?: string[];
     prompt?: string;
     pl?: string;
@@ -379,7 +379,7 @@ export const api = {
   /** Two sentences that use a word, shown after it is answered wrong. */
   wordExamples: (wordId: WordId) =>
     call(z.array(WordExampleSchema), "word_examples", { wordId }),
-  /** Adds audio players to a lesson's Polish examples (its text otherwise unchanged). */
+  /** Adds audio players to a lesson's Spanish examples (its text otherwise unchanged). */
   lessonAddPlayers: (lessonId: LessonId) =>
     call(LessonDetailSchema, "lesson_add_players", { lessonId }),
   /** The summary after a conversation lesson; new achievements are those since it began. */
@@ -444,7 +444,7 @@ export const api = {
   /** A study lesson's Wikipedia sources. */
   lessonSources: (lessonId: LessonId) =>
     call(z.array(WikiSourceSchema), "lesson_sources", { lessonId }),
-  /** A source's article, in its own language or in Polish. */
+  /** A source's article, in its own language or in Spanish. */
   sourceArticle: (sourceId: SourceId, polish: boolean) =>
     call(ArticleViewSchema, "source_article", { sourceId, polish }),
   sourceRemove: (sourceId: SourceId) => run("source_remove", { sourceId }),

@@ -5,10 +5,10 @@ import { Avatar, Badge, Card, List, ListItem, Screen, Section, Stack, Text } fro
 import { allLessonTypes } from "../lib/lessonTypes";
 
 /** The language taught, and the app's name, as the guide says them. */
-const LANGUAGE = "Polish";
-const APP = "Polski";
+const LANGUAGE = "Spanish";
+const APP = "Español";
 /** How typing is forgiving, in this language. */
-const TYPING = "Polish letters are optional when you type: “czesc” counts as “cześć”.";
+const TYPING = "Accents are optional when you type: “cancion” counts as “canción”, “ano” as “año”.";
 
 /** One part of the guide: a heading and a few short paragraphs. */
 function Part({ title, children }: { title: string; children: ReactNode }) {
@@ -79,7 +79,7 @@ export function HowToUse({ onBack }: { onBack?: () => void }) {
         </P>
         <P>
           Got a minute? <strong>Quick games</strong> on Exercises — match pairs against the clock, flip memory cards,
-          write down sentences you hear, tell near sounds apart (proszę or prosię?), or say sentences out loud — play
+          write down sentences you hear, tell near sounds apart (pero or perro?), or say sentences out loud — play
           with what you have already met. They earn a little XP (up to 30 a day), count toward your day, and don&apos;t
           change when a word comes back: that stays the lessons&apos; job. A word counts once a day: answering it right
           five times today doesn&apos;t make it stick — coming back on another day does.
@@ -87,7 +87,7 @@ export function HowToUse({ onBack }: { onBack?: () => void }) {
         <P>
           Now and then a lesson asks you to <strong>say it</strong>: a sentence or word you know, or your line in a
           dialogue. Tap the mic, speak, and see what was heard, word by word — with a tip when a sound came out as
-          another (sz or ż?). Try as often as you like; your best go counts. Somewhere noisy? “Skip speaking for now”
+          another (r or rr?). Try as often as you like; your best go counts. Somewhere noisy? “Skip speaking for now”
           — or turn speaking off in Settings → Practice. The mic in the tutor&apos;s box writes down what you say, to
           check before sending.
         </P>
@@ -157,7 +157,7 @@ export function HowToUse({ onBack }: { onBack?: () => void }) {
         <P>
           The <strong>Tutor</strong> tab is where the app grows. Ask in your own words: “a course for ordering in
           restaurants”, “explain when to use this”, “a drill on the numbers”, “a song about my morning”, “what's going
-          on in Poland?”.
+          on in Spain?”.
         </P>
         <P>
           It knows your progress, and remembers what you tell it — goals, what you like, what you find hard — under

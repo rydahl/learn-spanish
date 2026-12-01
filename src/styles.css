@@ -2457,7 +2457,7 @@ button.id-chip {
 .diff-word[data-status="accents"] {
   color: var(--mint-ink);
 }
-/* A Polish letter left off: the word counts, the letter is pointed at. */
+/* A accent left off: the word counts, the letter is pointed at. */
 .diff-letter {
   color: var(--gold-ink);
   background: none;
@@ -2652,7 +2652,7 @@ button.id-chip {
   padding: 0 var(--space-1);
 }
 
-/* A Polish word to tap for its meaning. Colours only (see .follow-line). */
+/* A Spanish word to tap for its meaning. Colours only (see .follow-line). */
 .lyric-word {
   cursor: pointer;
   border-radius: var(--radius-sm);
@@ -3150,7 +3150,7 @@ button.id-chip {
   }
 }
 
-/* The sentences: Polish large, the speaker above a line they say. */
+/* The sentences: Spanish large, the speaker above a line they say. */
 .story-lines {
   position: relative;
   display: flex;

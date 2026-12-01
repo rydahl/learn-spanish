@@ -20,7 +20,7 @@ import { onEvent } from "../lib/events";
 import { BenchProgressSchema } from "../lib/schemas";
 
 const PARTS: { key: "polish" | "tools" | "rules"; label: string }[] = [
-  { key: "polish", label: "Polish" },
+  { key: "polish", label: "Spanish" },
   { key: "tools", label: "Tools" },
   { key: "rules", label: "Rules" },
 ];
@@ -88,9 +88,9 @@ export function Benchmark({ onClose }: { onClose: () => void }) {
     <Sheet title="Benchmark" onClose={onClose}>
       <Stack gap={4}>
         <Text variant="small" tone="dim">
-          About 20 short tests of the jobs this app gives a model: correct Polish (cases, verbs, fixing a mistake),
+          About 20 short tests of the jobs this app gives a model: correct Spanish (cases, verbs, fixing a mistake),
           using the tutor's tools properly, and following the app's rules — your language, short answers, staying in
-          Polish as the writing partner. Scored by fixed rules, not by another model. A run costs a few cents at most.
+          Spanish as the writing partner. Scored by fixed rules, not by another model. A run costs a few cents at most.
         </Text>
         <Field label="Model to test">
           <select value={model} onChange={(event) => setModel(event.target.value)} disabled={running}>

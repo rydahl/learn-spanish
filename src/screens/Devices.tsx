@@ -119,13 +119,13 @@ export function Devices({ onBack }: { onBack?: () => void }) {
         has them.
       </p>
       <p>
-        Both devices need to be on the same Wi-Fi with Polski open. Changes go
+        Both devices need to be on the same Wi-Fi with Español open. Changes go
         over within seconds. The phone also syncs in the background about every
         half hour when it is on Wi-Fi.
       </p>
       <p>
         A computer's firewall can stop the phone from reaching it. That's fine:
-        the computer asks the phone every few seconds while Polski is open on
+        the computer asks the phone every few seconds while Español is open on
         it.
       </p>
     </>
@@ -530,7 +530,7 @@ function JoinSheet({ onClose }: { onClose: () => void }) {
     try {
       if (!(await cameraAllowed())) {
         toast(
-          "Polski needs the camera to scan. Allow it in the app's settings.",
+          "Español needs the camera to scan. Allow it in the app's settings.",
         );
         await openAppSettings().catch(() => undefined);
         return;
@@ -564,7 +564,7 @@ function JoinSheet({ onClose }: { onClose: () => void }) {
             {webcam ? (
               <>
                 <WebcamScanner
-                  prefix="polski-pair:"
+                  prefix="espanol-pair:"
                   onCode={webcamCode}
                   onError={webcamError}
                 />
@@ -586,7 +586,7 @@ function JoinSheet({ onClose }: { onClose: () => void }) {
               <textarea
                 rows={3}
                 value={pasted}
-                placeholder="polski-pair:1:…"
+                placeholder="espanol-pair:1:…"
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
@@ -634,7 +634,7 @@ function JoinSheet({ onClose }: { onClose: () => void }) {
         ) : null}
 
         {step.kind === "joining" ? (
-          <Loading label="Joining… copying the other device's data. Keep Polski open on both." />
+          <Loading label="Joining… copying the other device's data. Keep Español open on both." />
         ) : null}
 
         {step.kind === "done" ? (

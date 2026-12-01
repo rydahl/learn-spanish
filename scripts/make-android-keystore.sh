@@ -7,7 +7,7 @@
 set -euo pipefail
 
 OUT="${1:-upgrade-key.jks}"
-ALIAS="${ALIAS:-polski}"
+ALIAS="${ALIAS:-espanol}"
 
 if [[ -e "$OUT" ]]; then
   echo "Refusing to overwrite existing $OUT" >&2
@@ -29,7 +29,7 @@ keytool -genkeypair \
   -validity 10000 \
   -storepass "$PASSWORD" \
   -keypass "$PASSWORD" \
-  -dname "CN=Polski, OU=Personal, O=Polski, C=DK"
+  -dname "CN=Español, OU=Personal, O=Español, C=DK"
 
 cat <<INFO
 

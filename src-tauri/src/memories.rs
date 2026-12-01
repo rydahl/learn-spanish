@@ -203,7 +203,7 @@ Using memory:
 - Use what you remember: tailor examples, vocabulary and suggestions to it, without reciting it back.
 - Save a memory with `remember` when you learn something that will still matter in later \
   conversations: a goal (\"wants to order food in Kraków in May\"), a preference (\"likes \
-  short drills, hates long word lists\"), context (\"partner's family speaks only Polish\"), a \
+  short drills, hates long word lists\"), context (\"partner's family speaks only Spanish\"), a \
   strength, or a struggle (\"mixes up the instrumental and locative after 'z'\"). One fact per \
   memory, in a short third-person sentence. Don't save small talk, one-off requests, what the \
   app already records (scores, streaks, lessons), or anything sensitive the learner did not \

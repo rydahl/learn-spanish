@@ -70,8 +70,8 @@ pub async fn make(db: &Db, word_id: WordId) -> Result<Option<Vec<Example>>> {
     let (pl, en, pos) = &word;
     let Some((key, model)) = ai else { return Ok(None) };
     let prompt = format!(
-        "A beginner learning Polish just got this word wrong: \"{pl}\" ({pos}) — \"{en}\".\n\
-         Write two short, natural, everyday Polish sentences (A1–A2, at most 8 words each) that \
+        "A beginner learning Spanish just got this word wrong: \"{pl}\" ({pos}) — \"{en}\".\n\
+         Write two short, natural, everyday Spanish sentences (A1–A2, at most 8 words each) that \
          use it in the meaning \"{en}\", each with its English translation. Use the word in \
          different contexts, in the form shown where natural. Reply with only JSON: \
          {{\"examples\": [{{\"pl\": \"…\", \"en\": \"…\"}}, {{\"pl\": \"…\", \"en\": \"…\"}}]}}"

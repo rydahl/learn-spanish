@@ -41,57 +41,58 @@ pub const MAX_STATEMENTS: usize = 6;
 /// The prepositions whose sentences can be checked against the boxes (see
 /// [`holds`]): a sentence the picture does not bear out is never asked.
 // Spec: PIC-4
-pub const PREPOSITIONS: &[&str] = &["pod", "na", "nad", "obok", "przy", "w"];
+pub const PREPOSITIONS: &[&str] = &["debajo de", "encima de", "sobre", "en", "dentro de", "al lado de", "junto a"];
 
-/// What a place preposition means, and the case it takes when it says
-/// where something is (with the endings to look for), for explaining a
-/// "Where is it?" answer. Prepositions the tutor may use only in wrong
-/// phrases ("za", "przed") are here too, so those can be explained as well.
-pub fn preposition_meaning(word: &str) -> Option<(&'static str, &'static str, &'static str)> {
+/// What a place preposition means and how it is written in full, from the
+/// first word of a place phrase ("debajo" in "debajo de la mesa"), for
+/// explaining a "Where is it?" answer. Prepositions the tutor may use only
+/// in wrong phrases ("detrás de", "delante de") are here too, so those can
+/// be explained as well.
+pub fn preposition_meaning(word: &str) -> Option<(&'static str, &'static str)> {
     Some(match word {
-        "pod" => ("under", "instrumental", "-em, -ą, -ami"),
-        "nad" => ("above", "instrumental", "-em, -ą, -ami"),
-        "za" => ("behind", "instrumental", "-em, -ą, -ami"),
-        "przed" => ("in front of", "instrumental", "-em, -ą, -ami"),
-        "na" => ("on", "locative", "-e, -u, -ach"),
-        "w" | "we" => ("in", "locative", "-e, -u, -ach"),
-        "przy" => ("by", "locative", "-e, -u, -ach"),
-        "obok" => ("next to", "genitive", "-a, -u, -y, -i"),
+        "debajo" => ("under", "debajo de"),
+        "encima" => ("on top of, above", "encima de"),
+        "sobre" => ("on", "sobre"),
+        "en" => ("in or on", "en"),
+        "dentro" => ("inside", "dentro de"),
+        "al" => ("next to", "al lado de"),
+        "junto" => ("next to", "junto a"),
+        "delante" => ("in front of", "delante de"),
+        "detrás" => ("behind", "detrás de"),
+        "cerca" => ("near", "cerca de"),
+        "lejos" => ("far from", "lejos de"),
+        "entre" => ("between", "entre"),
         _ => return None,
     })
 }
 
 /// Why a "Where is it?" answer is what it is, in plain English: what the
-/// preposition said means, what the picture shows instead, and — when the
-/// two take different cases — why the ending changes with it. `shown` is
-/// the place as the card said it (the right phrase, or a wrong one).
+/// preposition said means and what the picture shows instead — and, where
+/// de or a meets el, that they merge (del, al). `shown` is the place as the
+/// card said it (the right phrase, or a wrong one).
 pub fn explain_place(statement: &Statement, shown: &str) -> String {
     let first = |phrase: &str| phrase.split_whitespace().next().unwrap_or("").to_lowercase();
-    let last = |phrase: &str| phrase.split_whitespace().last().unwrap_or("").to_string();
     let right = statement.phrase.as_str();
-    let Some((means, case, endings)) = preposition_meaning(&first(right)) else {
+    let Some((means, full)) = preposition_meaning(&first(right)) else {
         return format!("In the picture: “{right}” — {}.", statement.en.trim_end_matches('.'));
     };
-    let truth = format!("In the picture it's “{right}”: {} means {means}.", first(right));
+    let truth = format!("In the picture it's “{right}”: {full} means {means}.");
+    let merged = |phrase: &str| {
+        let words: Vec<String> = phrase.split_whitespace().map(str::to_lowercase).collect();
+        if words.iter().skip(1).any(|w| w == "del") {
+            " De and el merge into del."
+        } else if words.iter().any(|w| w == "al") && !phrase.to_lowercase().starts_with("al lado") {
+            " A and el merge into al."
+        } else {
+            ""
+        }
+    };
     if shown.trim().eq_ignore_ascii_case(right.trim()) {
-        return format!("{truth} {} takes the {case} here ({endings}): {}.", first(right), last(right));
+        return format!("{truth}{}", merged(right));
     }
     match preposition_meaning(&first(shown)) {
-        Some((wrong_means, wrong_case, wrong_endings)) => {
-            let ending = if wrong_case == case {
-                format!("Both take the {case} ({endings}).")
-            } else {
-                format!(
-                    "The ending changes with it: {} takes the {wrong_case} ({wrong_endings}) — {} — and {} the {case} ({endings}) — {}.",
-                    first(shown),
-                    last(shown),
-                    first(right),
-                    last(right)
-                )
-            };
-            format!("“{shown}” would mean {wrong_means}. {truth} {ending}")
-        }
-        None => format!("“{shown}” doesn't fit the picture. {truth} {} takes the {case} ({endings}).", first(right)),
+        Some((wrong_means, wrong_full)) => format!("“{shown}” would mean {wrong_means} ({wrong_full}). {truth}"),
+        None => format!("“{shown}” doesn't fit the picture. {truth}"),
     }
 }
 /// The longest side a scene is kept at: sharp on a large screen, a few
@@ -160,20 +161,24 @@ const SAME_BOX: f64 = 0.85;
 
 /// Whether a sentence's preposition is borne out by where its two things
 /// are: the subject under, on, above, beside or in the object. Lenient
-/// where a drawing can be (a cat "pod stołem" may stick out a little), strict
-/// where it matters (under is below, not beside).
+/// where a drawing can be (a cat "debajo de la mesa" may stick out a
+/// little), strict where it matters (under is below, not beside); en is
+/// either on or in.
 pub fn holds(preposition: &str, subject: &Area, object: &Area) -> bool {
     let (sx, sy) = subject.centre();
     let (ox, oy) = object.centre();
     let shared = subject.shared_width(object);
+    let on = sy < oy && shared > 0.3 && subject.y < object.y + object.h / 2.0;
+    let inside = sx > object.x && sx < object.x + object.w && sy > object.y && sy < object.y + object.h;
     match preposition {
-        "pod" => sy > oy && shared > 0.3,
-        "na" => sy < oy && shared > 0.3 && subject.y < object.y + object.h / 2.0,
-        "nad" => sy < object.y + object.h * 0.2 && shared > 0.0,
+        "debajo de" => sy > oy && shared > 0.3,
+        "sobre" => on,
+        "encima de" => sy < object.y + object.h * 0.2 && shared > 0.0,
+        "en" => on || inside,
         // Side by side: further apart across than up and down, and not one
         // inside the other.
-        "obok" | "przy" => (sx - ox).abs() > (sy - oy).abs() * 0.8 && subject.iou(object) < 0.5,
-        "w" => sx > object.x && sx < object.x + object.w && sy > object.y && sy < object.y + object.h,
+        "al lado de" | "junto a" => (sx - ox).abs() > (sy - oy).abs() * 0.8 && subject.iou(object) < 0.5,
+        "dentro de" => inside,
         _ => false,
     }
 }
@@ -312,7 +317,7 @@ fn first_meaning(en: &str) -> &str {
 pub fn image_prompt(description: &str, things: &[Thing], arrangement: &[String]) -> String {
     let list = things.iter().map(|t| first_meaning(&t.en).to_string()).collect::<Vec<_>>().join(", ");
     let mut prompt = format!(
-        "Draw one illustrated scene for a Polish vocabulary lesson: {}. These things must be in it, \
+        "Draw one illustrated scene for a Spanish vocabulary lesson: {}. These things must be in it, \
          each one clearly visible, whole, unmistakable and apart from the others — not overlapping, \
          not hidden behind anything, not cut off at the edges — and each only once: {list}.",
         description.trim().trim_end_matches('.')
@@ -323,7 +328,7 @@ pub fn image_prompt(description: &str, things: &[Thing], arrangement: &[String])
     prompt.push_str(
         " Style: a flat, colourful vector illustration with simple shapes and soft light, like a \
          picture book: one scene seen from the front, every one of those things large enough to \
-         point at, a calm background with few other objects. A hint of Poland where it fits. \
+         point at, a calm background with few other objects. A hint of Spain where it fits. \
          Landscape, 4:3. No text, letters, words or numbers anywhere in the image.",
     );
     prompt
@@ -334,7 +339,7 @@ pub fn locate_prompt(things: &[Thing]) -> String {
     let list = things
         .iter()
         .enumerate()
-        .map(|(i, t)| format!("{}. {} (Polish: {})", i + 1, first_meaning(&t.en), t.pl))
+        .map(|(i, t)| format!("{}. {} (Spanish: {})", i + 1, first_meaning(&t.en), t.pl))
         .collect::<Vec<_>>()
         .join("\n");
     format!(
@@ -364,9 +369,9 @@ pub struct Statement {
     pub subject: WordId,
     pub object: WordId,
     pub preposition: String,
-    /// The words of `pl` that say where: "pod stołem".
+    /// The words of `pl` that say where: "debajo de la mesa".
     pub phrase: String,
-    /// The same place said wrongly for this picture: "na stole".
+    /// The same place said wrongly for this picture: "encima de la mesa".
     pub wrong: Vec<String>,
 }
 
@@ -410,7 +415,7 @@ pub struct SceneInfo {
     pub working: bool,
     pub description: String,
     pub card: Option<SceneCard>,
-    /// The "Where is it?" sentences the picture bears out: (Polish, English).
+    /// The "Where is it?" sentences the picture bears out: (Spanish, English).
     pub statements: Vec<(String, String)>,
 }
 
@@ -597,7 +602,7 @@ fn store_spots(conn: &mut Conn, lesson_id: LessonId, model: &str, things: &[Thin
 // ---------------------------------------------------------------------------
 
 /// A "Where is it?" sentence as the tutor writes it: its two things by
-/// their Polish.
+/// their Spanish.
 #[derive(Debug, Clone, Deserialize)]
 pub struct NewStatement {
     pub pl: String,
@@ -645,11 +650,11 @@ fn check(input: &NewScene) -> Result<()> {
     }
     for (i, thing) in input.things.iter().enumerate() {
         if thing.pl.trim().is_empty() || thing.en.trim().is_empty() {
-            return Err(Error::msg("Every thing needs its Polish and its English."));
+            return Err(Error::msg("Every thing needs its Spanish and its English."));
         }
         if !thing.pos.starts_with("n-") {
             return Err(Error::msg(format!(
-                "“{}” is not a thing you can point at: a scene's things are nouns (n-m, n-f, n-n, n-pl).",
+                "“{}” is not a thing you can point at: a scene's things are nouns (n-m, n-f, n-pl).",
                 thing.pl
             )));
         }
@@ -664,7 +669,7 @@ fn check(input: &NewScene) -> Result<()> {
         let named = |pl: &str| input.things.iter().any(|t| same(&t.pl, pl));
         if !named(&s.subject) || !named(&s.object) || same(&s.subject, &s.object) {
             return Err(Error::msg(format!(
-                "“{}”: its subject and object must be two of the scene's things, by their Polish as listed.",
+                "“{}”: its subject and object must be two of the scene's things, by their Spanish as listed.",
                 s.pl
             )));
         }
@@ -681,7 +686,7 @@ fn check(input: &NewScene) -> Result<()> {
         let wrong: Vec<&String> = s.wrong.iter().filter(|w| !w.trim().is_empty()).collect();
         if wrong.is_empty() || wrong.len() > 3 || wrong.iter().any(|w| same(w, &s.phrase)) {
             return Err(Error::msg(format!(
-                "“{}”: give 1–3 wrong phrases, each a different place for the same thing (\"na stole\" for \"pod stołem\").",
+                "“{}”: give 1–3 wrong phrases, each a different place for the same thing (\"encima de la mesa\" for \"debajo de la mesa\").",
                 s.pl
             )));
         }
@@ -1045,42 +1050,42 @@ mod tests {
         let lamp = a(0.42, 0.05, 0.1, 0.1);
         let beside = a(0.75, 0.45, 0.15, 0.25);
         let inside = a(0.4, 0.45, 0.1, 0.1);
-        assert!(holds("pod", &under, &table) && !holds("pod", &on, &table) && !holds("pod", &beside, &table));
-        assert!(holds("na", &on, &table) && !holds("na", &under, &table));
-        assert!(holds("nad", &lamp, &table) && !holds("nad", &under, &table));
-        assert!(holds("obok", &beside, &table) && holds("przy", &beside, &table) && !holds("obok", &on, &table));
-        // A wrong place is explained: what it means, what the picture
-        // shows, and why the ending changes.
+        assert!(holds("debajo de", &under, &table) && !holds("debajo de", &on, &table) && !holds("debajo de", &beside, &table));
+        assert!(holds("sobre", &on, &table) && !holds("sobre", &under, &table));
+        assert!(holds("encima de", &lamp, &table) && !holds("encima de", &under, &table));
+        assert!(holds("en", &on, &table) && holds("en", &inside, &table) && !holds("en", &beside, &table));
+        assert!(holds("al lado de", &beside, &table) && holds("junto a", &beside, &table) && !holds("al lado de", &on, &table));
+        // A wrong place is explained: what it means, and what the picture
+        // shows.
         let statement = Statement {
-            pl: "Statek jest przy nabrzeżu.".into(),
-            en: "The ship is by the waterfront.".into(),
+            pl: "El barco está al lado del muelle.".into(),
+            en: "The ship is next to the quay.".into(),
             subject: WordId::new(),
             object: WordId::new(),
-            preposition: "przy".into(),
-            phrase: "przy nabrzeżu".into(),
-            wrong: vec!["pod nabrzeżem".into()],
+            preposition: "al lado de".into(),
+            phrase: "al lado del muelle".into(),
+            wrong: vec!["debajo del muelle".into()],
         };
-        let why = explain_place(&statement, "pod nabrzeżem");
-        assert!(why.contains("would mean under") && why.contains("przy means by"), "{why}");
-        assert!(why.contains("instrumental") && why.contains("nabrzeżem") && why.contains("locative") && why.contains("nabrzeżu"), "{why}");
-        let right = explain_place(&statement, "przy nabrzeżu");
-        assert!(right.contains("przy means by") && right.contains("locative"), "{right}");
-        assert!(holds("w", &inside, &table) && !holds("w", &beside, &table));
-        assert!(!holds("za", &beside, &table), "a preposition the boxes cannot show is never borne out");
+        let why = explain_place(&statement, "debajo del muelle");
+        assert!(why.contains("would mean under") && why.contains("al lado de means next to"), "{why}");
+        let right = explain_place(&statement, "al lado del muelle");
+        assert!(right.contains("al lado de means next to") && right.contains("merge into del"), "{right}");
+        assert!(holds("dentro de", &inside, &table) && !holds("dentro de", &beside, &table));
+        assert!(!holds("detrás de", &beside, &table), "a preposition the boxes cannot show is never borne out");
     }
 
     #[test]
     fn prompts_name_every_thing() {
         let things = vec![
-            Thing { word_id: WordId::new(), pl: "zegar".into(), en: "clock".into() },
-            Thing { word_id: WordId::new(), pl: "kot".into(), en: "cat, tomcat".into() },
+            Thing { word_id: WordId::new(), pl: "reloj".into(), en: "clock".into() },
+            Thing { word_id: WordId::new(), pl: "gato".into(), en: "cat, tomcat".into() },
         ];
         let draw = image_prompt("A sunny kitchen in the morning.", &things, &["The cat is under the table.".into()]);
         assert!(draw.contains("A sunny kitchen in the morning: These") || draw.contains("A sunny kitchen in the morning. These"));
         assert!(draw.contains("clock, cat.") && draw.contains("The cat is under the table.") && draw.contains("No text"));
-        assert!(!draw.contains("zegar"), "no Polish in the picture prompt, or it may be written into the picture");
+        assert!(!draw.contains("reloj"), "no Spanish in the picture prompt, or it may be written into the picture");
         let look = locate_prompt(&things);
-        assert!(look.contains("1. clock (Polish: zegar)") && look.contains("2. cat (Polish: kot)"));
+        assert!(look.contains("1. clock (Spanish: reloj)") && look.contains("2. cat (Spanish: gato)"));
         let schema = spots_schema();
         assert_eq!(schema["properties"]["things"]["items"]["additionalProperties"], false);
     }

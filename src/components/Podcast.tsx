@@ -23,7 +23,7 @@ import { SourceList } from "./Sources";
 
 /**
  * The Wikipedia articles an episode was written from, kept with it so they
- * can be read afterwards — in the app's reader, in English or in Polish. A
+ * can be read afterwards — in the app's reader, in English or in Spanish. A
  * story has none, and shows nothing.
  */
 export function EpisodeSources({ song, onRead }: { song: Song; onRead: (source: WikiSource) => void }) {
@@ -48,7 +48,7 @@ export function EpisodeSources({ song, onRead }: { song: Song; onRead: (source: 
         title="News"
         info={
           <p>
-            The stories this episode tells, from Polish news outlets. They belong to their outlets, so they open there.
+            The stories this episode tells, from Spanish news outlets. They belong to their outlets, so they open there.
           </p>
         }
       >
@@ -84,7 +84,7 @@ export function EpisodeSources({ song, onRead }: { song: Song; onRead: (source: 
         title="Sources"
         info={
           <p>
-            The episode is written from these Wikipedia articles. Read them here — in Polish too, when Polish Wikipedia
+            The episode is written from these Wikipedia articles. Read them here — in Spanish too, when Spanish Wikipedia
             has the article. The reader can also open them on Wikipedia.
           </p>
         }
@@ -138,7 +138,7 @@ const FALLBACK: PodcastAudio = { english: true, pause: 0.8, repeats: 1, slow: fa
 
 /**
  * How an episode sounds: whether the English is said, the pause to answer
- * in, how often and how fast the Polish is said, and the voices. Changing it
+ * in, how often and how fast the Spanish is said, and the voices. Changing it
  * puts the audio together again from the sentences already read — new ones
  * only for a new speed or voice.
  */
@@ -158,8 +158,8 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
       title="Sound"
       info={
         <p>
-          Try what helps you most. A pause before the Polish gives you time to say it yourself first; hearing it twice,
-          or slowly, makes it easier to catch. Without the English you hear only Polish, with the meaning in the lyrics.
+          Try what helps you most. A pause before the Spanish gives you time to say it yourself first; hearing it twice,
+          or slowly, makes it easier to catch. Without the English you hear only Spanish, with the meaning in the lyrics.
           Making the audio again reuses every sentence already read, so it is quick and free — only a new speed or voice
           has new sentences read.
         </p>
@@ -169,7 +169,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
         <Stack gap={4}>
           <SettingRow
             label="Say the English"
-            description="Off: only Polish is heard; the meaning shows in the lyrics."
+            description="Off: only Spanish is heard; the meaning shows in the lyrics."
             control={
               <Switch
                 checked={audio.english}
@@ -181,7 +181,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
           {audio.english ? (
             <SettingRow
               stacked
-              label="Pause before the Polish"
+              label="Pause before the Spanish"
               description="Time to say it yourself first."
               control={
                 <Segmented
@@ -194,7 +194,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
           ) : null}
           <SettingRow
             stacked
-            label="Say the Polish"
+            label="Say the Spanish"
             control={
               <Segmented
                 value={String(audio.repeats)}
@@ -208,10 +208,10 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
             }
           />
           <SettingRow
-            label="Slow Polish"
+            label="Slow Spanish"
             description="Every syllable clear, a little gap between words."
             control={
-              <Switch checked={audio.slow} label="Slow Polish" onChange={(slow) => setAudio({ ...audio, slow })} />
+              <Switch checked={audio.slow} label="Slow Spanish" onChange={(slow) => setAudio({ ...audio, slow })} />
             }
           />
           {audio.english ? (
@@ -229,7 +229,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
                           { value: "one", label: "Each says their own" },
                         ]
                       : [
-                          { value: "two", label: "English and Polish apart" },
+                          { value: "two", label: "English and Spanish apart" },
                           { value: "one", label: "One voice" },
                         ]
                   }

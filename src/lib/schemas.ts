@@ -226,7 +226,7 @@ export const PairSchema = z.object({
 });
 export type Pair = z.infer<typeof PairSchema>;
 
-/** A word-order tile whose ending the learner picks ("kawa" → "kawę"). */
+/** A word-order tile whose ending the learner picks ("hablar" → "hablo"). */
 export const TileEndingSchema = z.object({
   /** Which tile: its index in the card's `tokens`. */
   token: z.number(),
@@ -342,7 +342,7 @@ export const ExerciseSchema = z.object({
   meaning: z.string(),
   /** Fill-the-gaps: sentences with one word missing; the bank is `options`. */
   gaps: z.array(GapSchema),
-  /** Memory cards: the Polish/English pairs to find. */
+  /** Memory cards: the Spanish/English pairs to find. */
   pairs: z.array(PairSchema),
   /** The item's picture (a file id), when it has one. */
   image: FileIdSchema.nullable(),
@@ -394,7 +394,7 @@ export type DictationItem = z.infer<typeof DictationItemSchema>;
 export const SoundPairSchema = z.object({
   /** A built-in pair's id; null for a word's own neighbour. */
   id: SoundPairIdSchema.nullable(),
-  /** What to listen for: "sz or ś". */
+  /** What to listen for: "r or rr". */
   label: z.string(),
   a: z.string(),
   aEn: z.string(),
@@ -523,7 +523,7 @@ export const SceneInfoSchema = z.object({
   working: z.boolean(),
   description: z.string(),
   card: SceneCardSchema.nullable(),
-  /** The "Where is it?" sentences the picture bears out: [Polish, English]. */
+  /** The "Where is it?" sentences the picture bears out: [Spanish, English]. */
   statements: z.array(z.tuple([z.string(), z.string()])),
 });
 export type SceneInfo = z.infer<typeof SceneInfoSchema>;
@@ -554,7 +554,7 @@ export const LessonDetailSchema = LessonSchema.extend({
   words: z.array(z.tuple([z.string(), z.string()])),
   sentences: z.array(z.tuple([z.string(), z.string()])),
   lastFeedback: z.string().nullable(),
-  /** Its course, as a list: [id, English title, Polish title]. */
+  /** Its course, as a list: [id, English title, Spanish title]. */
   courses: z.array(z.tuple([CourseIdSchema, z.string(), z.string()])),
   /** A conversation drill's dialogue. */
   lines: z.array(DialogueLineSchema),
@@ -705,7 +705,7 @@ export const DiffWordSchema = z.object({
   expected: z.string(),
   /** What was typed in its place; empty for a word left out. */
   given: z.string(),
-  /** "accents": right, but its Polish letters were left off — accepted, and shown. */
+  /** "accents": right, but its accents were left off — accepted, and shown. */
   status: z.enum(["right", "accents", "wrong", "missing", "extra"]),
 });
 export type DiffWord = z.infer<typeof DiffWordSchema>;
@@ -721,7 +721,7 @@ export type DictationChecked = z.infer<typeof DictationCheckedSchema>;
 export const SoundTipSchema = z.object({
   word: z.string(),
   heard: z.string(),
-  /** The contrast: "ż or sz". */
+  /** The contrast: "r or rr". */
   label: z.string(),
   /** What to try. */
   advice: z.string(),
@@ -1235,7 +1235,7 @@ export const WikiSourceSchema = z.object({
   url: z.string(),
   summary: z.string(),
   imageFileId: FileIdSchema.nullable(),
-  /** Polish Wikipedia has it too. */
+  /** Spanish Wikipedia has it too. */
   polishTitle: z.string().nullable(),
   checkedAt: z.number(),
 });
@@ -1280,7 +1280,7 @@ export type CacheProgress = z.infer<typeof CacheProgressSchema>;
 
 // ------------------------------------------------------------------ songs
 
-/** One phrase: sung in English, then in Polish (choruses: Polish only). */
+/** One phrase: sung in English, then in Spanish (choruses: Spanish only). */
 export const SongLineSchema = z.object({
   en: z.string(),
   pl: z.string(),
@@ -1320,15 +1320,15 @@ export type CastMember = z.infer<typeof CastMemberSchema>;
 
 /** How a podcast episode's audio is put together. */
 export const PodcastAudioSchema = z.object({
-  /** The English is said before each Polish sentence; off: only Polish is heard. */
+  /** The English is said before each Spanish sentence; off: only Spanish is heard. */
   english: z.boolean(),
-  /** Seconds of silence after the English, before the Polish. */
+  /** Seconds of silence after the English, before the Spanish. */
   pause: z.number(),
-  /** How many times the Polish is said. */
+  /** How many times the Spanish is said. */
   repeats: z.number(),
-  /** The Polish read slowly. */
+  /** The Spanish read slowly. */
   slow: z.boolean(),
-  /** "two" voices (English and Polish apart) or "one". */
+  /** "two" voices (English and Spanish apart) or "one". */
   voices: z.enum(["one", "two"]),
   /** Who speaks besides the narrator, each in a voice of their own. */
   cast: z.array(CastMemberSchema).optional(),
@@ -1366,7 +1366,7 @@ export interface SongOrigin {
   length: string;
   songwriterModel: string;
   revisions: string[];
-  /** What a podcast was written from: its Wikipedia article (and the Polish one). */
+  /** What a podcast was written from: its Wikipedia article (and the Spanish one). */
   sources?: PodcastSource[];
   sourceImage?: string;
   requestedArticles?: string[];
@@ -1409,7 +1409,7 @@ export const SongOriginSchema: z.ZodType<SongOrigin, z.ZodTypeDef, unknown> =
     length: z.string(),
     songwriterModel: z.string(),
     revisions: z.array(z.string()),
-    /** What a podcast was written from: its Wikipedia article (and the Polish one). */
+    /** What a podcast was written from: its Wikipedia article (and the Spanish one). */
     sources: z.array(PodcastSourceSchema).optional(),
     sourceImage: z.string().optional(),
     requestedArticles: z.array(z.string()).optional(),
@@ -1473,7 +1473,7 @@ export type SongDraft = z.infer<typeof SongDraftSchema>;
 export const PodcastCastSchema = z.enum(["narrator", "hosts", "characters"]);
 export type PodcastCast = z.infer<typeof PodcastCastSchema>;
 
-/** "pairs": English then Polish; "immersion": only Polish, in simpler sentences. */
+/** "pairs": English then Spanish; "immersion": only Spanish, in simpler sentences. */
 export const PodcastFormatSchema = z.enum(["pairs", "immersion"]);
 export type PodcastFormat = z.infer<typeof PodcastFormatSchema>;
 
@@ -1485,7 +1485,7 @@ export const PodcastRequestSchema = z.object({
   story: z.boolean().optional(),
   /** Who talks; absent: hosts for articles, characters for a story. */
   cast: PodcastCastSchema.optional(),
-  /** Today's news from Polish outlets (about `topic`, if given). */
+  /** Today's news from Spanish outlets (about `topic`, if given). */
   news: z.boolean().optional(),
   format: PodcastFormatSchema.optional(),
   length: SongLengthSchema.optional(),
@@ -1511,7 +1511,7 @@ export const TimedLineSchema = z.object({
   text: z.string(),
   /** "pl", "en", or "" for ad-libs that are not in the lyrics. */
   lang: z.string(),
-  /** For a Polish line, its English meaning. */
+  /** For a Spanish line, its English meaning. */
   gloss: z.string().nullable(),
   /** Set on the first line of a section, e.g. "Chorus". */
   section: z.string().nullable(),

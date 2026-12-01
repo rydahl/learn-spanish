@@ -61,7 +61,7 @@ pub fn vision_model(conn: &mut Conn) -> String {
 
 /// Hears the learner speak (speaking cards, the mic in the chat boxes)
 /// unless another model is chosen: Gemini Flash takes sound in the chat API
-/// (an `input_audio` part), knows Polish well, keeps to a JSON schema, and a
+/// (an `input_audio` part), knows Spanish well, keeps to a JSON schema, and a
 /// few seconds of speech cost a fraction of a cent.
 pub const DEFAULT_HEARING_MODEL: &str = "google/gemini-2.5-flash";
 
@@ -115,7 +115,7 @@ pub async fn generate_image_shaped(
         .post(format!("{BASE_URL}/chat/completions"))
         .bearer_auth(key)
         .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("X-Title", "Español")
         .json(&ImageRequest {
             model,
             messages: [ImageAsk { role: "user", content: prompt }],
@@ -192,12 +192,12 @@ pub async fn generate_image_shaped(
 }
 
 /// What every agent the learner writes with is told about the audio player
-/// it can put in a reply: `[[say: …]]` shows the Polish with 🔊 (normal) and
+/// it can put in a reply: `[[say: …]]` shows the Spanish with 🔊 (normal) and
 /// 🐢 (slow) buttons.
 pub const SAY_PLAYER: &str = "\
-Audio: write [[say: rozgrzewka]] to give the learner a small player for Polish — they can hear \
-it normally and slowly. Use it for the Polish words and example sentences in your reply, in \
-place of italics: [[say: Siedzę przy kominku.]] (\"I'm sitting by the fireplace.\"). Polish \
+Audio: write [[say: rozgrzewka]] to give the learner a small player for Spanish — they can hear \
+it normally and slowly. Use it for the Spanish words and example sentences in your reply, in \
+place of italics: [[say: Siedzę przy kominku.]] (\"I'm sitting by the fireplace.\"). Spanish \
 only, one word, phrase or sentence per tag; keep the translation outside it. Only whole words: \
 never tag syllables or pieces of a word (a voice can't say \"grzew\" on its own) — write a \
 breakdown as plain text (roz-grzew-ka) and give the whole word a player; its slow version says \
@@ -239,7 +239,7 @@ pub fn partner_model(conn: &mut Conn) -> Result<String> {
     require_model(conn)
 }
 
-/// Speech is pinned to Gemini: it handles Polish well, it is the cheapest of
+/// Speech is pinned to Gemini: it handles Spanish well, it is the cheapest of
 /// the models that do, and pinning it means the voice list can ship with the
 /// app instead of needing a network round trip to populate a dropdown.
 // Spec: AI-3
@@ -601,7 +601,7 @@ async fn request(
         .bearer_auth(key)
         // OpenRouter uses these for attribution on its dashboard.
         .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("X-Title", "Español")
         .json(&ChatRequest {
             model,
             messages: cached_messages(model, messages),
@@ -719,7 +719,7 @@ async fn post_for_reply(key: &str, body: &serde_json::Value, empty: &str) -> Res
         .post(format!("{BASE_URL}/chat/completions"))
         .bearer_auth(key)
         .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("X-Title", "Español")
         .json(body)
         .send()
         .await?;
@@ -986,7 +986,7 @@ where
         .post(format!("{BASE_URL}/chat/completions"))
         .bearer_auth(key)
         .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("X-Title", "Español")
         .header("Accept", "text/event-stream")
         .json(&ChatRequest {
             model,
@@ -1144,7 +1144,7 @@ struct SpeechRequest<'a> {
 /// A clip and the MIME type the webview needs to play it.
 pub type Clip = (String, Vec<u8>);
 
-/// Turns Polish text into playable audio bytes.
+/// Turns Spanish text into playable audio bytes.
 ///
 /// Providers disagree about what they accept, and the endpoint only tells you
 /// by rejecting the request, so this walks a short ladder of fallbacks:
@@ -1175,13 +1175,13 @@ pub fn speech_prompt(text: &str, slow: bool) -> String {
     if slow {
         // The slow version: for a line the learner needs to hear clearly.
         format!(
-            "Read the following Polish text aloud slowly and very clearly, as a teacher does for a \
-             learner: native Polish pronunciation, every syllable distinct, a short pause between \
-             words. It is Polish, not English. Say exactly this and nothing else: {text}"
+            "Read the following Spanish text aloud slowly and very clearly, as a teacher does for a \
+             learner: native Spanish pronunciation, every syllable distinct, a short pause between \
+             words. It is Spanish, not English. Say exactly this and nothing else: {text}"
         )
     } else {
         format!(
-            "Read the following Polish text aloud with native Polish pronunciation. It is Polish, \
+            "Read the following Spanish text aloud with native Spanish pronunciation. It is Spanish, \
              not English. Say exactly this and nothing else: {text}"
         )
     }
@@ -1219,7 +1219,7 @@ async fn speech_request(key: &str, model: &str, voice: &str, prompt: &str, forma
         .post(format!("{BASE_URL}/audio/speech"))
         .bearer_auth(key)
         .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("X-Title", "Español")
         .json(&SpeechRequest {
             model,
             input: prompt,

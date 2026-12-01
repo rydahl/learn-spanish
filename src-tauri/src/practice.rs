@@ -21,21 +21,20 @@ use crate::ids::*;
 // ---------------------------------------------------------------------------
 
 /// Folds away everything a learner should not be penalised for: case,
-/// punctuation, doubled spaces and missing Polish diacritics. Typing "czesc"
-/// counts as "cześć" — the correct spelling is shown in the feedback anyway.
+/// punctuation (¿ and ¡ too), doubled spaces and missing Spanish accents.
+/// Typing "cancion" counts as "canción", and "ano" as "año" — the correct
+/// spelling is shown in the feedback anyway.
 pub(crate) fn normalize(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut last_was_space = true;
     for ch in text.trim().chars() {
         let folded = match ch.to_lowercase().next().unwrap_or(ch) {
-            'ą' => 'a',
-            'ć' => 'c',
-            'ę' => 'e',
-            'ł' => 'l',
-            'ń' => 'n',
+            'á' => 'a',
+            'é' => 'e',
+            'í' => 'i',
             'ó' => 'o',
-            'ś' => 's',
-            'ź' | 'ż' => 'z',
+            'ú' | 'ü' => 'u',
+            'ñ' => 'n',
             other => other,
         };
         if folded.is_whitespace() {
@@ -68,10 +67,10 @@ fn answers_match(expected: &str, given: &str) -> bool {
         .any(|alternative| !alternative.is_empty() && alternative == given)
 }
 
-/// A typed answer one letter off a word of four letters or more ("wolno"
-/// for "wolny"): wrong, but nearly there. It is still a mistake in the log,
+/// A typed answer one letter off a word of four letters or more ("rapido"
+/// for "rápida"): wrong, but nearly there. It is still a mistake in the log,
 /// but earns half XP and is not started over (see [`submit_steps`]). Short
-/// words are left out: one letter off "kot" is another word ("kod"), not a
+/// words are left out: one letter off "gato" is another word ("pato"), not a
 /// slip. Checked like [`answers_match`]: the whole answer, or any one of its
 /// listed alternatives.
 // Spec: DRILL-3
@@ -114,7 +113,7 @@ pub struct SubmitAnswer {
     /// The options shown (a choice, a sound pair): for the learning log.
     #[serde(default)]
     pub options: Vec<String>,
-    /// What the card showed and the Polish it is about (a scene's
+    /// What the card showed and the Spanish it is about (a scene's
     /// true-or-false card: the statement and the true sentence), so the
     /// mistake can be told (mistakes.rs).
     #[serde(default)]
@@ -133,7 +132,7 @@ pub struct SubmitAnswer {
 }
 
 /// Sentence tiles, put in order (and their endings picked): checked with
-/// Polish letters kept (tiles.rs).
+/// accents kept (tiles.rs).
 pub const TILE_KINDS: &[&str] = &["wordOrder", "wordOrderTwo", "wordOrderSet"];
 
 /// Cards that are only read (a new word, a new sentence, a dialogue to read
@@ -210,10 +209,10 @@ fn submit_steps(conn: &mut Conn, answer: SubmitAnswer) -> Result<AnswerResult> {
         });
     }
 
-    // Tiles are given, not typed: their Polish letters are the point (the
+    // Tiles are given, not typed: their accents are the point (the
     // ending picked on a tile: "kawę", not "kawą"), so nothing is forgiven
     // there but case and punctuation.
-    // A dictation is compared word by word, missing Polish letters
+    // A dictation is compared word by word, missing accents
     // forgiven but shown. A sound pair is the one word or the other: they
     // differ in just the letters that folding would forgive ("tę", "te").
     // A speaking card is what the learner's best attempt was heard as,
@@ -617,10 +616,11 @@ mod tests {
 
     #[test]
     fn typing_is_forgiving_about_diacritics_and_case() {
-        assert!(answers_match("cześć", "Czesc"));
-        assert!(answers_match("dzień dobry", "  dzien   dobry "));
-        assert!(answers_match("Do widzenia!", "do widzenia"));
-        assert!(!answers_match("kot", "pies"));
+        assert!(answers_match("canción", "Cancion"));
+        assert!(answers_match("el año que viene", "  el ano   que viene "));
+        assert!(answers_match("¿Qué tal?", "que tal"));
+        assert!(answers_match("pingüino", "pinguino"));
+        assert!(!answers_match("gato", "perro"));
     }
 
     #[test]

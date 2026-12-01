@@ -2,7 +2,7 @@ import { Text } from "../design";
 import { TypedField, typedAnswer } from "./shared";
 import { defineExercise } from "./types";
 
-/** The English, and the Polish to write from memory. */
+/** The English, and the Spanish to write from memory. */
 export const typeWord = defineExercise({
   kinds: ["type"],
   typed: true,
@@ -11,7 +11,7 @@ export const typeWord = defineExercise({
   ...typedAnswer,
   render: (props) => (
     <>
-      <Text variant="eyebrow">Write it in Polish</Text>
+      <Text variant="eyebrow">Write it in Spanish</Text>
       <div className="prompt-card">
         <Text variant="display">{props.exercise.prompt}</Text>
         <Text variant="caption" tone="faint">

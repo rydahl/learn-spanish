@@ -83,7 +83,7 @@ export function CheckIn({
   from: PracticeContext;
   /** For a listening lesson: its song, playable during the check-in. */
   songId: SongId | null;
-  /** For a writing lesson: the conversation is with a partner, in Polish. */
+  /** For a writing lesson: the conversation is with a partner, in Spanish. */
   writing?: Writing | null;
   title: string;
   /** The lesson is a challenge: marked as one while it runs. */
@@ -253,7 +253,7 @@ export function CheckIn({
             <Composer
               draft={draft}
               setDraft={setDraft}
-              placeholder={writing ? "Write in Polish" : "Your answer"}
+              placeholder={writing ? "Write in Spanish" : "Your answer"}
               disabled={checkinId === null}
               dictate
               canSend={!busy}
@@ -321,7 +321,7 @@ export function CheckIn({
               {line.role !== "assistant" ? (
                 line.content
               ) : writing ? (
-                // The partner writes only Polish: one button reads the whole
+                // The partner writes only Spanish: one button reads the whole
                 // message, instead of a player after every sentence.
                 <>
                   <Markdown text={unsay(line.content)} />

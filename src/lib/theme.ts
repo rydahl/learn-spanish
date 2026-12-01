@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 export type ThemePreference = "system" | "light" | "dark";
 export type Theme = "light" | "dark";
 
-const STORAGE_KEY = "polski.theme";
+const STORAGE_KEY = "espanol.theme";
 const media = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 /** Browser chrome / status bar colour per theme; matches --bg in styles.css. */

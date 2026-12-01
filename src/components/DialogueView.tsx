@@ -29,7 +29,7 @@ function useThisConversation(lines: DialogueLine[]) {
 
 /**
  * A conversation as chat bubbles. Translations start hidden so the learner
- * reads Polish first; tapping a bubble reveals its meaning.
+ * reads Spanish first; tapping a bubble reveals its meaning.
  */
 export function DialogueView({ lines, revealAll }: { lines: DialogueLine[]; revealAll?: boolean }) {
   const [revealed, setRevealed] = useState<Set<number>>(new Set());

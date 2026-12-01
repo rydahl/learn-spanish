@@ -55,142 +55,142 @@ pub fn seed_once(conn: &mut Conn) -> Result<()> {
 fn seed(conn: &mut Conn) -> Result<()> {
     use crate::courses::Items;
     let course = courses::ensure(
-        conn, SLUG, "First steps", "Pierwsze kroki",
+        conn, SLUG, "First steps", "Primeros pasos",
         "A first look at every kind of lesson: say hello, introduce yourself, and order a coffee.",
     )?;
     let dialogue = [
-        ("Anna", "f", "Cześć! Nazywam się Anna.", "Hello! My name is Anna."),
-        ("Adam", "m", "Cześć! Nazywam się Adam.", "Hello! My name is Adam."),
-        ("Anna", "f", "Mówisz po polsku?", "Do you speak Polish?"),
-        ("Adam", "m", "Nie, mówię po angielsku.", "No, I speak English."),
-        ("Anna", "f", "Ja też mówię po angielsku.", "I also speak English."),
-        ("Adam", "m", "Dziękuję! Do widzenia.", "Thank you! Goodbye."),
+        ("Lucía", "f", "¡Hola! Me llamo Lucía.", "Hello! My name is Lucía."),
+        ("Pablo", "m", "¡Hola! Me llamo Pablo.", "Hello! My name is Pablo."),
+        ("Lucía", "f", "¿Hablas español?", "Do you speak Spanish?"),
+        ("Pablo", "m", "Un poco. Hablo inglés.", "A little. I speak English."),
+        ("Lucía", "f", "Yo también hablo inglés.", "I speak English too."),
+        ("Pablo", "m", "¡Gracias! Hasta luego.", "Thank you! See you later."),
     ].into_iter().map(|(speaker, gender, pl, en)| NewLine {
         speaker: speaker.into(), gender: gender.into(), pl: pl.into(), en: en.into(),
     }).collect::<Vec<_>>();
-    drill(conn, course, "Conversation: Pierwsze kroki", "Read a short dialogue, then fill in its missing lines.", "dialogue",
+    drill(conn, course, "Conversation: Primeros pasos", "Read a short dialogue, then fill in its missing lines.", "dialogue",
         Items { dialogue, ..Default::default() })?;
-    drill(conn, course, "Words 1", "cześć, dzień dobry, do widzenia, …", "words", Items { words: words(&[
-        ("cześć", "hello, hi", "interj"),
-        ("dzień dobry", "good morning, hello", "phr"),
-        ("do widzenia", "goodbye", "phr"),
-        ("dziękuję", "thank you", "v"),
-        ("proszę", "please; here you are", "phr"),
-        ("przepraszam", "excuse me, sorry", "v"),
+    drill(conn, course, "Words 1", "hola, buenos días, adiós, …", "words", Items { words: words(&[
+        ("hola", "hello, hi", "interj"),
+        ("buenos días", "good morning, hello", "phr"),
+        ("adiós", "goodbye", "interj"),
+        ("gracias", "thank you", "interj"),
+        ("por favor", "please", "phr"),
+        ("perdón", "sorry, excuse me", "interj"),
     ]), ..Default::default() })?;
-    drill(conn, course, "Words 2 · typing", "tak, nie, ja, …", "typing", Items { words: words(&[
-        ("tak", "yes", "part"),
-        ("nie", "no", "part"),
-        ("ja", "I", "pron"),
-        ("ty", "you", "pron"),
+    drill(conn, course, "Words 2 · typing", "sí, no, yo, …", "typing", Items { words: words(&[
+        ("sí", "yes", "part"),
+        ("no", "no", "part"),
+        ("yo", "I", "pron"),
+        ("tú", "you", "pron"),
     ]), ..Default::default() })?;
-    drill(conn, course, "Memory: languages", "po polsku, po angielsku, mówić, …", "memory", Items { words: words(&[
-        ("po polsku", "in Polish", "phr"),
-        ("po angielsku", "in English", "phr"),
-        ("mówić", "to speak", "v"),
-        ("rozumieć", "to understand", "v"),
-        ("nazywać się", "to be called", "v"),
+    drill(conn, course, "Memory: languages", "en español, en inglés, hablar, …", "memory", Items { words: words(&[
+        ("en español", "in Spanish", "phr"),
+        ("en inglés", "in English", "phr"),
+        ("hablar", "to speak", "v"),
+        ("entender", "to understand", "v"),
+        ("llamarse", "to be called", "v"),
     ]), ..Default::default() })?;
-    drill(conn, course, "Pictures: at the café", "kawa, herbata, woda, …", "pictures", Items { words: words(&[
-        ("kawa", "coffee", "n-f"),
-        ("herbata", "tea", "n-f"),
-        ("woda", "water", "n-f"),
-        ("chleb", "bread", "n-m"),
-        ("jabłko", "apple", "n-n"),
-        ("ser", "cheese", "n-m"),
+    drill(conn, course, "Pictures: at the café", "café, té, agua, …", "pictures", Items { words: words(&[
+        ("café", "coffee", "n-m"),
+        ("té", "tea", "n-m"),
+        ("agua", "water", "n-f"),
+        ("pan", "bread", "n-m"),
+        ("manzana", "apple", "n-f"),
+        ("queso", "cheese", "n-m"),
     ]), ..Default::default() })?;
-    drill(conn, course, "Sentences 1", "Cześć, nazywam się Anna.", "sentences", Items { sentences: sentences(&[
-        ("Cześć, nazywam się Anna.", "Hello, my name is Anna."),
-        ("Jak się nazywasz?", "What is your name?"),
-        ("Mówię po angielsku.", "I speak English."),
-        ("Nie rozumiem.", "I do not understand."),
+    drill(conn, course, "Sentences 1", "Hola, me llamo Lucía.", "sentences", Items { sentences: sentences(&[
+        ("Hola, me llamo Lucía.", "Hello, my name is Lucía."),
+        ("¿Cómo te llamas?", "What is your name?"),
+        ("Hablo inglés.", "I speak English."),
+        ("No entiendo.", "I do not understand."),
     ]), ..Default::default() })?;
-    drill(conn, course, "Gaps: about me", "Mam na imię Adam.", "gaps", Items { sentences: sentences(&[
-        ("Mam na imię Adam.", "My name is Adam."),
-        ("Jestem z Anglii.", "I am from England."),
-        ("Mieszkam w Krakowie.", "I live in Kraków."),
-        ("Uczę się polskiego.", "I am learning Polish."),
+    drill(conn, course, "Gaps: about me", "Me llamo Pablo.", "gaps", Items { sentences: sentences(&[
+        ("Me llamo Pablo.", "My name is Pablo."),
+        ("Soy de Inglaterra.", "I am from England."),
+        ("Vivo en Madrid.", "I live in Madrid."),
+        ("Estoy aprendiendo español.", "I am learning Spanish."),
     ]), ..Default::default() })?;
     crate::scenes::create(conn, serde_json::from_value(json!({
         "title": "Scene: in the kitchen",
         "summary": "Find the things in a kitchen, and say where they are.",
         "scene": "A small, bright kitchen: a wooden table in the middle with a mug on it, a cat asleep under the table, a lamp hanging above it, and a chair standing by the window.",
         "things": [
-            { "pl": "stół", "en": "table", "pos": "n-m" },
-            { "pl": "krzesło", "en": "chair", "pos": "n-n" },
-            { "pl": "kubek", "en": "mug", "pos": "n-m" },
-            { "pl": "kot", "en": "cat", "pos": "n-m" },
-            { "pl": "lampa", "en": "lamp", "pos": "n-f" },
-            { "pl": "okno", "en": "window", "pos": "n-n" }
+            { "pl": "mesa", "en": "table", "pos": "n-f" },
+            { "pl": "silla", "en": "chair", "pos": "n-f" },
+            { "pl": "taza", "en": "mug", "pos": "n-f" },
+            { "pl": "gato", "en": "cat", "pos": "n-m" },
+            { "pl": "lámpara", "en": "lamp", "pos": "n-f" },
+            { "pl": "ventana", "en": "window", "pos": "n-f" }
         ],
         "statements": [
-            { "pl": "Kubek jest na stole.", "en": "The mug is on the table.", "subject": "kubek", "preposition": "na", "object": "stół", "phrase": "na stole", "wrong": ["pod stołem", "obok stołu"] },
-            { "pl": "Kot śpi pod stołem.", "en": "The cat is asleep under the table.", "subject": "kot", "preposition": "pod", "object": "stół", "phrase": "pod stołem", "wrong": ["na stole", "nad stołem"] },
-            { "pl": "Lampa wisi nad stołem.", "en": "The lamp hangs above the table.", "subject": "lampa", "preposition": "nad", "object": "stół", "phrase": "nad stołem", "wrong": ["pod stołem", "na stole"] },
-            { "pl": "Krzesło stoi przy oknie.", "en": "The chair stands by the window.", "subject": "krzesło", "preposition": "przy", "object": "okno", "phrase": "przy oknie", "wrong": ["pod oknem", "nad oknem"] }
+            { "pl": "La taza está sobre la mesa.", "en": "The mug is on the table.", "subject": "taza", "preposition": "sobre", "object": "mesa", "phrase": "sobre la mesa", "wrong": ["debajo de la mesa", "al lado de la mesa"] },
+            { "pl": "El gato duerme debajo de la mesa.", "en": "The cat is asleep under the table.", "subject": "gato", "preposition": "debajo de", "object": "mesa", "phrase": "debajo de la mesa", "wrong": ["sobre la mesa", "encima de la mesa"] },
+            { "pl": "La lámpara cuelga encima de la mesa.", "en": "The lamp hangs above the table.", "subject": "lámpara", "preposition": "encima de", "object": "mesa", "phrase": "encima de la mesa", "wrong": ["debajo de la mesa", "al lado de la mesa"] },
+            { "pl": "La silla está al lado de la ventana.", "en": "The chair stands by the window.", "subject": "silla", "preposition": "al lado de", "object": "ventana", "phrase": "al lado de la ventana", "wrong": ["debajo de la ventana", "encima de la ventana"] }
         ],
         "course_id": course
     }))?, "starter")?;
     crate::stories::create(conn, serde_json::from_value(json!({
-        "title": "Story: coffee with Tomek",
-        "summary": "Anna meets a friend in a café.",
-        "theme": "Anna meets her friend Tomek for a coffee.",
-        "setting": "A small, cosy café in a Polish town.",
+        "title": "Story: coffee with Javier",
+        "summary": "Lucía meets a friend in a café.",
+        "theme": "Lucía meets her friend Javier for a coffee.",
+        "setting": "A small, cosy café on a square in a Spanish town.",
         "characters": [
-            { "name": "Anna", "look": "a young woman with short red hair and a green coat", "gender": "f" },
-            { "name": "Tomek", "look": "a tall young man with round glasses and a blue jumper", "gender": "m" }
+            { "name": "Lucía", "look": "a young woman with short red hair and a green coat", "gender": "f" },
+            { "name": "Javier", "look": "a tall young man with round glasses and a blue jumper", "gender": "m" }
         ],
         "panels": [
-            { "picture": "Anna walks into a small café and waves to Tomek, who sits at a table by the window.",
-              "lines": [{ "pl": "To jest kawiarnia.", "en": "This is a café.", "speaker": "" },
-                        { "pl": "Cześć, Tomek!", "en": "Hi, Tomek!", "speaker": "Anna" }],
-              "question": { "prompt": "Where does Anna meet Tomek?", "answer": "In a café", "wrong": ["In a shop", "At home"] } },
-            { "picture": "Tomek smiles and holds up the menu; Anna sits down opposite him.",
-              "lines": [{ "pl": "Cześć! Chcesz kawę?", "en": "Hi! Do you want a coffee?", "speaker": "Tomek" },
-                        { "pl": "Tak, poproszę.", "en": "Yes, please.", "speaker": "Anna", "practise": true }],
-              "question": { "prompt": "What does Tomek offer?", "answer": "A coffee", "wrong": ["A tea", "A glass of water"] } },
+            { "picture": "Lucía walks into a small café and waves to Javier, who sits at a table by the window.",
+              "lines": [{ "pl": "Esto es una cafetería.", "en": "This is a café.", "speaker": "" },
+                        { "pl": "¡Hola, Javier!", "en": "Hi, Javier!", "speaker": "Lucía" }],
+              "question": { "prompt": "Where does Lucía meet Javier?", "answer": "In a café", "wrong": ["In a shop", "At home"] } },
+            { "picture": "Javier smiles and holds up the menu; Lucía sits down opposite him.",
+              "lines": [{ "pl": "¡Hola! ¿Quieres un café?", "en": "Hi! Do you want a coffee?", "speaker": "Javier" },
+                        { "pl": "Sí, por favor.", "en": "Yes, please.", "speaker": "Lucía", "practise": true }],
+              "question": { "prompt": "What does Javier offer?", "answer": "A coffee", "wrong": ["A tea", "A glass of water"] } },
             { "picture": "A waiter brings two cups of coffee to their table.",
-              "lines": [{ "pl": "Kelner przynosi dwie kawy.", "en": "The waiter brings two coffees.", "speaker": "" },
-                        { "pl": "Dziękuję!", "en": "Thank you!", "speaker": "Anna" }],
+              "lines": [{ "pl": "El camarero trae dos cafés.", "en": "The waiter brings two coffees.", "speaker": "" },
+                        { "pl": "¡Gracias!", "en": "Thank you!", "speaker": "Lucía" }],
               "question": { "prompt": "How many coffees does the waiter bring?", "answer": "Two", "wrong": ["One", "Three"] } },
-            { "picture": "Anna and Tomek drink their coffee and laugh together.",
-              "lines": [{ "pl": "Kawa jest dobra.", "en": "The coffee is good.", "speaker": "Tomek", "practise": true }],
-              "question": { "prompt": "What does Tomek say about the coffee?", "answer": "It is good", "wrong": ["It is cold", "It is too sweet"] } }
+            { "picture": "Lucía and Javier drink their coffee and laugh together.",
+              "lines": [{ "pl": "El café está muy bueno.", "en": "The coffee is very good.", "speaker": "Javier", "practise": true }],
+              "question": { "prompt": "What does Javier say about the coffee?", "answer": "It is good", "wrong": ["It is cold", "It is too sweet"] } }
         ],
         "words": [
-            { "pl": "kawiarnia", "en": "café", "pos": "n-f" },
-            { "pl": "kelner", "en": "waiter", "pos": "n-m" },
-            { "pl": "poproszę", "en": "I'd like…, please", "pos": "phr" },
-            { "pl": "kawa", "en": "coffee", "pos": "n-f" }
+            { "pl": "cafetería", "en": "café", "pos": "n-f" },
+            { "pl": "camarero", "en": "waiter", "pos": "n-m" },
+            { "pl": "por favor", "en": "please", "pos": "phr" },
+            { "pl": "café", "en": "coffee", "pos": "n-m" }
         ],
         "course_id": course
     }))?, "starter")?;
     crate::lessons::create_study(conn, serde_json::from_value(json!({
-        "title": "Być — to be",
-        "summary": "The present tense of być.",
+        "title": "Ser — to be",
+        "summary": "The present tense of ser.",
         "complexity": "low",
-        "content": "**Być** means *to be*. It is irregular, so learn its forms as they come:\n\n- ja **jestem** — I am\n- ty **jesteś** — you are\n- on, ona, ono **jest** — he, she, it is\n- my **jesteśmy** — we are\n- wy **jesteście** — you (all) are\n- oni, one **są** — they are\n\n*Jestem Anna.* — I am Anna. *Kawa jest dobra.* — The coffee is good.",
-        "objectives": ["Say who you are with jestem", "Pick the form of być for I, you, he, she and they"],
+        "content": "**Ser** means *to be*: who or what someone or something is. It is irregular, so learn its forms as they come:\n\n- yo **soy** — I am\n- tú **eres** — you are\n- él, ella, usted **es** — he, she is; you are (polite)\n- nosotros **somos** — we are\n- vosotros **sois** — you (all) are\n- ellos, ellas, ustedes **son** — they are; you (all) are (polite)\n\n*Soy Lucía.* — I am Lucía. *Soy de Madrid.* — I am from Madrid.\n\nWhere something is, and how it is right now, take *estar* instead: *El café está bueno.* — The coffee is good.",
+        "objectives": ["Say who you are with soy", "Pick the form of ser for I, you, he, she, we, you all and they"],
         "course_id": course
     }))?, "starter")?;
     // A short episode to listen to: written here, recorded once there is a
     // key (make_media_in_background).
     let draft: crate::songs::SongDraft = serde_json::from_value(json!({
-        "title": "Pierwsze kroki",
-        "chorusPl": "Cześć! Nazywam się Anna.",
-        "chorusEn": "Hello! My name is Anna.",
+        "title": "Primeros pasos",
+        "chorusPl": "¡Hola! Me llamo Lucía.",
+        "chorusEn": "Hello! My name is Lucía.",
         "style": "pairs",
         "vocalGender": "f",
         "kind": "podcast",
         "courseId": course,
-        "origin": { "brief": "A first listen: Anna introduces herself." },
+        "origin": { "brief": "A first listen: Lucía introduces herself." },
         "sections": [{ "kind": "verse", "lines": [
-            { "en": "Hello! My name is Anna.", "pl": "Cześć! Nazywam się Anna." },
-            { "en": "I am from Kraków.", "pl": "Jestem z Krakowa." },
-            { "en": "I speak Polish and a little English.", "pl": "Mówię po polsku i trochę po angielsku." },
-            { "en": "And you? What is your name?", "pl": "A ty? Jak się nazywasz?" },
-            { "en": "Nice to meet you.", "pl": "Miło cię poznać." },
-            { "en": "Goodbye!", "pl": "Do widzenia!" }
+            { "en": "Hello! My name is Lucía.", "pl": "¡Hola! Me llamo Lucía." },
+            { "en": "I am from Madrid.", "pl": "Soy de Madrid." },
+            { "en": "I speak Spanish and a little English.", "pl": "Hablo español y un poco de inglés." },
+            { "en": "And you? What is your name?", "pl": "¿Y tú? ¿Cómo te llamas?" },
+            { "en": "Nice to meet you.", "pl": "Encantada de conocerte." },
+            { "en": "Goodbye!", "pl": "¡Adiós!" }
         ] }]
     }))?;
     let draft = crate::podcasts::normalize_episode(draft)?;
@@ -211,7 +211,7 @@ fn seed(conn: &mut Conn) -> Result<()> {
         "title": "Meet your neighbour",
         "summary": "Say hello to a new neighbour and introduce yourself.",
         "complexity": "low",
-        "content": "You meet your new neighbour, Ola, on the stairs of your building. She speaks only Polish. Say hello and introduce yourself.",
+        "content": "You meet your new neighbour, Carmen, on the stairs of your building. She speaks only Spanish. Say hello and introduce yourself.",
         "objectives": ["Say hello", "Say your name", "Say which language you speak"],
         "course_id": course
     }))?, "starter")?;
@@ -529,12 +529,12 @@ mod tests {
         let before = counts(&mut conn);
         assert_eq!(before.2, 6);
         // Reopening neither duplicates the demo nor overwrites a learner's rename.
-        diesel::update(courses_table::table.find(id)).set(courses_table::title_en.eq("My first Polish")).execute(&mut conn).unwrap();
+        diesel::update(courses_table::table.find(id)).set(courses_table::title_en.eq("My first Spanish")).execute(&mut conn).unwrap();
         drop(conn);
         let mut conn = db::open(&path("fresh")).unwrap();
         assert_eq!(courses_table::table.count().get_result::<i64>(&mut conn).unwrap(), 1);
         assert_eq!(counts(&mut conn), before);
-        assert_eq!(courses_table::table.find(id).select(courses_table::title_en).first::<String>(&mut conn).unwrap(), "My first Polish");
+        assert_eq!(courses_table::table.find(id).select(courses_table::title_en).first::<String>(&mut conn).unwrap(), "My first Spanish");
         assert_eq!(db::foreign_key_violations(&mut conn).unwrap(), 0);
     }
 

@@ -177,7 +177,7 @@ mod tests {
     fn customized_extended_shared_and_user_courses_survive() {
         let mut conn = legacy("custom");
         let renamed = course(&mut conn, "basics");
-        diesel::update(courses::table.find(renamed)).set(courses::title_en.eq("My Polish basics")).execute(&mut conn).unwrap();
+        diesel::update(courses::table.find(renamed)).set(courses::title_en.eq("My Spanish basics")).execute(&mut conn).unwrap();
         let extended = course(&mut conn, "family");
         crate::courses::extend(&mut conn, extended, &[crate::courses::NewWord { pl: "moje własne słowo".into(), en: "my own word".into(), pos: "phr".into(), ..Default::default() }], &[], &[], "you").unwrap();
         let edited = course(&mut conn, "food");

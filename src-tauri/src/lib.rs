@@ -819,7 +819,7 @@ mod integration {
             ..Default::default()
         };
         practice::submit_answer_in(&mut conn, answer("intro", "cześć")).unwrap();
-        practice::submit_answer_in(&mut conn, answer("type", "czesc")).unwrap();
+        practice::submit_answer_in(&mut conn, answer("type", "Cześć")).unwrap();
         practice::submit_answer_in(&mut conn, answer("recognise", "nie")).unwrap();
 
         // A check-in is its own run.
@@ -1593,19 +1593,19 @@ mod integration {
             kind: kind.into(),
             item_kind: "sentence".into(),
             item_id: sentence.to_string(),
-            expected: "Poproszę kawę z mlekiem.".into(),
+            expected: "Quiero un café con leche.".into(),
             given: given.into(),
             ..Default::default()
         };
         let lapses = |conn: &mut Conn| srs::load(conn, "sentence", &sentence.to_string()).unwrap().map_or(0, |r| r.lapses);
-        let written = practice::submit_answer_in(&mut conn, answer("dictation", "poprosze kawe z mlekem")).unwrap();
+        let written = practice::submit_answer_in(&mut conn, answer("dictation", "quiero un cafe con leshe")).unwrap();
         assert!(!written.correct && written.almost, "one word off");
         assert_eq!(written.xp_gained, 7, "half of 14");
         assert_eq!(lapses(&mut conn), 0, "nearly: not started over");
-        let said = practice::submit_answer_in(&mut conn, answer("sayIt", "poproszę kawę mlekiem")).unwrap();
+        let said = practice::submit_answer_in(&mut conn, answer("sayIt", "quiero un café leche")).unwrap();
         assert!(!said.correct && said.almost, "one word not heard");
         assert_eq!(said.xp_gained, 7);
-        let off = practice::submit_answer_in(&mut conn, answer("dictation", "poprosze herbate z cukrem")).unwrap();
+        let off = practice::submit_answer_in(&mut conn, answer("dictation", "quiero un te con azucar")).unwrap();
         assert!(!off.correct && !off.almost && off.xp_gained == 0, "two words off is a miss");
         assert_eq!(lapses(&mut conn), 1);
     }
@@ -2531,10 +2531,10 @@ mod integration {
         let study = lessons::create_study(
             &mut conn,
             lessons::NewStudy {
-                title: "Kraków".into(),
+                title: "Toledo".into(),
                 complexity: "low".into(),
-                content: "Kraków was Poland's capital until 1596.".into(),
-                objectives: vec!["Say what Kraków is known for".into()],
+                content: "Toledo was Spain's capital until 1561.".into(),
+                objectives: vec!["Say what Toledo is known for".into()],
                 ..Default::default()
             },
             "tutor",
@@ -2542,21 +2542,21 @@ mod integration {
         .unwrap();
         let article = wiki::Article {
             lang: "en".into(),
-            title: "Kraków".into(),
-            url: "https://en.wikipedia.org/wiki/Krak%C3%B3w".into(),
+            title: "Toledo".into(),
+            url: "https://en.wikipedia.org/wiki/Toledo".into(),
             pageid: 16815,
             revid: 1,
-            summary: "Kraków is the second-largest city in Poland.".into(),
-            content: "Kraków is the second-largest city in Poland.\n\n## History\nCapital until 1596.".into(),
+            summary: "Toledo is a city in central Spain.".into(),
+            content: "Toledo is a city in central Spain.\n\n## History\nCapital until 1561.".into(),
             thumbnail: None,
-            polish_title: Some("Kraków".into()),
+            polish_title: Some("Toledo".into()),
             html: None,
         };
         let polish = wiki::Article {
-            lang: "pl".into(),
-            title: "Kraków".into(),
-            url: "https://pl.wikipedia.org/wiki/Krak%C3%B3w".into(),
-            content: "Kraków – miasto w Polsce.".into(),
+            lang: "es".into(),
+            title: "Toledo".into(),
+            url: "https://es.wikipedia.org/wiki/Toledo".into(),
+            content: "Toledo es una ciudad de España.".into(),
             ..article.clone()
         };
         let picture = Some(("image/jpeg".to_string(), vec![1u8, 2, 3]));
@@ -2580,7 +2580,7 @@ mod integration {
         assert_eq!(got["sources"][0]["in_polish_too"], true, "{got}");
         let detail = lessons::detail(&mut conn, study.id).unwrap();
         let prompt = examiner::system_prompt(&mut conn, &detail).unwrap();
-        assert!(prompt.contains("Capital until 1596") && prompt.contains("learner's language"), "{prompt}");
+        assert!(prompt.contains("Capital until 1561") && prompt.contains("learner's language"), "{prompt}");
 
         // Due for a fact check once three months have passed.
         let now = db::now_secs();
@@ -2744,10 +2744,10 @@ mod integration {
             );
             serde_json::from_value(made["_action"]["lessonId"].clone()).unwrap()
         };
-        let asks = lesson("sentences", serde_json::json!([{ "pl": "Czy masz kota?", "en": "Do you have a cat?" }]));
-        let plain = lesson("sentences", serde_json::json!([{ "pl": "Mam dom.", "en": "I have a house." }]));
-        lesson("words", serde_json::json!([{ "pl": "proszę", "en": "please", "pos": "part", "near": { "pl": "prosię", "en": "piglet" } }]));
-        let polite = lesson("sentences", serde_json::json!([{ "pl": "Proszę bardzo.", "en": "You're welcome." }]));
+        let asks = lesson("sentences", serde_json::json!([{ "pl": "¿Pero tienes un gato?", "en": "But do you have a cat?" }]));
+        let plain = lesson("sentences", serde_json::json!([{ "pl": "Tengo un gato.", "en": "I have a cat." }]));
+        lesson("words", serde_json::json!([{ "pl": "pelo", "en": "hair", "pos": "n-m", "near": { "pl": "pero", "en": "but" } }]));
+        let polite = lesson("sentences", serde_json::json!([{ "pl": "¡Qué pelo!", "en": "What hair!" }]));
         let sounds = |conn: &mut Conn, id: LessonId| {
             let plan = session::build_lesson(conn, id).unwrap();
             let at: Vec<usize> = plan.exercises.iter().enumerate().filter(|(_, e)| e.kind == "soundPair").map(|(n, _)| n).collect();
@@ -2755,12 +2755,12 @@ mod integration {
             assert!(at.iter().all(|n| gaps.is_none_or(|g| *n < g)), "the round comes before the gaps");
             at.iter().map(|n| plan.exercises[*n].options.join("/")).collect::<Vec<_>>()
         };
-        // At A1 too: "Czy" stands in the sentence, so its built-in pairs come.
+        // At A1 too: "Pero" stands in the sentence, so its built-in pairs come.
         let pairs = sounds(&mut conn, asks);
         assert!(!pairs.is_empty() && pairs.len() <= crate::sounds::ROUND);
-        assert!(pairs.iter().all(|p| p.starts_with("czy/")), "{pairs:?}");
+        assert!(pairs.iter().all(|p| p.starts_with("pero/")), "{pairs:?}");
         assert!(sounds(&mut conn, plain).is_empty(), "nothing matches: no round");
-        assert_eq!(sounds(&mut conn, polite), ["proszę/prosię"]);
+        assert_eq!(sounds(&mut conn, polite), ["pelo/pero"]);
     }
 
     #[test]
@@ -2817,7 +2817,7 @@ mod integration {
         assert!(plain.endings.is_empty());
 
         // The dictionary form left as it is, or the wrong ending, is wrong —
-        // Polish letters count on a tile; case and punctuation don't.
+        // accents count on a tile; case and punctuation don't.
         let mut answer = |given: &str| {
             practice::submit_answer_in(
                 &mut conn,
@@ -2877,9 +2877,9 @@ mod integration {
 
         // Checking a dictation: forgiving, word by word, and it counts as a review.
         let s = written[0];
-        // Lowercase, no punctuation, no Polish letters.
+        // Lowercase, no punctuation, no accents.
         let plain = |c: char| match c {
-            'ą' => 'a', 'ę' => 'e', 'ó' => 'o', 'ł' => 'l', 'ś' => 's', 'ż' | 'ź' => 'z', 'ć' => 'c', 'ń' => 'n',
+            'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' | 'ü' => 'u', 'ñ' => 'n',
             other => other,
         };
         let typed: String = s.answer.to_lowercase().chars().map(plain).filter(|c| c.is_alphanumeric() || *c == ' ').collect();
@@ -2890,7 +2890,7 @@ mod integration {
         assert_eq!(reply.diff.len(), s.answer.split_whitespace().filter(|w| w.chars().any(char::is_alphanumeric)).count());
         assert_eq!(reply.xp_gained, stats::xp_for_answer("dictation", true, false));
         let reply = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
-            kind: "dictation".into(), item_kind: "sentence".into(), item_id: s.item_id.clone(), expected: s.answer.clone(), given: "nic".into(), ..Default::default()
+            kind: "dictation".into(), item_kind: "sentence".into(), item_id: s.item_id.clone(), expected: s.answer.clone(), given: "nada".into(), ..Default::default()
         }).unwrap();
         assert!(!reply.correct && reply.diff.iter().any(|w| w.status != "right"));
 
@@ -2899,11 +2899,11 @@ mod integration {
             &mut conn,
             "create_drill_lesson",
             serde_json::json!({
-                "title": "Please", "format": "words", "complexity": "low", "course_id": basics,
+                "title": "Dog", "format": "words", "complexity": "low", "course_id": basics,
                 "words": [
-                    { "pl": "proszę", "en": "please", "pos": "part", "near": { "pl": "prosię", "en": "piglet" } },
-                    { "pl": "dom", "en": "house", "pos": "n-m", "near": { "pl": "dom", "en": "house" } },
-                    { "pl": "kot", "en": "cat", "pos": "n-m" }
+                    { "pl": "perro", "en": "dog", "pos": "n-m", "near": { "pl": "pero", "en": "but" } },
+                    { "pl": "casa", "en": "house", "pos": "n-f", "near": { "pl": "casa", "en": "house" } },
+                    { "pl": "gato", "en": "cat", "pos": "n-m" }
                 ]
             }),
         );
@@ -2914,16 +2914,16 @@ mod integration {
             .select((t::words::near_pl, t::words::near_en))
             .load(&mut conn)
             .unwrap();
-        assert_eq!(near[0], ("prosię".to_string(), "piglet".to_string()));
+        assert_eq!(near[0], ("pero".to_string(), "but".to_string()));
         assert_eq!(near[1].0, "", "a word is not its own neighbour");
         let plan = session::build_lesson(&mut conn, id).unwrap();
         let pair = plan.exercises.iter().find(|e| e.kind == "soundPair").expect("a sound pair");
-        assert_eq!(pair.options, ["proszę", "prosię"]);
-        assert_eq!(pair.prompt, "sz or ś");
+        assert_eq!(pair.options, ["perro", "pero"]);
+        assert_eq!(pair.prompt, "r or rr");
         // Exact: the pair differs in just the letters typing forgives.
         let other = pair.options.iter().find(|o| **o != pair.answer).unwrap().clone();
         let wrong = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
-            kind: "soundPair".into(), item_kind: "set".into(), item_id: id.to_string(), expected: "tę".into(), given: "te".into(), ..Default::default()
+            kind: "soundPair".into(), item_kind: "set".into(), item_id: id.to_string(), expected: "papá".into(), given: "papa".into(), ..Default::default()
         }).unwrap();
         assert!(!wrong.correct);
         let right = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
@@ -3005,7 +3005,7 @@ mod integration {
         assert_eq!(right.xp_gained, 14);
         let before = crate::srs::load(&mut conn, "sentence", &s.item_id).unwrap().unwrap();
         let wrong = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
-            kind: "sayIt".into(), item_kind: "sentence".into(), item_id: s.item_id.clone(), expected: "Muszę szyć.".into(), given: "Muszę żyć".into(), ..Default::default()
+            kind: "sayIt".into(), item_kind: "sentence".into(), item_id: s.item_id.clone(), expected: "Un perro.".into(), given: "Un pero".into(), ..Default::default()
         }).unwrap();
         assert!(!wrong.correct);
         assert_eq!(wrong.xp_gained, 0);
@@ -3308,7 +3308,7 @@ mod integration {
         }
 
         fn look(&self, prompt: &str, mime: &str, image: &[u8]) -> impl std::future::Future<Output = error::Result<ai::Reply>> + Send {
-            assert!(prompt.contains("1. table (Polish: stół)") && mime == "image/jpeg" && !image.is_empty());
+            assert!(prompt.contains("1. table (Spanish: mesa)") && mime == "image/jpeg" && !image.is_empty());
             self.looks.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             let mut replies = self.replies.lock().unwrap();
             let text = if replies.is_empty() { "no idea".to_string() } else { replies.remove(0) };
@@ -3335,22 +3335,22 @@ mod integration {
         let course = db::require_course_id(&mut conn, 1).unwrap();
         let thing = |pl: &str, en: &str, pos: &str| serde_json::json!({ "pl": pl, "en": en, "pos": pos });
         let things = vec![
-            thing("stół", "table", "n-m"),
-            thing("kot", "cat", "n-m"),
-            thing("krzesło", "chair", "n-n"),
-            thing("lampa", "lamp", "n-f"),
-            thing("okno", "window", "n-n"),
-            thing("zegar", "clock", "n-m"),
-            thing("kubek", "mug", "n-m"),
+            thing("mesa", "table", "n-f"),
+            thing("gato", "cat", "n-m"),
+            thing("silla", "chair", "n-f"),
+            thing("lámpara", "lamp", "n-f"),
+            thing("ventana", "window", "n-f"),
+            thing("reloj", "clock", "n-m"),
+            thing("taza", "mug", "n-f"),
         ];
-        let under = serde_json::json!({ "pl": "Kot jest pod stołem.", "en": "The cat is under the table.", "subject": "kot",
-            "preposition": "pod", "object": "stół", "phrase": "pod stołem", "wrong": ["na stole", "obok stołu"] });
-        let above = serde_json::json!({ "pl": "Lampa jest nad stołem.", "en": "The lamp is above the table.", "subject": "lampa",
-            "preposition": "nad", "object": "stół", "phrase": "nad stołem", "wrong": ["pod stołem"] });
-        let on = serde_json::json!({ "pl": "Kubek jest na stole.", "en": "The mug is on the table.", "subject": "kubek",
-            "preposition": "na", "object": "stół", "phrase": "na stole", "wrong": ["pod stołem"] });
+        let under = serde_json::json!({ "pl": "El gato está debajo de la mesa.", "en": "The cat is under the table.", "subject": "gato",
+            "preposition": "debajo de", "object": "mesa", "phrase": "debajo de la mesa", "wrong": ["sobre la mesa", "al lado de la mesa"] });
+        let above = serde_json::json!({ "pl": "La lámpara está encima de la mesa.", "en": "The lamp is above the table.", "subject": "lámpara",
+            "preposition": "encima de", "object": "mesa", "phrase": "encima de la mesa", "wrong": ["debajo de la mesa"] });
+        let on = serde_json::json!({ "pl": "La taza está sobre la mesa.", "en": "The mug is on the table.", "subject": "taza",
+            "preposition": "sobre", "object": "mesa", "phrase": "sobre la mesa", "wrong": ["debajo de la mesa"] });
         let args = |things: &[serde_json::Value], statements: &[serde_json::Value]| serde_json::json!({
-            "title": "W kuchni", "scene": "A sunny kitchen in the morning", "complexity": "medium",
+            "title": "En la cocina", "scene": "A sunny kitchen in the morning", "complexity": "medium",
             "things": things, "statements": statements, "course_id": course,
         });
 
@@ -3359,18 +3359,18 @@ mod integration {
         let few = tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things[..4], &[]));
         assert!(few["error"].as_str().unwrap().contains("6–10 things"), "{few}");
         let mut verb = things.clone();
-        verb[6] = thing("jeść", "to eat", "v");
+        verb[6] = thing("comer", "to eat", "v");
         let verb = tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&verb, &[]));
         assert!(verb["error"].as_str().unwrap().contains("not a thing you can point at"), "{verb}");
         let mut stray = under.clone();
-        stray["object"] = "pies".into();
+        stray["object"] = "perro".into();
         let stray = tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things, &[stray]));
         assert!(stray["error"].as_str().unwrap().contains("two of the scene's things"), "{stray}");
         let mut unseen = under.clone();
-        unseen["preposition"] = "za".into();
+        unseen["preposition"] = "detrás de".into();
         assert!(tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things, &[unseen]))["error"].is_string());
         let mut misquoted = under.clone();
-        misquoted["phrase"] = "pod stół".into();
+        misquoted["phrase"] = "debajo la mesa".into();
         assert!(tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things, &[misquoted]))["error"].is_string());
         assert_eq!(t::lessons::table.count().get_result::<i64>(&mut conn).unwrap(), lessons_before);
 
@@ -3419,7 +3419,7 @@ mod integration {
         assert_eq!(card.spots.len(), 6);
         assert!(files::referenced(conn).unwrap().contains(&card.image), "the scene's picture is kept, not swept as an orphan");
         // The lamp is not above the table in this picture: that sentence goes.
-        assert_eq!(scene.statements.iter().map(|(pl, _)| pl.as_str()).collect::<Vec<_>>(), ["Kot jest pod stołem.", "Kubek jest na stole."]);
+        assert_eq!(scene.statements.iter().map(|(pl, _)| pl.as_str()).collect::<Vec<_>>(), ["El gato está debajo de la mesa.", "La taza está sobre la mesa."]);
         let costs: Vec<(String, String)> =
             t::ai_costs::table.select((t::ai_costs::feature, t::ai_costs::model)).load(conn).unwrap();
         assert!(costs.contains(&(costs::PICTURES.into(), "stub/image".into())));
@@ -3437,8 +3437,8 @@ mod integration {
             assert!(screens.contains(&format!("\"{}\"", exercise.kind)), "the screens know {}", exercise.kind);
             assert!(exercise.scene.as_ref().is_some_and(|c| c.image == card.image), "every card shows the scene");
         }
-        let find = plan.exercises.iter().find(|e| e.kind == "sceneFind" && e.pl == "stół").unwrap();
-        assert_eq!(find.prompt, "Gdzie jest stół?");
+        let find = plan.exercises.iter().find(|e| e.kind == "sceneFind" && e.pl == "mesa").unwrap();
+        assert_eq!(find.prompt, "¿Dónde está la mesa?");
         assert!(find.scene.as_ref().unwrap().spots.iter().all(|s| !s.lit), "nothing is pointed out when finding");
         let name = plan.exercises.iter().find(|e| e.kind == "sceneName").unwrap();
         assert_eq!(name.options.len(), 4);
@@ -3448,8 +3448,8 @@ mod integration {
         for card in plan.exercises.iter().filter(|e| e.kind == "sceneWhere") {
             assert!(card.options.contains(&card.answer), "{card:?}");
             assert_eq!(card.scene.as_ref().unwrap().spots.iter().filter(|s| s.lit).count(), 2, "both things are pointed out");
-            if card.options == ["Prawda", "Fałsz"] {
-                assert_eq!(card.answer == "Prawda", card.prompt == card.pl, "{card:?}");
+            if card.options == ["Verdadero", "Falso"] {
+                assert_eq!(card.answer == "Verdadero", card.prompt == card.pl, "{card:?}");
             } else {
                 assert!(card.prompt.contains('…') && card.pl.contains(&card.answer), "{card:?}");
             }
@@ -3464,17 +3464,17 @@ mod integration {
         assert_eq!(explored.xp_gained, 0);
         let found = practice::submit_answer_in(conn, practice::SubmitAnswer {
             kind: "sceneFind".into(), item_kind: "word".into(), item_id: find.item_id.clone(), is_new: true,
-            expected: "stół".into(), given: "stół".into(), lesson_id: Some(lesson_id), ..Default::default()
+            expected: "mesa".into(), given: "mesa".into(), lesson_id: Some(lesson_id), ..Default::default()
         }).unwrap();
         assert!(found.correct && found.xp_gained == 8, "{found:?}");
         let missed = practice::submit_answer_in(conn, practice::SubmitAnswer {
             kind: "sceneFind".into(), item_kind: "word".into(), item_id: find.item_id.clone(),
-            expected: "stół".into(), given: "krzesło".into(), ..Default::default()
+            expected: "mesa".into(), given: "silla".into(), ..Default::default()
         }).unwrap();
         assert!(!missed.correct && missed.xp_gained == 0);
         let said = practice::submit_answer_in(conn, practice::SubmitAnswer {
             kind: "sceneWhere".into(), item_kind: "set".into(), item_id: lesson_id.to_string(),
-            expected: "Prawda".into(), given: "Prawda".into(), ..Default::default()
+            expected: "Verdadero".into(), given: "Verdadero".into(), ..Default::default()
         }).unwrap();
         assert_eq!(said.xp_gained, 8);
         let reviewed: Vec<String> = t::reviews::table.select(t::reviews::item_id).load(conn).unwrap();
@@ -3536,7 +3536,7 @@ mod integration {
         serde_json::json!({
             "title": "Gdzie jest Burek?", "summary": "Ola looks for her dog.", "complexity": complexity,
             "theme": "A girl looks for her lost dog in the rain and finds him at home.",
-            "setting": "a small Polish town in autumn",
+            "setting": "a small Spanish town in autumn",
             "course_id": course,
             "characters": [
                 { "name": "Ola", "look": "a girl of about ten with a red raincoat and two dark plaits", "gender": "f" },
@@ -3694,7 +3694,7 @@ mod integration {
         for (n, prompt) in prompts.iter().enumerate() {
             assert!(prompt.contains(&format!("picture {} of 5", n + 1)), "{prompt}");
             assert!(prompt.contains("Ola — a girl of about ten with a red raincoat") && prompt.contains("Burek — a small brown dog"), "{prompt}");
-            assert!(prompt.contains(stories::STORY_STYLE) && prompt.contains("a small Polish town in autumn"), "{prompt}");
+            assert!(prompt.contains(stories::STORY_STYLE) && prompt.contains("a small Spanish town in autumn"), "{prompt}");
         }
         let mut guard = db.lock();
         let conn = &mut *guard;
@@ -4174,8 +4174,8 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
 
         let prompt = examiner::writing_prompt(&mut conn, &detail).unwrap();
         assert!(prompt.contains("Say who you live with") && prompt.contains("Pani Ewa"));
-        assert!(prompt.contains("understand only Polish"));
-        assert!(prompt.contains("A1"), "a low lesson gets simple Polish");
+        assert!(prompt.contains("understand only Spanish"));
+        assert!(prompt.contains("A1"), "a low lesson gets simple Spanish");
 
         let missing = tutor::run_tool_for_test(
             &mut conn,
@@ -4189,7 +4189,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
     fn every_read_path_runs_on_a_full_database() {
         let mut conn = scratch_db("read-paths");
         let basics = db::require_course_id(&mut conn, 1).unwrap();
-        crate::memories::add(&mut conn, "Wants to order food in Kraków", "goal", "tutor").unwrap();
+        crate::memories::add(&mut conn, "Wants to order food in Madrid", "goal", "tutor").unwrap();
         conn.batch_execute(&format!(
             r#"INSERT INTO songs (id, title, chorus_pl, chorus_en, style, sections, lyrics, suno_model, status, created_at, course_id)
                VALUES ('{s1}', 'Kawa', 'Poproszę kawę', 'A coffee, please', 'pop',
@@ -4267,7 +4267,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
 
         let mut conn = scratch_db("shapes");
         let basics = db::require_course_id(&mut conn, 1).unwrap();
-        crate::memories::add(&mut conn, "Wants to order food in Kraków", "goal", "tutor").unwrap();
+        crate::memories::add(&mut conn, "Wants to order food in Madrid", "goal", "tutor").unwrap();
         conn.batch_execute(&format!(
             r#"INSERT INTO songs (id, title, chorus_pl, chorus_en, style, sections, lyrics, suno_model, status, created_at, course_id)
                VALUES ('{s1}', 'Kawa', 'Poproszę kawę', 'A coffee, please', 'pop',
@@ -4337,9 +4337,9 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
             "create_drill_lesson",
             serde_json::json!({
                 "title": "Tiles", "format": "sentences", "complexity": "low", "course_id": basics,
-                "sentences": [{ "pl": "Poproszę kawę.", "en": "A coffee, please.",
-                                "endings": [{ "form": "kawę", "base": "kawa", "wrong": ["kawy", "kawą"] }],
-                                "grammar": ["accusative", "politeness", "person-1sg"] }]
+                "sentences": [{ "pl": "Hablo español.", "en": "I speak Spanish.",
+                                "endings": [{ "form": "hablo", "base": "hablar", "wrong": ["hablas", "habla"] }],
+                                "grammar": ["present", "conj-ar", "person-1sg"] }]
             }),
         );
         let tiles = serde_json::from_value(tiles["_action"]["lessonId"].clone()).unwrap();
@@ -4381,20 +4381,20 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
             &mut conn,
             "create_drill_lesson",
             serde_json::json!({ "title": "Pairs", "format": "words", "complexity": "low", "course_id": basics,
-                "words": [{ "pl": "być", "en": "to be", "pos": "v", "near": { "pl": "bić", "en": "to beat" }, "grammar": ["byc", "infinitive"] }] }),
+                "words": [{ "pl": "perro", "en": "dog", "pos": "n-m", "near": { "pl": "pero", "en": "but" }, "grammar": ["gender"] }] }),
         );
         let pairs = serde_json::from_value(pairs["_action"]["lessonId"].clone()).unwrap();
         exercises.extend(session::build_lesson(&mut conn, pairs).unwrap().exercises);
         // A scene, drawn and found: explore, find, name and say where.
-        let things = [("stół", "table"), ("kot", "cat"), ("krzesło", "chair"), ("lampa", "lamp"), ("okno", "window"), ("kubek", "mug")]
+        let things = [("mesa", "table"), ("gato", "cat"), ("silla", "chair"), ("lámpara", "lamp"), ("ventana", "window"), ("taza", "mug")]
             .map(|(pl, en)| serde_json::json!({ "pl": pl, "en": en, "pos": "n-m" }));
         let scene = tutor::run_tool_for_test(
             &mut conn,
             "create_scene_lesson",
-            serde_json::json!({ "title": "W kuchni", "scene": "A kitchen", "course_id": basics, "complexity": "medium",
+            serde_json::json!({ "title": "En la cocina", "scene": "A kitchen", "course_id": basics, "complexity": "medium",
                 "things": things,
-                "statements": [{ "pl": "Kot jest pod stołem.", "en": "The cat is under the table.", "subject": "kot", "preposition": "pod",
-                                 "object": "stół", "phrase": "pod stołem", "wrong": ["na stole", "obok stołu"] }] }),
+                "statements": [{ "pl": "El gato está debajo de la mesa.", "en": "The cat is under the table.", "subject": "gato", "preposition": "debajo de",
+                                 "object": "mesa", "phrase": "debajo de la mesa", "wrong": ["sobre la mesa", "al lado de la mesa"] }] }),
         );
         let scene: LessonId = serde_json::from_value(scene["_action"]["lessonId"].clone()).unwrap();
         crate::scenes::ready_for_test(&mut conn, scene, &[
@@ -4458,17 +4458,17 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
             "AnswerResult",
             &practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
                 kind: "dictation".into(), item_kind: dictated.item_kind.clone(), item_id: dictated.item_id.clone(),
-                expected: dictated.answer.clone(), given: "cos innego".into(), ..Default::default()
+                expected: dictated.answer.clone(), given: "otra cosa".into(), ..Default::default()
             }).unwrap(),
         );
-        write("DictationChecked", &crate::dictation::check("Poproszę kawę.", "poprosze kawy"));
+        write("DictationChecked", &crate::dictation::check("Quiero un café.", "quiero un cafes"));
         let said = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
             kind: "sayIt".into(), item_kind: "sentence".into(), item_id: sentence.id.to_string(),
-            expected: "Muszę szyć.".into(), given: "muszę żyć".into(), ..Default::default()
+            expected: "Tengo un perro.".into(), given: "tengo un pero".into(), ..Default::default()
         }).unwrap();
         assert!(!said.tips.is_empty());
         write("AnswerResult.list", &[said]);
-        let spoken = crate::speaking::check("Muszę szyć sukienkę.", "Muszę żyć sukienkę");
+        let spoken = crate::speaking::check("Tengo un perro grande.", "Tengo un pero grande");
         write("Spoken", &spoken);
         write("Heard.list", &[
             crate::speaking::Heard { text: "Muszę żyć sukienkę".into(), spoken: Some(spoken.clone()) },
@@ -4510,9 +4510,9 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         write("MetWordDetail", &crate::analytics::met_word(&mut conn, met_words[0].id).unwrap());
         write("ItemHistory", &crate::analytics::item_history(&mut conn, &sentence.id.to_string()).unwrap());
         let structures = crate::analytics::structures(&mut conn, &all_time).unwrap();
-        assert!(structures.tags.iter().any(|t| t.tag.key == "accusative" && t.attempts > 0), "the tagged sentence's answers count");
+        assert!(structures.tags.iter().any(|t| t.tag.key == "present" && t.attempts > 0), "the tagged sentence's answers count");
         write("Structures", &structures);
-        write("StructureDetail", &crate::analytics::structure(&mut conn, "accusative", &all_time).unwrap());
+        write("StructureDetail", &crate::analytics::structure(&mut conn, "present", &all_time).unwrap());
         let sounds = crate::analytics::sounds(&mut conn, &all_time).unwrap();
         assert!(!sounds.is_empty());
         write("SoundRow.list", &sounds);
@@ -4574,7 +4574,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         );
         write(
             "SyncOffer",
-            &service::SyncOffer { code: "polski-pair:1:abc".into(), svg: "<svg/>".into(), expires_at: crate::sync::now_iso() },
+            &service::SyncOffer { code: "espanol-pair:1:abc".into(), svg: "<svg/>".into(), expires_at: crate::sync::now_iso() },
         );
     }
 
@@ -4907,7 +4907,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
                  INSERT INTO words (id, block_id, ord, pl, en, pos) VALUES (5, 11, 1, 'chleb', 'bread', 'n-m');
                  INSERT INTO checkins (id, block_id, started_at, result) VALUES (3, 10, 0, 'pass');
                  INSERT INTO wiki_sources (block_id, lang, title, url, pageid, revid, summary, content, fetched_at, checked_at)
-                     VALUES (10, 'en', 'Polish grammar', 'https://en.wikipedia.org/wiki/Polish_grammar', 1, 1, 'x', 'x', 0, 0);
+                     VALUES (10, 'en', 'Spanish grammar', 'https://en.wikipedia.org/wiki/Polish_grammar', 1, 1, 'x', 'x', 0, 0);
                  INSERT INTO reviews (kind, item_id, due_day, interval, ease, reps, lapses, last_day)
                      VALUES ('word', 5, 100, 3, 2.5, 3, 0, 97);
                  INSERT INTO songs (id, title, chorus_pl, chorus_en, style, sections, lyrics, suno_model, status, created_at, topic_id)
@@ -5151,8 +5151,8 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let mut conn = scratch_db("grammar-tags");
         let basics = db::require_course_id(&mut conn, 1).unwrap();
         let made = tutor::run_tool_for_test(&mut conn, "create_drill_lesson", serde_json::json!({
-            "title": "Gdzie", "format": "sentences", "complexity": "low", "course_id": basics,
-            "sentences": [{ "pl": "Mieszkam w Krakowie.", "en": "I live in Kraków.", "grammar": ["w-locative", "person-1sg", "w-locative"] }]
+            "title": "Dónde", "format": "sentences", "complexity": "low", "course_id": basics,
+            "sentences": [{ "pl": "Vivo en Madrid.", "en": "I live in Madrid.", "grammar": ["en-place", "person-1sg", "en-place"] }]
         }));
         let lesson: LessonId = serde_json::from_value(made["_action"]["lessonId"].clone()).unwrap();
         let sentence = session::lesson_sentences(&mut conn, lesson).unwrap().remove(0).0;
@@ -5177,7 +5177,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert!(wrong["error"].is_string(), "a lesson id is not a word or sentence: {wrong}");
         // The course as the tutor reads it carries ids and tags.
         let course = tutor::run_tool_for_test(&mut conn, "get_course", serde_json::json!({ "course_id": basics }));
-        assert!(course["sentences"].as_array().unwrap().iter().any(|s| s["grammar"] == serde_json::json!(["w-locative", "person-1sg"]) || s["grammar"] == serde_json::json!(["person-1sg", "w-locative"])));
+        assert!(course["sentences"].as_array().unwrap().iter().any(|s| s["grammar"] == serde_json::json!(["en-place", "person-1sg"]) || s["grammar"] == serde_json::json!(["person-1sg", "en-place"])));
         // Deleting the lesson takes its tags (cascade).
         lessons::delete(&mut conn, lesson).unwrap();
         assert!(!crate::grammar::all_links(&mut conn).unwrap().contains_key(&sentence.id.to_string()));
@@ -5190,7 +5190,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let made = tutor::run_tool_for_test(&mut conn, "create_drill_lesson", serde_json::json!({
             "title": "Fixed", "format": "words", "complexity": "low", "course_id": basics,
             "words": [{ "pl": "kot", "en": "cat", "pos": "n-m", "grammar": ["gender"] }, { "pl": "pies", "en": "dog", "pos": "n-m" }],
-            "sentences": [{ "pl": "Mieszkam w Krakowie.", "en": "I live in Kraków.", "grammar": ["w-locative", "person-1sg"] }]
+            "sentences": [{ "pl": "Vivo en Madrid.", "en": "I live in Madrid.", "grammar": ["en-place", "person-1sg"] }]
         }));
         let lesson: LessonId = serde_json::from_value(made["_action"]["lessonId"].clone()).unwrap();
         let words = session::lesson_words(&mut conn, lesson).unwrap();
@@ -5205,8 +5205,8 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         logged(&mut conn, today - 1, "word", &kot, lesson, "recognise", true, "cat", "cat", "", "", "");
         logged(&mut conn, today - 3, "word", &pies, lesson, "type", false, "kot", "pies", "unknown_word", "pies→kot", "");
         logged(&mut conn, today - 1, "word", &pies, lesson, "type", false, "dom", "pies", "unknown_word", "pies→dom", "");
-        logged(&mut conn, today - 15, "sentence", &sentence, lesson, "wordOrder", false, "Mieszkam w Kraków.", "Mieszkam w Krakowie.", "ending", "Krakowie→Kraków", "");
-        logged(&mut conn, today - 1, "sentence", &sentence, lesson, "wordOrder", true, "Mieszkam w Krakowie.", "Mieszkam w Krakowie.", "", "", "");
+        logged(&mut conn, today - 15, "sentence", &sentence, lesson, "wordOrder", false, "Vive en Madrid.", "Vivo en Madrid.", "ending", "Vivo→Vive", "");
+        logged(&mut conn, today - 1, "sentence", &sentence, lesson, "wordOrder", true, "Vivo en Madrid.", "Vivo en Madrid.", "", "", "");
         logged(&mut conn, today - 5, "set", &set, lesson, "soundPair", false, "kasza", "Kasia", "sound_contrast", "si→sz", "sz or ś");
         logged(&mut conn, today - 4, "set", &set, lesson, "soundPair", true, "kasza", "kasza", "", "sz", "sz or ś");
         use crate::analytics::{self as a, Filter};
@@ -5233,7 +5233,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!((hard[0].attempts, hard[0].wrong), (2, 2));
         assert_eq!(hard[0].last[0].given, "dom", "newest first");
         let structures = a::hard_items(&mut conn, "structure", &all, 10).unwrap();
-        assert!(structures.iter().any(|s| s.key == "w-locative" && s.attempts == 2 && s.wrong == 1));
+        assert!(structures.iter().any(|s| s.key == "en-place" && s.attempts == 2 && s.wrong == 1));
 
         let words = a::met_words(&mut conn).unwrap();
         let strength = |pl: &str| words.iter().find(|w| w.pl == pl).unwrap().strength;
@@ -5243,9 +5243,9 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!((history.attempts, history.wrong, history.history[0].given.as_str()), (4, 2, "cat"));
         assert_eq!(history.grammar[0].key, "gender");
 
-        let st = a::structure(&mut conn, "w-locative", &all).unwrap();
+        let st = a::structure(&mut conn, "en-place", &all).unwrap();
         assert_eq!((st.row.items, st.row.attempts, st.row.correct), (1, 2, 1));
-        assert_eq!(st.mistakes[0].given, "Mieszkam w Kraków.");
+        assert_eq!(st.mistakes[0].given, "Vive en Madrid.");
 
         let sounds = a::sounds(&mut conn, &all).unwrap();
         assert_eq!((sounds[0].label.as_str(), sounds[0].attempts, sounds[0].hits), ("sz or ś", 2, 1));
@@ -5282,7 +5282,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!(hard["items"][0]["latest_misses"][0]["given"], "dom");
         let item = run(&mut conn, "get_item_history", serde_json::json!({ "item_id": kot }));
         assert_eq!(item["answers"], 4);
-        let st = run(&mut conn, "get_structure_stats", serde_json::json!({ "tag": "w-locative", "period": "all" }));
+        let st = run(&mut conn, "get_structure_stats", serde_json::json!({ "tag": "en-place", "period": "all" }));
         assert_eq!((st["answers"].as_i64(), st["accuracy_pct"].as_i64()), (Some(2), Some(50)));
         let m = run(&mut conn, "get_mistakes", serde_json::json!({ "class": "ending", "period": "all" }));
         assert_eq!((m["count"].as_i64(), m["examples"].as_array().unwrap().len()), (Some(2), 2));
@@ -5304,7 +5304,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let mut conn = scratch_db("log-games");
         let sentence: SentenceId = t::sentences::table.select(t::sentences::id).first(&mut conn).unwrap();
         let heard = crate::games::answer(&mut conn, crate::games::GameAnswer {
-            game: "say".into(), item_id: Some(sentence.to_string()), expected: "Chcę żyć.".into(), given: "chcę szyć".into(), ..Default::default()
+            game: "say".into(), item_id: Some(sentence.to_string()), expected: "Tengo un perro.".into(), given: "tengo un pero".into(), ..Default::default()
         }).unwrap();
         assert!(!heard.correct);
         let pair = crate::sounds::built_in().remove(0);
@@ -5315,8 +5315,8 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert!(crate::games::answer(&mut conn, crate::games::GameAnswer { game: "flip".into(), ..Default::default() }).is_err());
         let rows: Vec<(String, String, String, String)> = t::attempts::table.order(t::attempts::id)
             .select((t::attempts::exercise, t::attempts::item_kind, t::attempts::mistake, t::attempts::contrast)).load(&mut conn).unwrap();
-        assert_eq!(rows[0], ("game:say".into(), "sentence".into(), "sound_contrast".into(), "ż or sz".into()));
-        assert_eq!((rows[1].0.as_str(), rows[1].1.as_str(), rows[1].2.as_str(), rows[1].3.as_str()), ("game:sounds", "sound", "sound_contrast", "sz or ś"));
+        assert_eq!(rows[0], ("game:say".into(), "sentence".into(), "sound_contrast".into(), "r or rr".into()));
+        assert_eq!((rows[1].0.as_str(), rows[1].1.as_str(), rows[1].2.as_str(), rows[1].3.as_str()), ("game:sounds", "sound", "sound_contrast", "r or rr"));
 
         // A check-in's verdict: one answer for it, one per slip the examiner noted.
         let lesson = starter_lesson(&mut conn);
@@ -5326,7 +5326,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
             .execute(&mut conn).unwrap();
         let verdict: crate::examiner::Assessment = serde_json::from_value(serde_json::json!({
             "result": "partial", "summary": "Close.",
-            "mistakes": [{ "said": "Idę do sklep", "correct": "Idę do sklepu", "grammar": ["do-genitive", "made-up"], "note": "do takes the genitive" }]
+            "mistakes": [{ "said": "Ayer como paella", "correct": "Ayer comí paella", "grammar": ["preterite", "made-up"], "note": "ayer: a finished time takes the preterite" }]
         })).unwrap();
         crate::examiner::record(&mut conn, checkin, verdict).unwrap();
         let logged: Vec<(String, i64, String, String)> = t::attempts::table.filter(t::attempts::run.eq(checkin.to_string())).order(t::attempts::id)
@@ -5334,9 +5334,9 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!(logged.len(), 2);
         assert_eq!((logged[0].0.as_str(), logged[0].1), ("checkin", 0));
         assert_eq!((logged[1].0.as_str(), logged[1].2.as_str()), ("checkinMistake", "ending"));
-        assert_eq!(crate::learnlog::read_details(&logged[1].3).grammar, ["do-genitive"], "an unknown tag dropped");
+        assert_eq!(crate::learnlog::read_details(&logged[1].3).grammar, ["preterite"], "an unknown tag dropped");
         // The structure counts the slip.
-        let st = crate::analytics::structure(&mut conn, "do-genitive", &crate::analytics::Filter::default()).unwrap();
+        let st = crate::analytics::structure(&mut conn, "preterite", &crate::analytics::Filter::default()).unwrap();
         assert_eq!((st.row.attempts, st.mistakes.len()), (1, 1));
     }
 
@@ -5396,31 +5396,32 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
     }
 
 
-    /// A lesson with kawa, mleko and two annotated sentences, for the
-    /// context tests: (lesson, kawa, mleko, "Piję kawę z mlekiem.", "Mleko jest zimne.").
+    /// A lesson with café, galleta and two annotated sentences, for the
+    /// context tests: (lesson, café, galleta, "Pido cafés con galletas.", "La galleta está rica.").
     fn context_lesson(conn: &mut Conn) -> (LessonId, WordId, WordId, SentenceId, SentenceId) {
         let basics = db::require_course_id(conn, 1).unwrap();
         let made = tutor::run_tool_for_test(conn, "create_drill_lesson", serde_json::json!({
-            "title": "Kawa", "format": "words", "complexity": "low", "course_id": basics, "topics": ["food.drinks"],
+            "title": "Café", "format": "words", "complexity": "low", "course_id": basics, "topics": ["food.drinks"],
             "words": [
-                { "pl": "kawa", "en": "coffee", "pos": "n-f", "topics": ["food.drinks"] },
-                { "pl": "mleko", "en": "milk", "pos": "n-n", "topics": ["food.drinks"] },
-                { "pl": "herbata", "en": "tea", "pos": "n-f" }
+                { "pl": "café", "en": "coffee", "pos": "n-m", "topics": ["food.drinks"] },
+                { "pl": "galleta", "en": "biscuit", "pos": "n-f", "topics": ["food.drinks"] },
+                { "pl": "té", "en": "tea", "pos": "n-m" }
             ],
             "sentences": [
-                { "pl": "Piję kawę z mlekiem.", "en": "I drink coffee with milk.", "topics": ["food.drinks"],
-                  "endings": [{ "form": "kawę", "base": "kawa", "wrong": ["kawy", "kawą"] }],
+                { "pl": "Pido cafés con galletas.", "en": "I order coffees with biscuits.", "topics": ["food.drinks"],
+                  "endings": [{ "form": "cafés", "base": "café", "wrong": ["café", "cafecito"] }],
                   "tokens": [
-                      { "form": "Piję", "lemma": "pić", "pos": "verb", "person": "1", "number": "sg", "tense": "present", "aspect": "imperfective", "mood": "indicative" },
-                      { "form": "kawę", "lemma": "kawa", "pos": "noun", "case": "accusative", "number": "sg", "gender": "f", "reason": "direct-object" },
-                      { "form": "z", "lemma": "z", "pos": "prep" },
-                      { "form": "mlekiem", "lemma": "mleko", "pos": "noun", "case": "instrumental", "number": "sg", "gender": "n", "reason": "z-instrumental" }
+                      { "form": "Pido", "lemma": "pedir", "pos": "verb", "person": "1", "number": "sg", "tense": "present", "mood": "indicative" },
+                      { "form": "cafés", "lemma": "café", "pos": "noun", "number": "pl", "gender": "m", "reason": "direct-object" },
+                      { "form": "con", "lemma": "con", "pos": "prep" },
+                      { "form": "galletas", "lemma": "galleta", "pos": "noun", "case": "prepositional", "number": "pl", "gender": "f", "reason": "con" }
                   ] },
-                { "pl": "Mleko jest zimne.", "en": "The milk is cold.",
+                { "pl": "La galleta está rica.", "en": "The biscuit is tasty.",
                   "tokens": [
-                      { "form": "Mleko", "lemma": "mleko", "pos": "noun", "case": "nominative", "reason": "subject" },
-                      { "form": "jest", "lemma": "być", "pos": "verb", "person": "3", "tense": "present" },
-                      { "form": "zimne", "lemma": "zimny", "pos": "adj", "case": "nominative", "reason": "agreement" }
+                      { "form": "La", "lemma": "el", "pos": "art", "reason": "agreement" },
+                      { "form": "galleta", "lemma": "galleta", "pos": "noun", "case": "nominative", "reason": "subject" },
+                      { "form": "está", "lemma": "estar", "pos": "verb", "person": "3", "tense": "present" },
+                      { "form": "rica", "lemma": "rico", "pos": "adj", "reason": "agreement" }
                   ] }
             ]
         }));
@@ -5430,7 +5431,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let word = |pl: &str| words.iter().find(|w| w.0.pl == pl).unwrap().0.id;
         let sentences = session::lesson_sentences(conn, lesson).unwrap();
         let sentence = |pl: &str| sentences.iter().find(|s| s.0.pl == pl).unwrap().0.id;
-        (lesson, word("kawa"), word("mleko"), sentence("Piję kawę z mlekiem."), sentence("Mleko jest zimne."))
+        (lesson, word("café"), word("galleta"), sentence("Pido cafés con galletas."), sentence("La galleta está rica."))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -5456,10 +5457,10 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let row = |conn: &mut Conn, id: AttemptId| -> (Option<CourseId>, String) {
             t::attempts::table.find(id).select((t::attempts::course_id, t::attempts::source)).first(conn).unwrap()
         };
-        let a = answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "kawa", "kawa", Some(plan.context.clone()));
+        let a = answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "café", "café", Some(plan.context.clone()));
         assert_eq!(row(&mut conn, a), (Some(second), "course".into()));
         // The daily five: no course given, so the lesson's own.
-        let a = answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "kawa", "kawa", Some(PracticeContext { source: "daily".into(), course_id: None }));
+        let a = answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "café", "café", Some(PracticeContext { source: "daily".into(), course_id: None }));
         assert_eq!(row(&mut conn, a), (Some(basics), "daily".into()));
         // Other entry points.
         for source in ["other", "tutor", "music", "link", "search"] {
@@ -5468,7 +5469,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         }
         // An unknown source is a screen bug: refused by name.
         let bad = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
-            kind: "type".into(), item_kind: "word".into(), item_id: kawa.to_string(), expected: "kawa".into(), given: "kawa".into(),
+            kind: "type".into(), item_kind: "word".into(), item_id: kawa.to_string(), expected: "café".into(), given: "café".into(),
             lesson_id: Some(lesson), context: Some(PracticeContext { source: "fridge".into(), course_id: None }), ..Default::default()
         });
         assert!(bad.unwrap_err().to_string().contains("fridge"));
@@ -5489,7 +5490,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let study = starter_lesson(&mut conn);
         let checkin = crate::examiner::start(&mut conn, study.id, Some(&PracticeContext { source: "daily".into(), course_id: None })).unwrap();
         let verdict: crate::examiner::Assessment = serde_json::from_value(serde_json::json!({
-            "result": "pass", "summary": "Good.", "mistakes": [{ "said": "z mleko", "correct": "z mlekiem", "grammar": ["z-instrumental"] }]
+            "result": "pass", "summary": "Good.", "mistakes": [{ "said": "con galleta", "correct": "con galletas", "grammar": ["con"] }]
         })).unwrap();
         crate::examiner::record(&mut conn, checkin, verdict).unwrap();
         type Logged = (Option<CourseId>, String, Option<CheckinId>, String, String);
@@ -5502,20 +5503,20 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
             assert_eq!(v.result, "pass");
             assert!(v.xp > 0 && prompt.starts_with("Conversation"));
         }
-        // The slip's words are linked: mleko, as written correctly.
+        // The slip's words are linked: galleta, as written correctly.
         let slip: AttemptId = t::attempts::table.filter(t::attempts::exercise.eq("checkinMistake")).select(t::attempts::id).first(&mut conn).unwrap();
         let mleko: Vec<(String, String)> = t::attempt_items::table.filter(t::attempt_items::attempt_id.eq(slip)).select((t::attempt_items::form, t::attempt_items::role)).load(&mut conn).unwrap();
-        assert!(mleko.contains(&("mlekiem".into(), "in_sentence".into())), "{mleko:?}");
+        assert!(mleko.contains(&("galletas".into(), "in_sentence".into())), "{mleko:?}");
     }
 
     #[test]
     fn a_logged_answer_rebuilds_its_card() {
         let mut conn = scratch_db("log-card");
         let (lesson, kawa, mleko, ..) = context_lesson(&mut conn);
-        let options = vec!["tea".to_string(), "coffee".into(), "milk".into(), "water".into()];
+        let options = vec!["tea".to_string(), "coffee".into(), "biscuit".into(), "water".into()];
         practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
-            kind: "recognise".into(), item_kind: "word".into(), item_id: kawa.to_string(), expected: "coffee".into(), given: "milk".into(),
-            lesson_id: Some(lesson), run: "r1".into(), prompt: "kawa".into(), pl: "kawa".into(), options: options.clone(),
+            kind: "recognise".into(), item_kind: "word".into(), item_id: kawa.to_string(), expected: "coffee".into(), given: "biscuit".into(),
+            lesson_id: Some(lesson), run: "r1".into(), prompt: "café".into(), pl: "café".into(), options: options.clone(),
             card: Some(crate::learnlog::CardShown { key: format!("w{kawa}-recognise"), position: Some(3), of_cards: Some(12), hint: "n-f".into(), ..Default::default() }),
             signals: Some(crate::learnlog::Signals { ms_first: Some(800), ms_answer: Some(2400), plays: 2, tries: 1, changed: true, first_pick: Some("tea".into()), ..Default::default() }),
             ..Default::default()
@@ -5523,45 +5524,45 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let page = crate::rawlog::page(&mut conn, &crate::rawlog::RawFilter { kind: Some("answers".into()), ..Default::default() }, None, 10).unwrap();
         let row = &page.rows[0];
         let a = row.answer.as_ref().unwrap();
-        assert_eq!((a.prompt.as_str(), a.direction.as_str(), a.card_key.as_str(), a.position), ("kawa", "pl→en", format!("w{kawa}-recognise").as_str(), Some(3)));
+        assert_eq!((a.prompt.as_str(), a.direction.as_str(), a.card_key.as_str(), a.position), ("café", "pl→en", format!("w{kawa}-recognise").as_str(), Some(3)));
         assert_eq!(a.options, options, "every option, in the order shown");
-        assert_eq!((a.given.as_str(), a.expected.as_str(), a.correct), ("milk", "coffee", false));
+        assert_eq!((a.given.as_str(), a.expected.as_str(), a.correct), ("biscuit", "coffee", false));
         let shown = a.shown.as_ref().unwrap();
         assert_eq!((shown.of_cards, shown.hint.as_str()), (Some(12), "n-f"));
         assert_eq!((a.ms_first, a.ms_answer, a.plays, a.tries, a.first_pick.as_deref()), (Some(800), Some(2400), 2, 1, Some("tea")));
-        assert_eq!((row.item.as_str(), row.lesson.as_str(), row.course_id.is_some()), ("kawa", "Kawa", true));
-        // The words beside it: mleko was picked by mistake, herbata was not.
+        assert_eq!((row.item.as_str(), row.lesson.as_str(), row.course_id.is_some()), ("café", "Café", true));
+        // The words beside it: galleta was picked by mistake, té was not.
         let target = a.links.iter().find(|l| l.role == "target").unwrap();
         assert_eq!((target.item_id.clone(), target.correct), (kawa.to_string(), Some(false)));
         let picked = a.links.iter().find(|l| l.item_id == mleko.to_string()).unwrap();
         assert_eq!((picked.role.as_str(), picked.correct), ("distractor", Some(false)));
-        assert!(a.links.iter().any(|l| l.pl == "herbata" && l.role == "distractor" && l.correct == Some(true)));
+        assert!(a.links.iter().any(|l| l.pl == "té" && l.role == "distractor" && l.correct == Some(true)));
     }
 
     #[test]
     fn answers_link_every_known_word_in_them() {
         let mut conn = scratch_db("log-links");
         let (lesson, kawa, mleko, coffee, cold) = context_lesson(&mut conn);
-        // A dictation: mlekiem misspelt, kawę right.
-        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Piję kawę z mlekiem.", "Piję kawę z mlekem.", None);
+        // A dictation: galletas misspelt, cafés right.
+        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Pido cafés con galletas.", "Pido cafés con galetas.", None);
         let links = |conn: &mut Conn| -> Vec<(String, String, String, i64, Option<i64>)> {
             let last: AttemptId = t::attempts::table.order(t::attempts::id.desc()).select(t::attempts::id).first(conn).unwrap();
             t::attempt_items::table.filter(t::attempt_items::attempt_id.eq(last)).order(t::attempt_items::position)
                 .select((t::attempt_items::item_id, t::attempt_items::role, t::attempt_items::form, t::attempt_items::position, t::attempt_items::correct)).load(conn).unwrap()
         };
         let got = links(&mut conn);
-        assert!(got.contains(&(coffee.to_string(), "target".into(), "Piję kawę z mlekiem.".into(), 0, Some(0))), "{got:?}");
-        assert!(got.contains(&(kawa.to_string(), "in_sentence".into(), "kawę".into(), 1, Some(1))), "an inflected form, by its annotation: {got:?}");
-        assert!(got.contains(&(mleko.to_string(), "in_sentence".into(), "mlekiem".into(), 3, Some(0))), "its own word-by-word result: {got:?}");
+        assert!(got.contains(&(coffee.to_string(), "target".into(), "Pido cafés con galletas.".into(), 0, Some(0))), "{got:?}");
+        assert!(got.contains(&(kawa.to_string(), "in_sentence".into(), "cafés".into(), 1, Some(1))), "an inflected form, by its annotation: {got:?}");
+        assert!(got.contains(&(mleko.to_string(), "in_sentence".into(), "galletas".into(), 3, Some(0))), "its own word-by-word result: {got:?}");
         // Without an annotation: the endings, then the glossary's forms.
         diesel::delete(t::sentence_tokens::table).execute(&mut conn).unwrap();
-        answer(&mut conn, lesson, "wordOrder", "sentence", &coffee.to_string(), "Piję kawę z mlekiem.", "Piję kawę z mlekiem.", None);
+        answer(&mut conn, lesson, "wordOrder", "sentence", &coffee.to_string(), "Pido cafés con galletas.", "Pido cafés con galletas.", None);
         let got = links(&mut conn);
-        assert!(got.contains(&(kawa.to_string(), "in_sentence".into(), "kawę".into(), 1, Some(1))), "kawę by the sentence's endings: {got:?}");
-        assert!(got.contains(&(mleko.to_string(), "in_sentence".into(), "mlekiem".into(), 3, Some(1))), "mlekiem by the glossary: {got:?}");
-        answer(&mut conn, lesson, "wordOrder", "sentence", &cold.to_string(), "Mleko jest zimne.", "Jest mleko zimne.", None);
+        assert!(got.contains(&(kawa.to_string(), "in_sentence".into(), "cafés".into(), 1, Some(1))), "cafés by the sentence's endings: {got:?}");
+        assert!(got.contains(&(mleko.to_string(), "in_sentence".into(), "galletas".into(), 3, Some(1))), "galletas by the glossary: {got:?}");
+        answer(&mut conn, lesson, "wordOrder", "sentence", &cold.to_string(), "La galleta está rica.", "Galleta la está rica.", None);
         let got = links(&mut conn);
-        assert!(got.contains(&(mleko.to_string(), "in_sentence".into(), "Mleko".into(), 0, Some(0))), "tiles graded word by word: Mleko out of place: {got:?}");
+        assert!(got.contains(&(mleko.to_string(), "in_sentence".into(), "galleta".into(), 1, Some(0))), "tiles graded word by word: galleta out of place: {got:?}");
         // A word's history includes every appearance.
         let history = crate::contexts::item_contexts(&mut conn, &mleko.to_string(), &crate::analytics::Filter::default()).unwrap();
         assert_eq!(history.appearances, 3);
@@ -5573,28 +5574,28 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let (_, _, mleko, coffee, _) = context_lesson(&mut conn);
         let tokens = crate::grammar::tokens_of(&mut conn, coffee).unwrap();
         assert_eq!(tokens.len(), 4);
-        assert_eq!((tokens[3].case.as_str(), tokens[3].reason.as_str(), tokens[3].word_id), ("instrumental", "z-instrumental", Some(mleko)), "linked to the word by its lemma");
+        assert_eq!((tokens[3].case.as_str(), tokens[3].reason.as_str(), tokens[3].word_id), ("prepositional", "con", Some(mleko)), "linked to the word by its lemma");
         let tok = |v: serde_json::Value| -> Vec<crate::grammar::TokenIn> { serde_json::from_value(v).unwrap() };
-        let check = |conn: &mut Conn, v: serde_json::Value| crate::grammar::validate_tokens(conn, "Piję kawę.", &tok(v)).map(|_| ()).map_err(|e| e.to_string());
-        let ok = serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb" }, { "form": "kawę", "lemma": "kawa", "pos": "noun", "case": "accusative", "reason": "direct-object" }]);
+        let check = |conn: &mut Conn, v: serde_json::Value| crate::grammar::validate_tokens(conn, "Pido cafés.", &tok(v)).map(|_| ()).map_err(|e| e.to_string());
+        let ok = serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb" }, { "form": "cafés", "lemma": "café", "pos": "noun", "number": "pl", "reason": "direct-object" }]);
         assert!(check(&mut conn, ok).is_ok());
-        let err = check(&mut conn, serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb" }])).unwrap_err();
-        assert!(err.contains("2 words") && err.contains("kawę"), "{err}");
-        let err = check(&mut conn, serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb" }, { "form": "kawa", "lemma": "kawa", "pos": "noun" }])).unwrap_err();
-        assert!(err.contains("Token 2") && err.contains("kawę"), "{err}");
-        let err = check(&mut conn, serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb" }, { "form": "kawę", "lemma": "kawa", "pos": "noun", "case": "ablative" }])).unwrap_err();
+        let err = check(&mut conn, serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb" }])).unwrap_err();
+        assert!(err.contains("2 words") && err.contains("cafés"), "{err}");
+        let err = check(&mut conn, serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb" }, { "form": "café", "lemma": "café", "pos": "noun" }])).unwrap_err();
+        assert!(err.contains("Token 2") && err.contains("cafés"), "{err}");
+        let err = check(&mut conn, serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb" }, { "form": "cafés", "lemma": "café", "pos": "noun", "case": "ablative" }])).unwrap_err();
         assert!(err.contains("Unknown case \"ablative\"") && err.contains("accusative"), "{err}");
-        let err = check(&mut conn, serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb", "tense": "aorist" }, { "form": "kawę", "lemma": "kawa", "pos": "noun" }])).unwrap_err();
+        let err = check(&mut conn, serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb", "tense": "aorist" }, { "form": "cafés", "lemma": "café", "pos": "noun" }])).unwrap_err();
         assert!(err.contains("aorist"), "{err}");
-        let err = check(&mut conn, serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb" }, { "form": "kawę", "lemma": "kawa", "pos": "noun", "case": "accusative", "reason": "z-instrumental" }])).unwrap_err();
-        assert!(err.contains("calls for the instrumental"), "{err}");
-        let err = check(&mut conn, serde_json::json!([{ "form": "Piję", "lemma": "pić", "pos": "verb" }, { "form": "kawę", "lemma": "kawa", "pos": "noun", "reason": "because" }])).unwrap_err();
+        let err = check(&mut conn, serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb" }, { "form": "cafés", "lemma": "café", "pos": "noun", "case": "dative", "reason": "direct-object" }])).unwrap_err();
+        assert!(err.contains("calls for the accusative"), "{err}");
+        let err = check(&mut conn, serde_json::json!([{ "form": "Pido", "lemma": "pedir", "pos": "verb" }, { "form": "cafés", "lemma": "café", "pos": "noun", "reason": "because" }])).unwrap_err();
         assert!(err.contains("Unknown reason \"because\""), "{err}");
         // A tool call with a bad token makes nothing.
         let basics = db::require_course_id(&mut conn, 1).unwrap();
         let refused = tutor::run_tool_for_test(&mut conn, "create_drill_lesson", serde_json::json!({
-            "title": "Zle", "format": "sentences", "complexity": "low", "course_id": basics,
-            "sentences": [{ "pl": "Mam kota.", "en": "I have a cat.", "tokens": [{ "form": "Mam", "lemma": "mieć", "pos": "verb" }, { "form": "kota", "lemma": "kot", "pos": "noun", "gender": "masc" }] }]
+            "title": "Mal", "format": "sentences", "complexity": "low", "course_id": basics,
+            "sentences": [{ "pl": "Tengo gato.", "en": "I have a cat.", "tokens": [{ "form": "Tengo", "lemma": "tener", "pos": "verb" }, { "form": "gato", "lemma": "gato", "pos": "noun", "gender": "masc" }] }]
         }));
         assert!(refused["error"].as_str().unwrap().contains("masc"), "{refused}");
         // Existing sentences: annotated only when asked, through the tutor.
@@ -5649,12 +5650,12 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let (lesson, _, mleko, coffee, cold) = context_lesson(&mut conn);
         let second = db::require_course_id(&mut conn, 2).unwrap();
         let from = |source: &str, course: Option<CourseId>| Some(crate::learnlog::PracticeContext { source: source.into(), course_id: course });
-        // mleko on its own: right twice (from its course, then the second).
-        answer(&mut conn, lesson, "type", "word", &mleko.to_string(), "mleko", "mleko", from("course", None));
-        answer(&mut conn, lesson, "type", "word", &mleko.to_string(), "mleko", "mleko", from("course", Some(second)));
+        // galleta on its own: right twice (from its course, then the second).
+        answer(&mut conn, lesson, "type", "word", &mleko.to_string(), "galleta", "galleta", from("course", None));
+        answer(&mut conn, lesson, "type", "word", &mleko.to_string(), "galleta", "galleta", from("course", Some(second)));
         // As the subject: right; after z: wrong.
-        answer(&mut conn, lesson, "wordOrder", "sentence", &cold.to_string(), "Mleko jest zimne.", "Mleko jest zimne.", from("daily", None));
-        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Piję kawę z mlekiem.", "Piję kawę z mlekem.", from("daily", None));
+        answer(&mut conn, lesson, "wordOrder", "sentence", &cold.to_string(), "La galleta está rica.", "La galleta está rica.", from("daily", None));
+        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Pido cafés con galletas.", "Pido cafés con galetas.", from("daily", None));
         let all = Filter::default();
         let item = Subject { item_id: Some(mleko.to_string()), ..Default::default() };
         let groups = |conn: &mut Conn, by: &str| -> Vec<(String, i64, i64)> {
@@ -5662,10 +5663,10 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         };
         let mut by_reason = groups(&mut conn, "reason");
         by_reason.sort();
-        assert_eq!(by_reason, [("alone".into(), 2, 2), ("subject".into(), 1, 1), ("z-instrumental".into(), 1, 0)], "mleko: right as the subject, wrong after z");
+        assert_eq!(by_reason, [("alone".into(), 2, 2), ("con".into(), 1, 0), ("subject".into(), 1, 1)], "galleta: right as the subject, wrong after con");
         let mut by_case = groups(&mut conn, "case");
         by_case.sort();
-        assert_eq!(by_case, [("alone".into(), 2, 2), ("instrumental".into(), 1, 0), ("nominative".into(), 1, 1)]);
+        assert_eq!(by_case, [("alone".into(), 2, 2), ("nominative".into(), 1, 1), ("prepositional".into(), 1, 0)]);
         let mut by_role = groups(&mut conn, "role");
         by_role.sort();
         assert_eq!(by_role, [("in_sentence".into(), 2, 1), ("target".into(), 2, 2)]);
@@ -5673,7 +5674,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert!(by_course.contains(&(second.to_string(), 1, 1)), "{by_course:?}");
         let mut by_form = groups(&mut conn, "form");
         by_form.sort();
-        assert_eq!(by_form, [("mlekiem".into(), 1, 0), ("mleko".into(), 3, 3)]);
+        assert_eq!(by_form, [("galleta".into(), 3, 3), ("galletas".into(), 1, 0)]);
         let by_source = groups(&mut conn, "source");
         assert!(by_source.contains(&("daily".into(), 2, 1)) && by_source.contains(&("course".into(), 2, 2)), "{by_source:?}");
         let by_topic = groups(&mut conn, "topic");
@@ -5687,20 +5688,20 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!((milk.attempts, milk.correct), (4, 3));
         let page = crate::contexts::topics_page(&mut conn, &all).unwrap();
         assert!(page.domains.iter().any(|d| d.domain.topic.key == "food" && d.topics.iter().any(|t| t.topic.key == "food.drinks" && t.attempts == 4)));
-        let words = crate::contexts::structure_words(&mut conn, "z-instrumental", &all).unwrap();
+        let words = crate::contexts::structure_words(&mut conn, "con", &all).unwrap();
         let milk = words.iter().find(|w| w.word_id == mleko).unwrap();
-        assert_eq!((milk.attempts, milk.correct, milk.forms.clone()), (1, 0, vec!["mlekiem".to_string()]));
+        assert_eq!((milk.attempts, milk.correct, milk.forms.clone()), (1, 0, vec!["galletas".to_string()]));
         // Drilling down: the answers behind a group.
-        let ids = crate::contexts::attempt_ids(&mut conn, &item, "reason", "z-instrumental", &all).unwrap();
+        let ids = crate::contexts::attempt_ids(&mut conn, &item, "reason", "con", &all).unwrap();
         assert_eq!(ids.len(), 1);
-        let drilled = crate::rawlog::page(&mut conn, &crate::rawlog::RawFilter { item_id: Some(mleko.to_string()), context: Some(crate::rawlog::ContextRef { group_by: "reason".into(), key: "z-instrumental".into() }), ..Default::default() }, None, 50).unwrap();
+        let drilled = crate::rawlog::page(&mut conn, &crate::rawlog::RawFilter { item_id: Some(mleko.to_string()), context: Some(crate::rawlog::ContextRef { group_by: "reason".into(), key: "con".into() }), ..Default::default() }, None, 50).unwrap();
         assert_eq!(drilled.rows.len(), 1);
-        assert_eq!(drilled.rows[0].answer.as_ref().unwrap().given, "Piję kawę z mlekem.");
+        assert_eq!(drilled.rows[0].answer.as_ref().unwrap().given, "Pido cafés con galetas.");
         // The word page carries every breakdown; the tutor's tool the same numbers.
         let detail = crate::analytics::met_word(&mut conn, mleko).unwrap();
         assert_eq!(detail.contexts.appearances, 4);
         let tool = tutor::run_tool_for_test(&mut conn, "get_context_stats", serde_json::json!({ "item_id": mleko.to_string(), "group_by": "reason", "period": "all" }));
-        let z = tool["groups"].as_array().unwrap().iter().find(|g| g["key"] == "z-instrumental").unwrap();
+        let z = tool["groups"].as_array().unwrap().iter().find(|g| g["key"] == "con").unwrap();
         assert_eq!((z["answers"].as_i64(), z["accuracy_pct"].as_i64()), (Some(1), Some(0)), "{tool}");
     }
 
@@ -5711,10 +5712,10 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let (lesson, kawa, mleko, coffee, _) = context_lesson(&mut conn);
         let daily = Some(crate::learnlog::PracticeContext { source: "daily".into(), course_id: None });
         for i in 0..23 {
-            let given = if i % 3 == 0 { "kawy" } else { "kawa" };
-            answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "kawa", given, if i % 2 == 0 { daily.clone() } else { None });
+            let given = if i % 3 == 0 { "cafés" } else { "café" };
+            answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "café", given, if i % 2 == 0 { daily.clone() } else { None });
         }
-        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Piję kawę z mlekiem.", "Piję kawę z mlekem.", None);
+        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Pido cafés con galletas.", "Pido cafés con galetas.", None);
         crate::learnlog::log_events(&mut conn, (0..7).map(|_| crate::learnlog::EventIn { kind: "audio_played".into(), item_kind: "word".into(), item_id: kawa.to_string(), lesson_id: Some(lesson), ..Default::default() }).collect()).unwrap();
         // Pages of 5 cover everything once, newest first, however many share a moment.
         let mut seen: Vec<String> = Vec::new();
@@ -5733,7 +5734,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!(i64::try_from(seen.len()).unwrap(), total);
         assert_eq!(seen.iter().collect::<std::collections::HashSet<_>>().len(), seen.len(), "no row twice");
         let count = |conn: &mut Conn, f: RawFilter| crate::rawlog::all_rows(conn, &f).unwrap().len();
-        assert_eq!(count(&mut conn, RawFilter { correct: Some(false), ..Default::default() }), 9, "8 kawy, 1 dictation");
+        assert_eq!(count(&mut conn, RawFilter { correct: Some(false), ..Default::default() }), 9, "8 cafés, 1 dictation");
         assert_eq!(count(&mut conn, RawFilter { exercise: Some("dictation".into()), ..Default::default() }), 1);
         assert_eq!(count(&mut conn, RawFilter { mistake: Some("ending".into()), ..Default::default() }), 8);
         assert_eq!(count(&mut conn, RawFilter { source: Some("daily".into()), kind: Some("answers".into()), ..Default::default() }), 12);
@@ -5741,9 +5742,9 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         // An item: its own answers, and the dictation it appeared in.
         assert_eq!(count(&mut conn, RawFilter { item_id: Some(mleko.to_string()), kind: Some("answers".into()), ..Default::default() }), 1);
         assert_eq!(count(&mut conn, RawFilter { item_id: Some(kawa.to_string()), role: Some("in_sentence".into()), ..Default::default() }), 1);
-        assert_eq!(count(&mut conn, RawFilter { search: Some("mlek".into()), kind: Some("answers".into()), ..Default::default() }), 1);
+        assert_eq!(count(&mut conn, RawFilter { search: Some("gallet".into()), kind: Some("answers".into()), ..Default::default() }), 1);
         assert_eq!(count(&mut conn, RawFilter { topic: Some("food".into()), kind: Some("answers".into()), ..Default::default() }), 24);
-        assert_eq!(count(&mut conn, RawFilter { grammar: Some("z-instrumental".into()), ..Default::default() }), 1, "by the sentence's annotation");
+        assert_eq!(count(&mut conn, RawFilter { grammar: Some("con".into()), ..Default::default() }), 1, "by the sentence's annotation");
         let other = db::require_course_id(&mut conn, 3).unwrap();
         assert_eq!(count(&mut conn, RawFilter { course_id: Some(other), ..Default::default() }), 0);
         assert_eq!(count(&mut conn, RawFilter { lesson_id: Some(lesson), kind: Some("answers".into()), ..Default::default() }), 24);
@@ -5757,19 +5758,19 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert_eq!(next["rows"].as_array().unwrap().len(), 6, "{next}");
         let dictation = tutor::run_tool_for_test(&mut conn, "get_raw_log", serde_json::json!({ "exercise": "dictation" }));
         let words: Vec<&str> = dictation["rows"][0]["words"].as_array().unwrap().iter().map(|w| w.as_str().unwrap()).collect();
-        assert!(words.contains(&"mleko=mlekiem@in_sentence:wrong (z-instrumental)"), "{words:?}");
+        assert!(words.contains(&"galleta=galletas@in_sentence:wrong (con)"), "{words:?}");
     }
 
     #[test]
     fn the_raw_log_exports_as_csv_and_json() {
         let mut conn = scratch_db("log-export");
         let (lesson, kawa, _, coffee, _) = context_lesson(&mut conn);
-        answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "kawa", "kawy", None);
+        answer(&mut conn, lesson, "type", "word", &kawa.to_string(), "café", "cafés", None);
         practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
             kind: "recognise".into(), item_kind: "word".into(), item_id: kawa.to_string(), expected: "coffee".into(), given: "coffee".into(),
-            lesson_id: Some(lesson), prompt: "kawa, \"the drink\"".into(), options: vec!["tea".into(), "coffee".into()], ..Default::default()
+            lesson_id: Some(lesson), prompt: "café, \"the drink\"".into(), options: vec!["tea".into(), "coffee".into()], ..Default::default()
         }).unwrap();
-        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Piję kawę z mlekiem.", "Piję kawę z mlekem.", None);
+        answer(&mut conn, lesson, "dictation", "sentence", &coffee.to_string(), "Pido cafés con galletas.", "Pido cafés con galetas.", None);
         crate::learnlog::log_events(&mut conn, vec![crate::learnlog::EventIn { kind: "talk_opened".into(), item_kind: "word".into(), item_id: kawa.to_string(), ..Default::default() }]).unwrap();
         let rows = crate::rawlog::all_rows(&mut conn, &crate::rawlog::RawFilter::default()).unwrap();
         let csv = crate::rawlog::export_text(&rows, "csv", 60).unwrap();
@@ -5793,9 +5794,9 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         assert!(table.iter().all(|r| r.len() == crate::rawlog::CSV_COLUMNS.len()), "every row has every column");
         let col = |name: &str| crate::rawlog::CSV_COLUMNS.iter().position(|c| *c == name).unwrap();
         let choice = table.iter().find(|r| r[col("exercise")] == "recognise").unwrap();
-        assert_eq!((choice[col("prompt")].as_str(), choice[col("options")].as_str(), choice[col("direction")].as_str()), ("kawa, \"the drink\"", "tea | coffee", "pl→en"));
+        assert_eq!((choice[col("prompt")].as_str(), choice[col("options")].as_str(), choice[col("direction")].as_str()), ("café, \"the drink\"", "tea | coffee", "pl→en"));
         let dictation = table.iter().find(|r| r[col("exercise")] == "dictation").unwrap();
-        assert!(dictation[col("linked_words")].contains("mleko=mlekiem@in_sentence#3:wrong:z-instrumental"), "{}", dictation[col("linked_words")]);
+        assert!(dictation[col("linked_words")].contains("galleta=galletas@in_sentence#3:wrong:con"), "{}", dictation[col("linked_words")]);
         assert_eq!(table.iter().filter(|r| r[col("kind")] == "event").count(), rows.iter().filter(|r| r.kind == "event").count());
         let json = crate::rawlog::export_text(&rows, "json", 0).unwrap();
         let back: Vec<serde_json::Value> = serde_json::from_str(&json).unwrap();
@@ -5843,7 +5844,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
                 "v" => if pl.ends_with("ć") { vec!["infinitive", "aspect-pair"] } else { vec!["present", "person-1sg"] },
                 "adj" => vec!["adjective-agreement"],
                 "num" => vec!["numbers"],
-                "prep" => vec!["w-locative"],
+                "prep" => vec!["en-place"],
                 _ => if pl.contains("się") { vec!["reflexive"] } else { vec!["politeness"] },
             };
             crate::grammar::set_word(&mut conn, *id, &tag(&keys)).unwrap();
@@ -5851,7 +5852,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         for (id, pl, _, _) in &sentences {
             let low = format!(" {} ", pl.to_lowercase());
             let mut keys = vec![];
-            if low.contains(" w ") { keys.push("w-locative"); }
+            if low.contains(" w ") { keys.push("en-place"); }
             if low.contains(" do ") { keys.push("do-genitive"); }
             if low.contains(" z ") { keys.push("z-instrumental"); }
             if low.contains(" nie ") { keys.push("negation"); keys.push("negation-genitive"); }
@@ -5913,7 +5914,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
                     "za" | "pod" | "przed" if low.ends_with('ą') || low.ends_with("em") || low.ends_with("ami") => ("noun", "instrumental", "place-instrumental"),
                     _ if i == 0 && possessive.contains(&low.as_str()) => ("adj", "nominative", "agreement"),
                     _ if i == 1 && possessive.contains(&ws[0].1.as_str()) => ("noun", "nominative", "subject"),
-                    "w" => ("noun", "locative", "w-locative"),
+                    "w" => ("noun", "locative", "en-place"),
                     "na" => ("noun", "locative", "na-locative"),
                     "do" => ("noun", "genitive", "do-genitive"),
                     "z" | "ze" => ("noun", "instrumental", "z-instrumental"),
@@ -6093,7 +6094,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let topics = crate::contexts::topics_page(&mut conn, &month).unwrap();
         write("met_topics", &topics);
         write("met_topic", &crate::contexts::topic_detail(&mut conn, &topics.domains[0].domain.topic.key, &month).unwrap());
-        write("met_structure_words", &a::structure(&mut conn, "w-locative", &all).unwrap());
+        write("met_structure_words", &a::structure(&mut conn, "en-place", &all).unwrap());
         write("today", &today);
     }
 

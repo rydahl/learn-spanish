@@ -24,7 +24,7 @@ export const gapFill = defineExercise({
 });
 
 /**
- * Memory: turn cards over two at a time to find the Polish/English pairs.
+ * Memory: turn cards over two at a time to find the Spanish/English pairs.
  * Finding the last pair is the answer, so it submits itself.
  */
 export const memory = defineExercise({

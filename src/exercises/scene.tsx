@@ -11,7 +11,7 @@ import { defineExercise, type ExerciseProps } from "./types";
 
 /*
  * Scene lessons: one picture full of things. Explore it (tap a thing, hear
- * its name, see it); find a thing by its Polish name; name the thing that
+ * its name, see it); find a thing by its Spanish name; name the thing that
  * lights up; say where things are. The picture is the card's centre on every
  * one of them, as large as the window allows (`wide`).
  */
@@ -19,7 +19,7 @@ import { defineExercise, type ExerciseProps } from "./types";
 /** Misses before the thing to find is shown. */
 const MISSES_ALLOWED = 2;
 
-/** A label: the Polish, and its English quieter beside it. */
+/** A label: the Spanish, and its English quieter beside it. */
 function Label({ spot, english = true }: { spot: SceneSpot; english?: boolean }) {
   return (
     <>
@@ -82,7 +82,7 @@ export const sceneExplore = defineExercise({
 });
 
 /**
- * "Gdzie jest zegar?" — tap it. A miss shakes where it landed (the thing
+ * "¿Dónde está el reloj?" — tap it. A miss shakes where it landed (the thing
  * there, or the spot); the second shows the thing, and the card is answered.
  */
 function Find(props: ExerciseProps) {
@@ -212,7 +212,7 @@ export const sceneType = defineExercise({
   render: (props) => <Name {...props} />,
 });
 
-/** "Kot jest pod stołem": true or false, or the place to fill in. Both things are pointed out. */
+/** "El gato está debajo de la mesa": true or false, or the place to fill in. Both things are pointed out. */
 function Where(props: ExerciseProps) {
   const { exercise, isChecked } = props;
   const card = sceneOf(props);

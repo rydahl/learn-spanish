@@ -6,7 +6,7 @@
 //! Settings → AI as "Hearing you speak"), and what it heard is compared
 //! with what was to be said, word by word, as a dictation is
 //! (dictation.rs): case and punctuation never count, and a word heard
-//! without its Polish letters is accepted. A word heard as another word is
+//! without its accents is accepted. A word heard as another word is
 //! marked; when the two differ by one of the sounds an English mouth runs
 //! together (sounds.rs: sz/ś, ż/sz, y/i, ł/l…) the card says which, and what
 //! to try.
@@ -58,7 +58,7 @@ pub const SENTENCE_CARDS: usize = 2;
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Spoken {
-    /// Every word heard (Polish letters forgiven).
+    /// Every word heard (accents forgiven).
     pub correct: bool,
     /// Word by word, as a dictation shows it.
     pub words: Vec<DiffWord>,
@@ -67,7 +67,7 @@ pub struct Spoken {
 }
 
 /// Compares what was heard with what was to be said. A word written with
-/// another spelling of the same sound ("morze" for "może") was said right:
+/// another spelling of the same sound ("baca" for "vaca") was said right:
 /// the ear can't tell them apart, so neither can the learner's mouth.
 pub fn check(expected: &str, heard: &str) -> Spoken {
     let mut words = dictation::check(expected, heard).words;
@@ -105,20 +105,20 @@ fn transcript_schema() -> serde_json::Value {
     })
 }
 
-/// The prompt for a speaking card: Polish, verbatim, mistakes kept. The
+/// The prompt for a speaking card: Spanish, verbatim, mistakes kept. The
 /// sentence to be said is not given — a model told what to expect hears it.
 pub const SAY_PROMPT: &str = "\
-You will hear a learner of Polish saying a Polish sentence or word aloud. \
-Write down exactly what you hear, word for word, in Polish spelling.\n\
+You will hear a learner of Spanish saying a Spanish sentence or word aloud. \
+Write down exactly what you hear, word for word, in Spanish spelling.\n\
 - Do not correct anything: not the grammar, not the endings, not the pronunciation, not the word choice. \
-If a word sounds like a different Polish word (for example \"żyć\" instead of \"szyć\"), write the word you heard.\n\
+If a word sounds like a different Spanish word (for example \"pero\" instead of \"perro\"), write the word you heard.\n\
 - Do not add words that were not said, and do not finish a sentence that was cut off.\n\
-- If you hear nothing, only noise, or speech that is not Polish, the transcript is empty.\n\
+- If you hear nothing, only noise, or speech that is not Spanish, the transcript is empty.\n\
 Reply with JSON only: {\"transcript\": \"...\"}";
 
 /// The prompt for the mic in a chat box: whatever language, as said.
 pub const COMPOSE_PROMPT: &str = "\
-You will hear a voice message to a Polish tutor from someone learning Polish. They may speak English, Polish or a mix. \
+You will hear a voice message to a Spanish tutor from someone learning Spanish. They may speak English, Spanish or a mix. \
 Write down exactly what was said, word for word, each word in the language it was spoken, with ordinary punctuation and capitals. \
 Do not translate, correct, answer or summarise it. Leave out filler sounds (um, uh). \
 If you hear nothing, the transcript is empty.\n\
@@ -195,63 +195,63 @@ mod tests {
 
     #[test]
     fn said_right_is_right_whatever_the_case_and_punctuation() {
-        let spoken = check("Poproszę kawę z mlekiem.", "poproszę kawę z mlekiem");
+        let spoken = check("¿Me pone un café con leche?", "me pone un café con leche");
         assert!(spoken.correct);
         assert!(spoken.tips.is_empty());
-        assert!(check("Dzień dobry!", "Dzień dobry.").correct);
+        assert!(check("¡Buenos días!", "Buenos días.").correct);
     }
 
     #[test]
     fn a_word_heard_as_another_is_marked_with_the_sound_to_try() {
-        let spoken = check("Muszę szyć sukienkę.", "Muszę żyć sukienkę");
+        let spoken = check("Tengo un perro grande.", "Tengo un pero grande");
         assert!(!spoken.correct);
-        assert_eq!(statuses(&spoken)[1], ("szyć", "żyć", "wrong"));
+        assert_eq!(statuses(&spoken)[2], ("perro", "pero", "wrong"));
         assert_eq!(spoken.tips.len(), 1);
         let tip = &spoken.tips[0];
-        assert_eq!((tip.word.as_str(), tip.heard.as_str()), ("szyć", "żyć"));
-        assert!(tip.advice.contains("sharper sz"));
+        assert_eq!((tip.word.as_str(), tip.heard.as_str()), ("perro", "pero"));
+        assert!(tip.advice.contains("roll the rr"));
     }
 
     #[test]
     fn a_wrong_word_that_is_no_sound_slip_gets_no_tip() {
-        let spoken = check("Gdzie jest dworzec?", "Gdzie jest dom");
+        let spoken = check("¿Dónde está la estación?", "Dónde está la casa");
         assert!(!spoken.correct);
-        assert_eq!(statuses(&spoken)[2], ("dworzec", "dom", "wrong"));
+        assert_eq!(statuses(&spoken)[3], ("estación", "casa", "wrong"));
         assert!(spoken.tips.is_empty());
         // Left out: missing, and no tip.
-        let spoken = check("Gdzie jest dworzec?", "Gdzie dworzec");
-        assert_eq!(statuses(&spoken)[1], ("jest", "", "missing"));
+        let spoken = check("¿Dónde está la estación?", "Dónde la estación");
+        assert_eq!(statuses(&spoken)[1], ("está", "", "missing"));
         assert!(!spoken.correct);
     }
 
     #[test]
-    fn a_nasal_heard_plain_is_accepted_but_pointed_out() {
-        let spoken = check("Chcę kawę.", "Chce kawę");
-        assert!(spoken.correct, "an ending's ę is often said plain");
-        assert_eq!(spoken.tips[0].label, "ę or e");
+    fn a_stress_heard_elsewhere_is_accepted_but_pointed_out() {
+        let spoken = check("Habló ayer.", "Hablo ayer");
+        assert!(spoken.correct, "the words were heard; only the stress moved");
+        assert_eq!(spoken.tips[0].label, "Where the stress falls");
     }
 
     #[test]
     fn spellings_of_the_same_sound_are_right() {
-        let spoken = check("Może jutro.", "Morze jutro");
+        let spoken = check("Vamos a casa.", "Bamos a casa");
         assert!(spoken.correct);
         assert_eq!(statuses(&spoken)[0].2, "right");
     }
 
     #[test]
     fn nothing_heard_is_nothing_right() {
-        let spoken = check("Dziękuję.", "");
+        let spoken = check("Gracias.", "");
         assert!(!spoken.correct);
         assert!(spoken.words.iter().all(|w| w.status == "missing"));
     }
 
     #[test]
     fn the_reply_is_read_from_json_or_plain_words() {
-        assert_eq!(read_transcript(r#"{"transcript": "Muszę żyć sukienkę."}"#).unwrap(), "Muszę żyć sukienkę.");
-        assert_eq!(read_transcript("```json\n{\"transcript\": \"tak\"}\n```").unwrap(), "tak");
+        assert_eq!(read_transcript(r#"{"transcript": "Tengo un pero grande."}"#).unwrap(), "Tengo un pero grande.");
+        assert_eq!(read_transcript("```json\n{\"transcript\": \"sí\"}\n```").unwrap(), "sí");
         assert_eq!(read_transcript(r#"{"transcript": ""}"#).unwrap(), "");
-        assert_eq!(read_transcript("Dzień dobry").unwrap(), "Dzień dobry");
-        assert!(read_transcript(r#"{"text": "tak"}"#).is_err(), "another shape is no transcript");
+        assert_eq!(read_transcript("Buenos días").unwrap(), "Buenos días");
+        assert!(read_transcript(r#"{"text": "sí"}"#).is_err(), "another shape is no transcript");
     }
 
     #[test]

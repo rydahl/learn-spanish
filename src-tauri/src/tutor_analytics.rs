@@ -240,7 +240,7 @@ pub fn tools() -> Vec<Tool> {
                     "lesson_id": { "type": "string", "pattern": "^ls_[0-7][0-9a-hjkmnp-tv-z]{25}$" },
                     "item_id": { "type": "string", "pattern": ITEM, "description": "A word, sentence or line: its answers and every answer it appeared in" },
                     "role": { "type": "string", "enum": crate::wordlinks::ROLES.iter().map(|(k, _)| *k).collect::<Vec<_>>(), "description": "With item_id: only where it had this role" },
-                    "search": { "type": "string", "description": "Text in an item's Polish or English, or in a prompt, answer or expected answer" },
+                    "search": { "type": "string", "description": "Text in an item's Spanish or English, or in a prompt, answer or expected answer" },
                     "exercise": { "type": "string" },
                     "mistake": { "type": "string", "enum": classes },
                     "topic": { "type": "string", "enum": crate::topics::keys() },

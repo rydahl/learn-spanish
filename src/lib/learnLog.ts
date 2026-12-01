@@ -128,7 +128,7 @@ export function noteRetype(): void {
   card.firstAt ??= performance.now();
 }
 
-/** Polish was played: counted on the card, or an event of its own. */
+/** Spanish was played: counted on the card, or an event of its own. */
 export function noteAudio(text: string, slow: boolean): void {
   if (card) {
     card.plays += 1;

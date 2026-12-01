@@ -738,8 +738,8 @@ pub fn didl(title: &str, artist: &str, url: &str, art: &str, mime: &str, id: Pla
         "<DIDL-Lite xmlns:dc=\"http://purl.org/dc/elements/1.1/\" \
          xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" \
          xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\">\
-         <item id=\"polski-{id}\" parentID=\"polski\" restricted=\"1\">\
-         <dc:title>{}</dc:title><dc:creator>{}</dc:creator><upnp:album>Polski</upnp:album>\
+         <item id=\"espanol-{id}\" parentID=\"espanol\" restricted=\"1\">\
+         <dc:title>{}</dc:title><dc:creator>{}</dc:creator><upnp:album>Español</upnp:album>\
          <upnp:albumArtURI>{}</upnp:albumArtURI>\
          <upnp:class>object.item.audioItem.musicTrack</upnp:class>\
          <res protocolInfo=\"http-get:*:{mime}:*\">{}</res></item></DIDL-Lite>",

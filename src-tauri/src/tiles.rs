@@ -31,7 +31,7 @@ pub struct Ending {
 /// two others.
 pub const MAX_CHOICES: usize = 4;
 
-/// Lower case, without punctuation, with Polish letters kept: how tile words
+/// Lower case, without punctuation, with accents kept: how tile words
 /// are told apart ("kawa" and "kawą" are different answers here, unlike in a
 /// typed one, where missing diacritics are forgiven).
 pub fn fold(text: &str) -> String {

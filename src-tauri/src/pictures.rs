@@ -28,7 +28,7 @@ pub fn prompt(conn: &mut Conn, course_id: CourseId) -> Result<String> {
         .load(conn)?;
     let mut prompt = format!(
         "Draw a cheerful illustration for a language-learning course called \"{title}\" \
-         (in Polish: \"{title_pl}\")."
+         (in Spanish: \"{title_pl}\")."
     );
     if !summary.trim().is_empty() {
         prompt.push_str(&format!(" It is about: {}.", summary.trim().trim_end_matches('.')));
@@ -38,7 +38,7 @@ pub fn prompt(conn: &mut Conn, course_id: CourseId) -> Result<String> {
     }
     prompt.push_str(
         " Style: a flat, colourful vector illustration with simple shapes and soft light, \
-         a single scene, a hint of Poland where it fits. Square. No text, letters, words or \
+         a single scene, a hint of Spain where it fits. Square. No text, letters, words or \
          numbers anywhere in the image.",
     );
     Ok(prompt)
@@ -280,7 +280,7 @@ const PARALLEL_DRAWINGS: usize = 3;
 /// style), so drawing it again asks for the same thing.
 pub fn word_prompt(word: &str, english: &str) -> String {
     format!(
-        "Draw one everyday object for a Polish vocabulary card: {english} (in Polish: \"{word}\"). It \
+        "Draw one everyday object for a Spanish vocabulary card: {english} (in Spanish: \"{word}\"). It \
          must be recognisable at a glance as exactly this, and not as anything similar. {WORD_STYLE}"
     )
 }

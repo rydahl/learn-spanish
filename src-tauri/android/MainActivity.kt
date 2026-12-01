@@ -1,4 +1,4 @@
-package com.madsbuch.learnpolish
+package com.rydahl.learnspanish
 
 import android.content.res.Configuration
 import android.graphics.Color

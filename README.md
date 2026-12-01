@@ -1,6 +1,6 @@
-# Polski
+# Español
 
-A Polish learning app for English speakers. Everything is a small lesson —
+A Spanish learning app for English speakers. Everything is a small lesson —
 a quick drill, or a conversation with an examiner — filed in courses: the
 small First steps demo, and courses on any theme you like, built for you by
 the tutor.
@@ -79,7 +79,7 @@ it — how it is practised, what its page shows, what mastering it takes (see
 
 - **Writing lessons** are a situation played out in writing — tell a new
   neighbour where you live, order dinner — with an AI partner who writes and
-  understands only Polish. It answers anything else with "Przepraszam, nie
+  understands only Spanish. It answers anything else with "Przepraszam, nie
   rozumiem…". The conversation ends, with a verdict and corrections, as soon
   as you have got every goal across (or when you tap End). The partner runs on
   its own model (Settings → Writing partner), so a small, fast one can be used.
@@ -174,7 +174,7 @@ be built on Wikipedia articles (`src-tauri/src/wiki.rs`). The tutor searches
 and reads Wikipedia, writes the lesson from the article and attaches it to
 the lesson (new lessons or existing ones). The lesson page lists its sources;
 each opens in the app's reader — stored, so offline — with a switch to the
-Polish article when Polish Wikipedia has one, and the credit the licence
+Spanish article when Spanish Wikipedia has one, and the credit the licence
 (CC BY-SA 4.0) asks for. The examiner keeps its questions to what the
 lesson and its sources say.
 
@@ -221,7 +221,7 @@ It rewards what was really done, by effort (`src-tauri/src/stats.rs`):
 Add an [OpenRouter](https://openrouter.ai/keys) API key in Settings and pick a
 model, and the **Tutor** tab becomes an assistant for the whole app. It replies in
 the language you write in — English when that is unclear — (it only switches
-to Polish conversation if you ask it to) and acts in
+to Spanish conversation if you ask it to) and acts in
 the app through tools, implemented in `src-tauri/src/tutor.rs`:
 
 The tutor answers in the background: a message is stored at once and the
@@ -293,17 +293,17 @@ neither read nor save memories).
 
 ## Songs (optional)
 
-Songs are one of the best ways to get Polish stuck in your head. The **Music**
+Songs are one of the best ways to get Spanish stuck in your head. The **Music**
 tab makes them to order:
 
 - **The shape:** each verse pairs a short English line with the same line in
-  Polish, sung right after it. The chorus is a single Polish sentence, sung only
-  in Polish, so it is the thing you end up humming.
+  Spanish, sung right after it. The chorus is a single Spanish sentence, sung only
+  in Spanish, so it is the thing you end up humming.
 - **The songwriter** is an AI model on OpenRouter (its own model choice in
   Settings, or the tutor's). Give it a theme, a vocabulary topic and,
   optionally, the exact chorus sentence. It drafts title, style and lyrics from
   your words, leaning on the ones you keep forgetting. Edit the lyrics by hand
-  (`English | Polish` per line) or ask it for changes before anything is sung.
+  (`English | Spanish` per line) or ask it for changes before anything is sung.
 - **Length** is a setting (and a choice when composing): about 2, 3 or
   4–5 minutes, the default. Suno has no duration parameter — a song lasts
   as long as its lyrics — so each length is a structure the songwriter
@@ -332,7 +332,7 @@ player needs real files, so song audio and art keep a copy on disk, written
 from the database when missing (`src-tauri/src/files.rs`).
 - **Lyrics that follow the music:** when a song is ready the app asks
   kie.ai for Suno's word timings and stores them with each take. The player
-  highlights the line being sung, with its English meaning under each Polish
+  highlights the line being sung, with its English meaning under each Spanish
   line; tap a line to jump there. Songs whose timings cannot be fetched (kie.ai
   keeps them for 14 days) show the full lyrics instead.
 - **The screen stays on** while the full-screen player is open and a song is
@@ -376,13 +376,13 @@ from the database when missing (`src-tauri/src/files.rs`).
   screen, notification and volume keys control the speaker. The phone has to
   stay on the same Wi-Fi, because the speaker streams each song from it.
 
-## Hearing Polish
+## Hearing Spanish
 
-Every Polish line has a 🔊 button, and conversations have a ▶︎ that reads them
+Every Spanish line has a 🔊 button, and conversations have a ▶︎ that reads them
 line by line. Audio comes from whichever of these is available:
 
 1. **Gemini, through OpenRouter.** Speech is pinned to
-   `google/gemini-3.1-flash-tts-preview`: it handles Polish well, and pinning
+   `google/gemini-3.1-flash-tts-preview`: it handles Spanish well, and pinning
    it means the voice list ships with the app instead of needing a network
    round trip to fill a dropdown. Synthesis happens in Rust through
    `POST /api/v1/audio/speech`.
@@ -406,16 +406,16 @@ line by line. Audio comes from whichever of these is available:
    dialogues is tagged female or male in the content files, and each line is
    synthesised in the matching voice — so the shop assistant and the customer
    do not sound like the same person. Both voices are chosen in Settings from
-   Gemini's thirty, each with a preview button that speaks a Polish sentence.
+   Gemini's thirty, each with a preview button that speaks a Spanish sentence.
 
-   Not every TTS model speaks Polish at all: `hexgrad/kokoro-82m` renders
+   Not every TTS model speaks Spanish at all: `hexgrad/kokoro-82m` renders
    *"Dzień dobry! Uczę się języka polskiego."* as *"Design dobry. Ach so,
    Jesika polskiego."* Gemini and `x-ai/grok-voice-tts-1.0` both come back
    verbatim, which is why Gemini is the one that is pinned.
 2. **The platform's own engine**, when the webview has one. Free and instant,
    but Android's WebView does not implement `speechSynthesis` at all, and macOS
-   needs a Polish system voice installed (System Settings → Accessibility →
-   Spoken Content → Manage Voices → Polish).
+   needs a Spanish system voice installed (System Settings → Accessibility →
+   Spoken Content → Manage Voices → Spanish).
 
 The OpenRouter voice wins when configured, because it is the only option that
 works identically on both platforms.
@@ -547,7 +547,7 @@ src-tauri/src/
   examiner.rs    the conversation examiner (and writing partner) and its verdict
   memories.rs    long-term memory shared by the agents
   costs.rs       the cost center
-  speech.rs      Polish read aloud, the voices, the audio cache
+  speech.rs      Spanish read aloud, the voices, the audio cache
   offline.rs     courses kept offline: what a course lacks, and downloading it
   audio.rs       speech as MP3: encoding, reading clips back, shrinking old WAV
   songs.rs       songwriter prompt, kie.ai/Suno generation, downloads, lyric timing
@@ -611,7 +611,7 @@ dialogue is on that drill's page. Two screens open from it rather than taking a 
 - **Progress** — tap the streak chip, or *Your progress*: stats,
   the 18-week activity map, per-course progress and achievements.
 - **Search** — the 🔍 button: every word and sentence in the app, whether or
-  not you have met it yet, filterable by course and searchable in Polish or
+  not you have met it yet, filterable by course and searchable in Spanish or
   English. Each row has its own 🔊.
 
 ### Editing the curriculum
@@ -636,13 +636,13 @@ and compile the Android and macOS apps too, but only `main` publishes.
 
 ### Installing
 
-**Android** — download `Polski-android-universal.apk` from the latest release,
+**Android** — download `Español-android-universal.apk` from the latest release,
 open it on the phone and allow installation from that source.
 
-**macOS** — download `Polski-macos-universal.dmg` (one universal app for Apple
-Silicon and Intel), open it and drag Polski into Applications. The app is
+**macOS** — download `Español-macos-universal.dmg` (one universal app for Apple
+Silicon and Intel), open it and drag Español into Applications. The app is
 ad-hoc signed but not notarized, so Gatekeeper blocks the first launch: run
-`xattr -dr com.apple.quarantine /Applications/Polski.app`, or choose *Open
+`xattr -dr com.apple.quarantine /Applications/Español.app`, or choose *Open
 Anyway* in System Settings → Privacy & Security after the first attempt.
 
 ### Android signing

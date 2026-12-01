@@ -49,7 +49,7 @@ fn listening_objectives(complexity: &str) -> Vec<String> {
     }
     if complexity == "high" {
         objectives.push("Explain the grammar of a line (case, verb form, agreement)".into());
-        objectives.push("Retell what the song is about in simple Polish".into());
+        objectives.push("Retell what the song is about in simple Spanish".into());
     }
     objectives
 }
@@ -140,7 +140,7 @@ pub struct LessonDetail {
     /// Study lessons: the lesson's text, in markdown.
     pub content: String,
     pub objectives: Vec<String>,
-    /// Drills: what is practised, Polish and English.
+    /// Drills: what is practised, Spanish and English.
     pub words: Vec<(String, String)>,
     /// The same words with their ids and pictures (picture lessons, and
     /// word drills that were given pictures).
@@ -148,7 +148,7 @@ pub struct LessonDetail {
     pub sentences: Vec<(String, String)>,
     /// The last check-in's feedback, if any.
     pub last_feedback: Option<String>,
-    /// Its course, as a list: (id, English title, Polish title).
+    /// Its course, as a list: (id, English title, Spanish title).
     pub courses: Vec<(CourseId, String, String)>,
     /// A conversation drill's dialogue.
     pub lines: Vec<crate::models::DialogueLine>,
@@ -984,7 +984,7 @@ pub fn create_study(conn: &mut Conn, input: NewStudy, origin: &str) -> Result<Le
 }
 
 /// A writing lesson: a situation the learner writes their way through, with
-/// an AI partner who only understands Polish. The goals are what they must
+/// an AI partner who only understands Spanish. The goals are what they must
 /// get across; the conversation ends when they have.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct NewWriting {
@@ -1100,7 +1100,7 @@ pub fn create_listening(
 }
 
 /// A drill that owns the words, sentences or dialogue lines it practises,
-/// listed in a course. Items it already holds (by their Polish) are skipped;
+/// listed in a course. Items it already holds (by their Spanish) are skipped;
 /// the count of skipped items is returned with the lesson.
 #[allow(clippy::too_many_arguments)]
 pub fn create_drill(

@@ -1,4 +1,4 @@
-//! The tutor: an assistant for the whole app, not a Polish role-play partner.
+//! The tutor: an assistant for the whole app, not a Spanish role-play partner.
 //!
 //! It talks to the learner in English and can act in the app through tools —
 //! build a course on any theme, write lessons and drills into courses, look up
@@ -49,12 +49,12 @@ const MAX_STEPS: usize = 30;
 
 // Spec: TUTOR-6, TERM-2, counsel.IDN-1, counsel.IDN-4
 pub(crate) const RULES: &str = "\
-You are the tutor in Polski, an app for learning Polish. You explain Polish, suggest what to \
+You are the tutor in Español, an app for learning Spanish. You explain Spanish, suggest what to \
 practise, and — when asked — change the app with your tools.
 
 Talking:
 - Reply in the language the learner writes in (English, Danish, …), and in English when that \
-  is not clear. Polish examples always come with a translation into that language. Hold a conversation in Polish only when asked to.
+  is not clear. Spanish examples always come with a translation into that language. Hold a conversation in Spanish only when asked to.
 - Talk like a tutor at a table, not a textbook: short turns — a few sentences, one idea, a \
   couple of examples — then hand the conversation back.
 - Help the learner find what they are really asking. When a question is broad (\"explain the \
@@ -78,8 +78,8 @@ The app:
 - Courses list lessons. A lesson has one job, and is one of two kinds: a drill, tapped through \
   (practice on a few words, sentences or a dialogue it owns — the types are listed below), or a \
   conversation: a study lesson (a short text, then the examiner's questions), a listening lesson \
-  (a song or podcast, then questions), or a writing lesson (a situation written out in Polish with \
-  a partner who understands only Polish; goals are things to get across, not grammar).
+  (a song or podcast, then questions), or a writing lesson (a situation written out in Spanish with \
+  a partner who understands only Spanish; goals are things to get across, not grammar).
 - A check-in is a lesson coming back on its schedule, whatever its kind — not a kind of lesson.
 - Complexity is how long a lesson takes and how deep it goes: low (one small idea, a few \
   minutes), medium (a pattern with variations), high (a system like the cases, the longest). It \
@@ -127,11 +127,11 @@ The app:
   wiki_read — and attach the article to the lesson with attach_source (existing lessons too). \
   Keep to lasting facts; name current officeholders only \"as of <year>\". Give the lesson a \
   language hook (the city in \"w Krakowie\", \"z Krakowa\").
-- Polish must be correct, with diacritics. Words in dictionary form, lowercase, with a short \
+- Spanish must be correct, with diacritics. Words in dictionary form, lowercase, with a short \
   gloss; sentences short and natural. With each sentence, list in `endings` its words that \
   stand in another form than their dictionary one (\"kawę\" for \"kawa\"), each with two \
   other real forms of the same word that do not fit there: the learner picks the ending when \
-  building the sentence from its words. Where a word has a real Polish neighbour that differs \
+  building the sentence from its words. Where a word has a real Spanish neighbour that differs \
   by one sound English ears mix up (\"proszę\" and \"prosię\", \"być\" and \"bić\"), give \
   it as the word's `near`: words lessons play the two for the learner to tell apart. \
   Give each word and sentence its `grammar`: the structures it shows, as keys from this list \
@@ -163,11 +163,11 @@ The app:
   Everything a song was made with is kept (get_song): to make one \"like\" another, reuse its \
   style, singer and requirements and set based_on.
 - The Music tab also holds podcasts (make_podcast): short spoken episodes on a subject the \
-  learner likes, written from Wikipedia articles (0–5), from today's Polish news (news: true — \
-  \"what's going on in Poland?\"), or as a made-up story, told by a narrator, \
+  learner likes, written from Wikipedia articles (0–5), from today's Spanish news (news: true — \
+  \"what's going on in Spain?\"), or as a made-up story, told by a narrator, \
   two hosts or a cast of characters — each with a voice of their own. Two kinds: pairs \
-  (each sentence in English, then in Polish) and immersion (only Polish, simpler sentences). \
-  set_podcast_sound changes the pause before the Polish, repeats, slow Polish, voices and whether \
+  (each sentence in English, then in Spanish) and immersion (only Spanish, simpler sentences). \
+  set_podcast_sound changes the pause before the Spanish, repeats, slow Spanish, voices and whether \
   the English is said. They need only the OpenRouter key, not kie.ai. list_songs and get_song \
   cover them too (kind \"podcast\"); get_song gives the articles they were written from.";
 
@@ -361,7 +361,7 @@ fn word_schema() -> Value {
         "items": {
             "type": "object",
             "properties": {
-                "pl": { "type": "string", "description": "Polish dictionary form" },
+                "pl": { "type": "string", "description": "Spanish dictionary form" },
                 "en": { "type": "string", "description": "English gloss; alternatives separated by commas" },
                 "pos": {
                     "type": "string",
@@ -370,7 +370,7 @@ fn word_schema() -> Value {
                 },
                 "near": {
                     "type": "object",
-                    "description": "Only when there is one: a real Polish word that differs from this one by a sound English ears mix up (sz/ś, cz/ć, ż/sz, rz/r, ą/o, ę/e, y/i, ł/l), e.g. for \"proszę\": {\"pl\": \"prosię\", \"en\": \"piglet\"}. The learner hears one and picks which. Leave it out otherwise; never a made-up word.",
+                    "description": "Only when there is one: a real Spanish word that differs from this one by a sound English ears mix up (sz/ś, cz/ć, ż/sz, rz/r, ą/o, ę/e, y/i, ł/l), e.g. for \"proszę\": {\"pl\": \"prosię\", \"en\": \"piglet\"}. The learner hears one and picks which. Leave it out otherwise; never a made-up word.",
                     "properties": {
                         "pl": { "type": "string" },
                         "en": { "type": "string" }
@@ -422,7 +422,7 @@ fn dialogue_schema() -> Value {
         "items": {
             "type": "object",
             "properties": {
-                "speaker": { "type": "string", "description": "A Polish first name" },
+                "speaker": { "type": "string", "description": "A Spanish first name" },
                 "gender": { "type": "string", "enum": ["f", "m"], "description": "Decides the voice that reads the line" },
                 "pl": { "type": "string" },
                 "en": { "type": "string" }
@@ -447,7 +447,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                 "type": "object",
                 "properties": {
                     "title": { "type": "string", "description": "Short English title, e.g. \"Colours\"" },
-                    "title_pl": { "type": "string", "description": "The title in Polish, e.g. \"Kolory\"" },
+                    "title_pl": { "type": "string", "description": "The title in Spanish, e.g. \"Kolory\"" },
                     "level": { "type": "string", "enum": crate::levels::LEVELS, "description": "How advanced the material is, on the CEFR scale. Shown as a badge; never write it into the title." },
                     "summary": { "type": "string", "description": "One English sentence on what the course covers" },
                     "words": word_schema(),
@@ -462,7 +462,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                                 "title": { "type": "string" },
                                 "summary": { "type": "string", "description": "One sentence" },
                                 "complexity": { "type": "string", "enum": ["low", "medium", "high"] },
-                                "content": { "type": "string", "description": "The lesson in markdown: short, with a small table or examples. Write every Polish example as [[say: …]] so it can be heard, its translation outside the tag." },
+                                "content": { "type": "string", "description": "The lesson in markdown: short, with a small table or examples. Write every Spanish example as [[say: …]] so it can be heard, its translation outside the tag." },
                                 "objectives": { "type": "array", "items": { "type": "string" }, "description": "2–4 things the learner can then do" }
                             },
                             "required": ["title", "summary", "complexity", "content", "objectives"]
@@ -470,7 +470,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     },
                     "writing": {
                         "type": "object",
-                        "description": "The course's situation, played out in writing with a partner who only understands Polish — the last step",
+                        "description": "The course's situation, played out in writing with a partner who only understands Spanish — the last step",
                         "properties": {
                             "title": { "type": "string" },
                             "summary": { "type": "string" },
@@ -502,7 +502,7 @@ pub fn tool_definitions() -> Vec<Tool> {
         tool(
             "edit_course",
             "Updating the course…",
-            "Rename a course, change its summary or level, or remove words/sentences from it (by their exact Polish text).",
+            "Rename a course, change its summary or level, or remove words/sentences from it (by their exact Spanish text).",
             json!({
                 "type": "object",
                 "properties": {
@@ -546,7 +546,7 @@ pub fn tool_definitions() -> Vec<Tool> {
         tool(
             "search_vocabulary",
             "Searching the vocabulary…",
-            "Search every word and sentence in the app, in Polish or English.",
+            "Search every word and sentence in the app, in Spanish or English.",
             json!({
                 "type": "object",
                 "properties": { "query": { "type": "string" } },
@@ -563,13 +563,13 @@ pub fn tool_definitions() -> Vec<Tool> {
             "create_writing_lesson",
             "Setting the scene…",
             "Make a writing lesson: a situation the learner writes their way through with an AI \
-             partner who only understands Polish. It ends when they have got every goal across.",
+             partner who only understands Spanish. It ends when they have got every goal across.",
             json!({
                 "type": "object",
                 "properties": {
                     "title": { "type": "string", "description": "Short, e.g. \"Where do you live?\"" },
                     "summary": { "type": "string", "description": "One sentence: what the learner does" },
-                    "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "How much Polish it takes: low — a few simple sentences; medium — a short exchange; high — a real conversation. How simply the partner writes follows the course's level (or the lesson's own)." },
+                    "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "How much Spanish it takes: low — a few simple sentences; medium — a short exchange; high — a real conversation. How simply the partner writes follows the course's level (or the lesson's own)." },
                     "scenario": { "type": "string", "description": "The situation in English, to the learner: where they are and who they are writing with, e.g. \"You've just moved in. Your new neighbour Pani Ewa stops you on the stairs.\"" },
                     "goals": { "type": "array", "items": { "type": "string" }, "description": "1–4 things the learner has to get across, e.g. \"Say which city you live in\", \"Say who you live with\"" },
                     "period_days": { "type": "integer", "description": "Days between check-ins; leave out for the default" },
@@ -586,7 +586,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                 "type": "object",
                 "properties": {
                     "query": { "type": "string" },
-                    "lang": { "type": "string", "description": "Wikipedia language code; default \"en\" (\"pl\" for Polish Wikipedia)" }
+                    "lang": { "type": "string", "description": "Wikipedia language code; default \"en\" (\"es\" for Spanish Wikipedia)" }
                 },
                 "required": ["query"]
             }),
@@ -608,7 +608,7 @@ pub fn tool_definitions() -> Vec<Tool> {
         tool(
             "attach_source",
             "Attaching the article…",
-            "Attach a Wikipedia article to a study lesson (new or existing) as its source: the learner can read it in the app (in Polish too, when Polish Wikipedia has it), the examiner draws on it, and the lesson is checked against it every three months.",
+            "Attach a Wikipedia article to a study lesson (new or existing) as its source: the learner can read it in the app (in Spanish too, when Spanish Wikipedia has it), the examiner draws on it, and the lesson is checked against it every three months.",
             json!({
                 "type": "object",
                 "properties": {
@@ -640,7 +640,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "title": { "type": "string", "description": "Short, e.g. \"Iść — to go (on foot)\"" },
                     "summary": { "type": "string", "description": "One sentence: what the lesson covers" },
                     "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "By how hard the subject is: low ≈ 1–2 min, medium ≈ 5–10 min, high ≈ 20+ min" },
-                    "content": { "type": "string", "description": "The lesson in markdown: explanation, a table or examples with translations. Correct Polish only. Write every Polish example as [[say: …]] so it can be heard, its translation outside the tag." },
+                    "content": { "type": "string", "description": "The lesson in markdown: explanation, a table or examples with translations. Correct Spanish only. Write every Spanish example as [[say: …]] so it can be heard, its translation outside the tag." },
                     "objectives": { "type": "array", "items": { "type": "string" }, "description": "2–5 things the learner should be able to do afterwards" },
                     "period_days": { "type": "integer", "description": "Days between check-ins; leave out for the default" },
                     "course_id": { "type": "string", "pattern": "^crs_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The course it explains: give it. Leave out only for a one-off that fits no course (it goes in \"Other lessons\")" }
@@ -698,10 +698,10 @@ pub fn tool_definitions() -> Vec<Tool> {
             "Making the scene lesson…",
             "Make a scene lesson: one illustrated scene (a market stall, a kitchen, a train station, a \
              doctor's waiting room…) with 6–10 things in it. The learner explores the picture (tap a \
-             thing, hear its name), finds things by their Polish name, names things that light up \
+             thing, hear its name), finds things by their Spanish name, names things that light up \
              (typing them in medium and high lessons), and — if you add sentences — says where things \
              are. The things become the lesson's words. Use the course's own words where they fit \
-             (same Polish and English). Only nouns you can point at, each unmistakable and drawn once. \
+             (same Spanish and English). Only nouns you can point at, each unmistakable and drawn once. \
              The picture is drawn and its things found in the background (about 5 cents); the lesson \
              works as a word drill until then.",
             json!({
@@ -720,9 +720,9 @@ pub fn tool_definitions() -> Vec<Tool> {
                             "properties": {
                                 "pl": { "type": "string", "description": "e.g. \"Kot jest pod stołem.\"" },
                                 "en": { "type": "string", "description": "e.g. \"The cat is under the table.\"" },
-                                "subject": { "type": "string", "description": "The thing that is somewhere: its Polish exactly as in things, e.g. \"kot\"" },
+                                "subject": { "type": "string", "description": "The thing that is somewhere: its Spanish exactly as in things, e.g. \"kot\"" },
                                 "preposition": { "type": "string", "enum": crate::scenes::PREPOSITIONS },
-                                "object": { "type": "string", "description": "The thing it is placed by: its Polish exactly as in things, e.g. \"stół\"" },
+                                "object": { "type": "string", "description": "The thing it is placed by: its Spanish exactly as in things, e.g. \"stół\"" },
                                 "phrase": { "type": "string", "description": "The words of pl that say where, exactly as written there, e.g. \"pod stołem\"" },
                                 "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 phrases for a clearly different place, correctly inflected, e.g. [\"na stole\", \"obok stołu\"] — never one that could also be true (not \"nad\" for \"na\")" }
                             },
@@ -738,15 +738,15 @@ pub fn tool_definitions() -> Vec<Tool> {
             "create_story_lesson",
             "Writing the story…",
             "Make a story lesson: a short illustrated story told panel by panel (4–8 panels), each a \
-             picture with 1–3 Polish sentences under it, and a quick question after it. The learner reads \
+             picture with 1–3 Spanish sentences under it, and a quick question after it. The learner reads \
              (and hears) it panel by panel, taps words for their meanings, answers the questions, then \
              practises the story's words. Write it at the lesson's level and build it from the course's \
-             words (same Polish and English); list the words it teaches in words — they become the \
+             words (same Spanish and English); list the words it teaches in words — they become the \
              lesson's words. Give 1–4 characters, each with a short description of how they look \
              (age, hair, clothes, colours; an animal's colour and markings): it goes into every picture's \
              prompt so they look the same throughout. A line someone says names its speaker (their \
              voice reads it); narration has none. Questions: who, what or where about that panel, in \
-             English for a low lesson and in Polish for medium and high, with 1–3 plausible wrong \
+             English for a low lesson and in Spanish for medium and high, with 1–3 plausible wrong \
              answers. The pictures are drawn in the background, panel by panel (about 4 cents each); the \
              story can be read meanwhile. Everything is checked first: if something is wrong, nothing is \
              made and you get the list to fix.",
@@ -756,8 +756,8 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "title": { "type": "string" },
                     "summary": { "type": "string" },
                     "theme": { "type": "string", "description": "What the story is about, in English, one or two sentences." },
-                    "setting": { "type": "string", "description": "Where it happens, in English, for the pictures (e.g. \"a small Polish town in autumn\")." },
-                    "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "The lesson's level: low — short present-tense sentences and questions in English; medium and high — longer sentences, past tense, questions in Polish. Default low." },
+                    "setting": { "type": "string", "description": "Where it happens, in English, for the pictures (e.g. \"a small Spanish town in autumn\")." },
+                    "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "The lesson's level: low — short present-tense sentences and questions in English; medium and high — longer sentences, past tense, questions in Spanish. Default low." },
                     "characters": {
                         "type": "array",
                         "description": "1–4 people or animals in the story.",
@@ -950,7 +950,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "requirements": { "type": "string", "description": "What the lyrics must meet, every point: words to use (e.g. a course's, from get_course), grammar, line length, structure. Kept with the song." },
                     "based_on": { "type": "string", "pattern": "^sg_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The song this one varies (e.g. \"the same style as …\"): reuse its style and singer from get_song" },
                     "course_id": { "type": "string", "pattern": "^crs_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The course it belongs to: the song is filed under it, and so is its listening lesson" },
-                    "chorus_pl": { "type": "string", "description": "An exact Polish chorus sentence, if the learner wants one" },
+                    "chorus_pl": { "type": "string", "description": "An exact Spanish chorus sentence, if the learner wants one" },
                     "style": { "type": "string", "description": "Musical style, e.g. \"upbeat indie folk, male vocals\"" },
                     "vocal_gender": { "type": "string", "enum": ["f", "m", ""] },
                     "length": {
@@ -967,7 +967,7 @@ pub fn tool_definitions() -> Vec<Tool> {
             "make_podcast",
             "Writing the podcast…",
             "Have a short learning podcast written and recorded: every sentence is said in English, \
-             then in Polish. It is written from English Wikipedia articles — the ones named (up to \
+             then in Spanish. It is written from English Wikipedia articles — the ones named (up to \
              five; look them up with wiki_search), or else the best match for the subject — which \
              are kept with it for the learner to read; or it is a short made-up story from none. \
              It appears in the Music tab within a minute or two and costs only OpenRouter speech. \
@@ -982,7 +982,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                         "description": "Exact English Wikipedia article titles to write from (0–5); leave out to use the best match for the subject"
                     },
                     "story": { "type": "boolean", "description": "A short made-up story, written from no articles" },
-                    "news": { "type": "boolean", "description": "Today's news from Polish outlets (about the subject in 'about', if any — leave it empty for the day's mix), with Wikipedia for background; told by two hosts unless cast says otherwise" },
+                    "news": { "type": "boolean", "description": "Today's news from Spanish outlets (about the subject in 'about', if any — leave it empty for the day's mix), with Wikipedia for background; told by two hosts unless cast says otherwise" },
                     "cast": {
                         "type": "string",
                         "enum": ["narrator", "hosts", "characters"],
@@ -991,7 +991,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "format": {
                         "type": "string",
                         "enum": ["pairs", "immersion"],
-                        "description": "pairs: each sentence in English, then in Polish (default); immersion: only Polish is spoken, in simpler sentences (the English meaning shows with the lyrics)"
+                        "description": "pairs: each sentence in English, then in Spanish (default); immersion: only Spanish is spoken, in simpler sentences (the English meaning shows with the lyrics)"
                     },
                     "length": {
                         "type": "string",
@@ -1001,7 +1001,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "requirements": { "type": "string", "description": "What the script must meet, every point: words to use, grammar, sentence length. Kept with it." },
                     "based_on": { "type": "string", "pattern": "^sg_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The episode or song this one varies" },
                     "course_id": { "type": "string", "pattern": "^crs_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The course it belongs to: the song is filed under it, and so is its listening lesson" },
-                    "voice": { "type": "string", "enum": ["f", "m"], "description": "The Polish voice; the English uses the other" },
+                    "voice": { "type": "string", "enum": ["f", "m"], "description": "The Spanish voice; the English uses the other" },
                     "listening_lesson": { "type": "boolean", "description": "Also make a listening lesson for it (default true)" }
                 },
                 "required": []
@@ -1016,11 +1016,11 @@ pub fn tool_definitions() -> Vec<Tool> {
                 "type": "object",
                 "properties": {
                     "podcast_id": { "type": "string", "pattern": "^sg_[0-7][0-9a-hjkmnp-tv-z]{25}$" },
-                    "pause": { "type": "number", "description": "Seconds of silence after the English, before the Polish (0–6): time to say it yourself first" },
-                    "repeats": { "type": "integer", "description": "How many times the Polish is said (1–3)" },
-                    "slow": { "type": "boolean", "description": "Read the Polish slowly" },
-                    "voices": { "type": "string", "enum": ["one", "two"], "description": "two: English and Polish in different voices" },
-                    "english": { "type": "boolean", "description": "Say the English before each Polish sentence; off: only Polish is heard" }
+                    "pause": { "type": "number", "description": "Seconds of silence after the English, before the Spanish (0–6): time to say it yourself first" },
+                    "repeats": { "type": "integer", "description": "How many times the Spanish is said (1–3)" },
+                    "slow": { "type": "boolean", "description": "Read the Spanish slowly" },
+                    "voices": { "type": "string", "enum": ["one", "two"], "description": "two: English and Spanish in different voices" },
+                    "english": { "type": "boolean", "description": "Say the English before each Spanish sentence; off: only Spanish is heard" }
                 },
                 "required": ["podcast_id"]
             }),
@@ -1037,7 +1037,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "about": { "type": "string", "description": "What the song is about, in English" },
                     "requirements": { "type": "string", "description": "What the lyrics must meet, every point" },
                     "based_on": { "type": "string", "pattern": "^sg_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The song this one varies" },
-                    "chorus_pl": { "type": "string", "description": "An exact Polish chorus sentence" },
+                    "chorus_pl": { "type": "string", "description": "An exact Spanish chorus sentence" },
                     "style": { "type": "string", "description": "Musical style" },
                     "vocal_gender": { "type": "string", "enum": ["f", "m", ""] },
                     "length": { "type": "string", "enum": ["short", "medium", "long"] }
@@ -1087,7 +1087,7 @@ pub fn tool_definitions() -> Vec<Tool> {
             "edit_song",
             "Changing it…",
             "Change a song or podcast directly — only what is given changes. sections replaces all \
-             the lyrics (a song: verse/chorus/bridge/intro/outro, each line Polish with English; a \
+             the lyrics (a song: verse/chorus/bridge/intro/outro, each line Spanish with English; a \
              podcast: its parts, lines with speaker). A draft changes in place; one already made \
              gives a new draft based on it. Returns the draft.",
             json!({
@@ -1151,7 +1151,7 @@ pub fn tool_definitions() -> Vec<Tool> {
         tool(
             "get_song",
             "Reading the lyrics…",
-            "One song in full: its lyrics (Polish with English, by section), the course it was written from, where its listening lesson is filed, and everything it was made with — style, singer, Suno model, the brief, what was asked for, length, the songwriter model and any revisions. Use it to make a song that matches or varies another.",
+            "One song in full: its lyrics (Spanish with English, by section), the course it was written from, where its listening lesson is filed, and everything it was made with — style, singer, Suno model, the brief, what was asked for, length, the songwriter model and any revisions. Use it to make a song that matches or varies another.",
             json!({
                 "type": "object",
                 "properties": { "song_id": { "type": "string", "pattern": "^sg_[0-7][0-9a-hjkmnp-tv-z]{25}$" } },
@@ -1311,7 +1311,7 @@ struct CreateArgs {
     /// Short study lessons on the grammar the course uses.
     #[serde(default, alias = "lessons")]
     study_lessons: Vec<lessons::NewStudy>,
-    /// The course's situation, written out in Polish at the end.
+    /// The course's situation, written out in Spanish at the end.
     #[serde(default)]
     writing: Option<lessons::NewWriting>,
 }
@@ -3526,9 +3526,9 @@ pub(crate) fn word_chat_rules(about: &str) -> String {
         "This conversation is about one thing the learner just practised: {about}.
 - Talk, don't lecture: two to four sentences a turn, no headings, no dictionary entry.
 - Open with how and when people actually use it — a real situation and one natural example \
-  (Polish, with a translation) — then invite the learner to try: ask them to say something with \
+  (Spanish, with a translation) — then invite the learner to try: ask them to say something with \
   it, or what they would say in a situation you describe.
-- When they answer, react like a person would. If their Polish has a slip, show the right form in \
+- When they answer, react like a person would. If their Spanish has a slip, show the right form in \
   passing and why, briefly. Then take it one step further: a related phrase, another form, or a \
   new little situation to try.
 - Grammar only when it helps them say the next thing. If practice on it would help, offer a \
@@ -3554,7 +3554,7 @@ pub async fn tutor_talk_about(
     db: State<'_, Db>,
     item_kind: String,
     item_id: String,
-    // For a line of a conversation: its Polish and meaning.
+    // For a line of a conversation: its Spanish and meaning.
     polish: Option<String>,
     meaning: Option<String>,
 ) -> Result<TalkAbout> {
@@ -3574,7 +3574,7 @@ pub async fn tutor_talk_about(
             // line as the meaning: the word itself is what is not known).
             "line" | "lyric" | "story" => match (polish, meaning) {
                 (Some(pl), Some(en)) if !pl.trim().is_empty() => (pl.trim().to_string(), en.trim().to_string()),
-                _ => return Err(Error::msg("A line needs its Polish and meaning.")),
+                _ => return Err(Error::msg("A line needs its Spanish and meaning.")),
             },
             other => return Err(Error::msg(format!("Cannot talk about a '{other}'."))),
         };

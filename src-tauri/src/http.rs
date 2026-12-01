@@ -36,7 +36,7 @@ pub fn wikipedia() -> &'static reqwest::Client {
     static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
     build(&CLIENT, || {
         reqwest::Client::builder()
-            .user_agent(concat!("Polski/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads articles for lessons)"))
+            .user_agent(concat!("Español/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads articles for lessons)"))
             .timeout(Duration::from_secs(30))
     })
 }
@@ -48,7 +48,7 @@ pub fn news() -> &'static reqwest::Client {
     static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
     build(&CLIENT, || {
         reqwest::Client::builder()
-            .user_agent(concat!("Polski/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads news headlines)"))
+            .user_agent(concat!("Español/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads news headlines)"))
             .timeout(Duration::from_secs(20))
     })
 }

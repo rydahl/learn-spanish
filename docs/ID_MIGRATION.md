@@ -1,7 +1,7 @@
 # The id migration (schema version 7)
 
 Every auto-incrementing integer id becomes a tagged TypeID (`DATA.md`). This
-is the plan, and the record of how it was done. Polski first; Dansk once the
+is the plan, and the record of how it was done. Español first; Dansk once the
 learner has used it.
 
 ## What changes
@@ -43,7 +43,7 @@ triggers that forget reviews are made again over the new tables.
      millisecond, so the new ids sort the way the old ones did.
    - **Built-in content gets derived ids**: the demo course from its slug, its
      lessons from the course and their place, their words and sentences from
-     the lesson and their Polish. Two devices that have the demo agree on it.
+     the lesson and their Spanish. Two devices that have the demo agree on it.
    - Each table is rebuilt with text ids: `CREATE` the new table, `INSERT …
      SELECT` through the mappings, drop the old, rename the new.
    - **Ids inside stored text are rewritten**: the day's list (`daily_ids`), a

@@ -20,13 +20,14 @@
   <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
   <rect width="1024" height="1024" rx="232" fill="url(#glow)"/>
   <g filter="url(#shadow)">
-    <!-- Speech bubble: Polish is something you speak. -->
+    <!-- Speech bubble: Spanish is something you speak. -->
     <path fill="#fff" d="M362 228h300a150 150 0 0 1 150 150v188a150 150 0 0 1-150 150H448l-118 98c-14 12-35 1-32-17l14-92A150 150 0 0 1 212 566V378a150 150 0 0 1 150-150z"/>
-    <!-- Ł: the letter that only Polish has. -->
+    <!-- Ñ: the letter Spanish is known by. -->
     <g fill="url(#red)">
-      <rect x="440" y="326" width="92" height="300" rx="20"/>
-      <rect x="440" y="542" width="226" height="84" rx="20"/>
-      <rect x="386" y="430" width="200" height="62" rx="31" transform="rotate(-30 486 461)"/>
+      <rect x="398" y="362" width="80" height="268" rx="20"/>
+      <rect x="566" y="362" width="80" height="268" rx="20"/>
+      <path d="M418 362h40a20 20 0 0 1 17 9.5l152 249a6 6 0 0 1-5 9.5h-40a20 20 0 0 1-17-9.5l-152-249a6 6 0 0 1 5-9.5z"/>
     </g>
+    <path d="M416 322c30-44 72-44 106-18s76 26 106-18" fill="none" stroke="url(#red)" stroke-width="36" stroke-linecap="round"/>
   </g>
 </svg>

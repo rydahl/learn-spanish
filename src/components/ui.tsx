@@ -50,7 +50,7 @@ function usePlayback(play: () => Promise<void>, onPlayed?: () => void) {
 }
 
 /**
- * Plays a line of Polish. Always shown — a button that silently vanishes is
+ * Plays a line of Spanish. Always shown — a button that silently vanishes is
  * more confusing than one that explains why it cannot play. Spins while the
  * first play of a line is being made, shows stop while it plays, and says why
  * on failure.

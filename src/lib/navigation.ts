@@ -532,7 +532,7 @@ export function planHistory(held: string[], wanted: string[]): HistoryPlan {
 
 // ------------------------------------------------------------ the history
 
-const APP = "polski";
+const APP = "espanol";
 /** Where the address shown last is kept, for reopening the app on it. */
 const LAST_KEY = `${APP}.nav.last`;
 /** How long after leaving the app it reopens where it was (`nav.resume-within`). */

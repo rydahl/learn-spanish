@@ -106,7 +106,7 @@ pub struct Exercise {
     /// Fill-the-gaps: the sentences, each with one word missing. The word
     /// bank is `options`.
     pub gaps: Vec<Gap>,
-    /// Memory cards: the Polish/English pairs to find.
+    /// Memory cards: the Spanish/English pairs to find.
     pub pairs: Vec<Pair>,
     /// The item's picture (a file id), when it has one.
     pub image: Option<FileId>,

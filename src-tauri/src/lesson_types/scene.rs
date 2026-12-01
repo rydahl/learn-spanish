@@ -1,7 +1,7 @@
 //! Scenes: one illustrated scene full of things to find. Explore it (tap a
-//! thing to hear it), find a thing by its Polish name, name a thing that
-//! lights up, and — when the tutor wrote some — say where things are ("Kot
-//! jest pod stołem"). The things are the lesson's own words; the picture
+//! thing to hear it), find a thing by its Spanish name, name a thing that
+//! lights up, and — when the tutor wrote some — say where things are ("El gato
+//! está debajo de la mesa"). The things are the lesson's own words; the picture
 //! and where each thing is in it are made in the background (crate::scenes).
 //! Until it is ready, the words are practised as a plain word drill.
 
@@ -19,7 +19,7 @@ pub const TYPE: LessonType = LessonType {
     id: "scene",
     name: "Scene",
     icon: "scene",
-    description: "One illustrated scene — a market stall, a kitchen, a station — with its things to explore: tap a thing to hear its name, find a thing in the picture by its Polish name, name a thing that lights up, and say where things are.",
+    description: "One illustrated scene — a market stall, a kitchen, a station — with its things to explore: tap a thing to hear its name, find a thing in the picture by its Spanish name, name a thing that lights up, and say where things are.",
     tutor_hint: "For a place full of everyday things (create_scene_lesson): 6–10 things you can point at, nouns only, the course's own words where they fit. Add “Where is it?” sentences (pod, na, nad, obok, przy, w) when the learner is ready for prepositions with cases.",
     run: Run::Exercises(build),
     path: PathGroup::Words,
@@ -120,16 +120,22 @@ fn explore(drill: &Drill, card: &SceneCard) -> Exercise {
     }
 }
 
-/// "Gdzie jest zegar?" — tap it in the picture.
+/// "¿Dónde está el reloj?" — tap it in the picture. The noun takes its
+/// article from its gender; a plural one is asked with hay, which needs
+/// none ("¿Dónde hay sillas?").
 fn find(w: &WordRow, is_new: bool, card: &SceneCard) -> Exercise {
-    let verb = if w.pos == "n-pl" { "są" } else { "jest" };
+    let prompt = match w.pos.as_str() {
+        "n-pl" => format!("¿Dónde hay {}?", w.pl),
+        "n-f" => format!("¿Dónde está la {}?", w.pl),
+        _ => format!("¿Dónde está el {}?", w.pl),
+    };
     Exercise {
         key: format!("w{}-find", w.id),
         kind: "sceneFind".into(),
         item_kind: "word".into(),
         item_id: w.id.to_string(),
         is_new,
-        prompt: format!("Gdzie {verb} {}?", w.pl),
+        prompt,
         answer: w.pl.clone(),
         pl: w.pl.clone(),
         meaning: w.meaning.clone(),
@@ -159,7 +165,7 @@ fn name(w: &WordRow, typed: bool, card: &SceneCard, drill: &Drill, rng: &mut imp
         item_kind: "word".into(),
         item_id: w.id.to_string(),
         is_new: false,
-        prompt: "Co to jest?".into(),
+        prompt: "¿Qué es esto?".into(),
         hint: session::pretty_pos(&w.pos),
         answer: w.pl.clone(),
         options,
@@ -170,9 +176,9 @@ fn name(w: &WordRow, typed: bool, card: &SceneCard, drill: &Drill, rng: &mut imp
     }
 }
 
-/// The two Polish words for true and false, the options of a true-or-false card.
-pub const TRUE: &str = "Prawda";
-pub const FALSE: &str = "Fałsz";
+/// The two Spanish words for true and false, the options of a true-or-false card.
+pub const TRUE: &str = "Verdadero";
+pub const FALSE: &str = "Falso";
 
 /// "Where is it?": a sentence about the scene, true or not (`truth`), or with
 /// the place left out to choose. The two things it is about are pointed out.

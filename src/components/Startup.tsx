@@ -68,7 +68,7 @@ export function Startup({
       <Stack gap={4} align="center">
         {failed ? null : <Spinner />}
         <Text tone="dim">
-          {failed ? "Something went wrong while starting" : "Przygotowuję…"}
+          {failed ? "Something went wrong while starting" : "Preparando…"}
         </Text>
         {upgrading ? (
           <Text variant="small" tone="dim" align="center">
@@ -112,7 +112,7 @@ export function Startup({
         ) : null}
         {failed || slow ? <Button onClick={onRetry}>Try again</Button> : null}
         <Text variant="caption" tone="faint">
-          {version ? `Polski ${version} · ${buildLabel()}` : ""}
+          {version ? `Español ${version} · ${buildLabel()}` : ""}
         </Text>
       </Stack>
     </div>

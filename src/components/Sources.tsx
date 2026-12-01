@@ -81,7 +81,7 @@ export function Sources({
       title="Sources"
       info={
         <p>
-          The lesson is written from these Wikipedia articles. Read them here — in Polish too, when Polish Wikipedia has
+          The lesson is written from these Wikipedia articles. Read them here — in Spanish too, when Spanish Wikipedia has
           the article. Every three months the lesson is checked against them again.
         </p>
       }
@@ -123,7 +123,7 @@ export function Sources({
 }
 
 /**
- * A source's article, read in the app: in its own language or in Polish, laid
+ * A source's article, read in the app: in its own language or in Spanish, laid
  * out as on Wikipedia (sections, lists, tables, the infobox, figures), with
  * where it comes from (Wikipedia's licence asks for that) and a way to open
  * it on Wikipedia.
@@ -159,13 +159,13 @@ export function ArticleReader({
       nav={false}
       actions={<IconButton icon={<ExternalIcon />} label="Open on Wikipedia" onClick={openExternally} />}
     >
-      {source.polishTitle && source.lang !== "pl" ? (
+      {source.polishTitle && source.lang !== "es" ? (
         <Segmented
-          value={polish ? "pl" : "own"}
-          onChange={(value) => setPolish(value === "pl")}
+          value={polish ? "es" : "own"}
+          onChange={(value) => setPolish(value === "es")}
           options={[
             { value: "own", label: source.lang === "en" ? "English" : source.lang.toUpperCase() },
-            { value: "pl", label: "Polski" },
+            { value: "es", label: "Español" },
           ]}
         />
       ) : null}

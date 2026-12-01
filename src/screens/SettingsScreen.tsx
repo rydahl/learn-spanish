@@ -195,7 +195,7 @@ function SettingsMenu({
       </Section>
 
       <Text variant="caption" tone="faint" align="center">
-        Polski · learn Polish from English
+        Español · learn Spanish from English
       </Text>
     </Screen>
   );

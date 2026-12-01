@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
  * Unsent messages, kept per conversation so leaving a chat — or the app —
  * doesn't lose what was being written. Stored on the device only.
  */
-const PREFIX = "polski.draft.";
+const PREFIX = "espanol.draft.";
 
 export function readDraft(key: string): string {
   try {

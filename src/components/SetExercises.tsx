@@ -127,7 +127,7 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 /**
- * Memory cards: every card lies face down. Turn two over; a Polish word and
+ * Memory cards: every card lies face down. Turn two over; a Spanish word and
  * its English meaning stay up, anything else turns back.
  */
 export function Memory({

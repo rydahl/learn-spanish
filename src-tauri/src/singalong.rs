@@ -4,8 +4,8 @@
 //!
 //! The meanings come from what the app already knows — the words of the
 //! course the song is filed in (its listening lesson's), the words the song
-//! was written from (its origin: "Polish = English"), and every word the
-//! learner has — matched to the sung forms. Polish words change their
+//! was written from (its origin: "Spanish = English"), and every word the
+//! learner has — matched to the sung forms. Spanish words change their
 //! endings ("kawę" is "kawa"), so a sung form also matches a word that
 //! shares all but its last letters (see [`same_word`]); the screen then
 //! shows the dictionary form with the meaning. Nothing is asked of a model
@@ -59,7 +59,7 @@ pub fn same_word(form: &str, base: &str) -> bool {
     shared >= 3 && shared + 1 >= shorter && f.len().abs_diff(b.len()) <= 3
 }
 
-/// One candidate meaning: (Polish, English, word, from the song's course).
+/// One candidate meaning: (Spanish, English, word, from the song's course).
 pub(crate) type Known = (String, String, Option<WordId>, bool);
 
 /// Finds a form's meaning: an exact match first, then a form of a word;

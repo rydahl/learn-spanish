@@ -2,7 +2,7 @@ import { sectionLabel } from "../lib/lyrics";
 import type { SongSection } from "../lib/schemas";
 
 /**
- * A song's lyrics: English then Polish in the verses, Polish first in the
+ * A song's lyrics: English then Spanish in the verses, Spanish first in the
  * chorus. A podcast's script names its sections as parts.
  */
 export function Lyrics({ sections, parts = false }: { sections: SongSection[]; parts?: boolean }) {

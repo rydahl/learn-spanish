@@ -291,7 +291,7 @@ export function SpeakPanel({
             <Stack gap={1} align="center">
               <SpeakButton text={expected} gender={gender} variant="tinted" label="Hear it said" />
               <Text variant="caption" tone="faint">
-                Polski
+                Español
               </Text>
             </Stack>
           </div>

@@ -1,6 +1,6 @@
 # Design system
 
-Polski is built from a small design system in `src/design/`. Every screen is
+Español is built from a small design system in `src/design/`. Every screen is
 put together from its components, and every size, colour and spacing comes
 from its tokens. That is what keeps a new feature looking like the rest of the
 app — follow this page and it will.
@@ -33,7 +33,7 @@ scripts/check-design.mjs   enforces the mechanical rules; runs in `bun run build
    here, and the action that fills it.
 7. **Explanations hide behind ⓘ.** Screens stay short; `info` on `Screen` or
    `Section` opens the detail in a sheet.
-8. **Polish is the content.** Polish words and sentences are `selectable`;
+8. **Spanish is the content.** Spanish words and sentences are `selectable`;
    the sentence to remember is set in `tone="polish"`; English is `dim`.
 
 ## Tokens
@@ -48,7 +48,7 @@ Use the variables, never the numbers.
 | Radius | `--radius-sm` 8 · `-md` 12 · `-lg` 16 · `-xl` 22 · `-full` |
 | Controls | `--control-sm` 36 · `-md` 44 · `-lg` 52; icons `--icon-xs` 14 · `--icon-sm` 18 · `-md` 22 · `-lg` 26 |
 | Surfaces | `--bg`, `--surface`, `--surface-raised`, `--surface-sunken`, `--line`, `--line-soft` |
-| Text | `--text`, `--text-dim`, `--text-faint`, `--brand-ink`, `--crimson-ink` (Polish) |
+| Text | `--text`, `--text-dim`, `--text-faint`, `--brand-ink`, `--crimson-ink` (Spanish) |
 | State | `--ok`/`--ok-bg`/`--ok-line`, `--bad`/`--bad-bg`/`--bad-line`, `--info-*` |
 | Motion | `--duration-fast` 120ms · `--duration` 200 · `--duration-slow` 320 · `--duration-count` 700 · `--duration-celebrate` 900; `--ease-out`, `--ease-spring`, `--ease-in`; `--stagger-step`, `--enter-shift`, `--rise-shift`; `--hover-shadow`, `--glow-ok`/`-gold`/`-brand` |
 

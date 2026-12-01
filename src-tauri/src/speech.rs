@@ -1,4 +1,4 @@
-//! Speech: Polish read aloud by Gemini through OpenRouter, the voices to
+//! Speech: Spanish read aloud by Gemini through OpenRouter, the voices to
 //! choose from, and the audio cache that makes each line a one-time cost and
 //! replays work offline.
 
@@ -20,7 +20,7 @@ use crate::models::*;
 #[allow(unused_imports)]
 use crate::ids::*;
 
-/// The voices the app can read Polish in. Shipped with the binary rather than
+/// The voices the app can read Spanish in. Shipped with the binary rather than
 /// fetched, because the speech model is pinned.
 #[tauri::command]
 pub async fn list_voices() -> Result<Vec<Voice>> {
@@ -34,7 +34,7 @@ pub async fn list_voices() -> Result<Vec<Voice>> {
         .collect())
 }
 
-/// Plays a sample so a voice can be judged on Polish before it is chosen.
+/// Plays a sample so a voice can be judged on Spanish before it is chosen.
 #[tauri::command]
 pub async fn preview_voice(db: State<'_, Db>, voice: String, text: String) -> Result<AudioClip> {
     let key = ai::api_key(&mut db.lock())?;
@@ -195,7 +195,7 @@ async fn clip(db: &Db, text: &str, gender: &str, force: bool, slow: bool) -> Res
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Delivery {
     English,
-    Polish,
+    Spanish,
     PolishSlow,
 }
 
@@ -211,7 +211,7 @@ pub(crate) async fn pcm_clip(db: &Db, text: &str, voice: &str, delivery: Deliver
     };
     let variant = match delivery {
         Delivery::English => format!("{voice}/en/pcm"),
-        Delivery::Polish => format!("{voice}/pcm"),
+        Delivery::Spanish => format!("{voice}/pcm"),
         Delivery::PolishSlow => format!("{voice}/slow/pcm"),
     };
     let how = how.trim();
@@ -231,7 +231,7 @@ pub(crate) async fn pcm_clip(db: &Db, text: &str, voice: &str, delivery: Deliver
     }
     let prompt = match delivery {
         Delivery::English => ai::english_speech_prompt(text),
-        Delivery::Polish => ai::speech_prompt(text, false),
+        Delivery::Spanish => ai::speech_prompt(text, false),
         Delivery::PolishSlow => ai::speech_prompt(text, true),
     };
     // Gemini takes direction like an actor: say how, before what.
@@ -244,7 +244,7 @@ pub(crate) async fn pcm_clip(db: &Db, text: &str, voice: &str, delivery: Deliver
     Ok(bytes)
 }
 
-/// Speaks a line of Polish, generating it only the first time.
+/// Speaks a line of Spanish, generating it only the first time.
 #[tauri::command]
 pub async fn speak(db: State<'_, Db>, text: String, gender: Option<String>, slow: Option<bool>) -> Result<AudioClip> {
     let text = text.trim().to_string();
@@ -393,7 +393,7 @@ pub(crate) async fn fill_with(db: &Db, lines: Vec<SpeechLine>, force: bool, slow
     progress
 }
 
-/// Every Polish line of a course: its words, its sentences, then its
+/// Every Spanish line of a course: its words, its sentences, then its
 /// conversation with the gender each line should be read in.
 /// The query behind [`course_audio_lines`], callable without Tauri (tests).
 pub fn course_audio_lines_in(conn: &mut Conn, course_id: CourseId) -> Result<Vec<SpeechLine>> {

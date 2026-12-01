@@ -22,7 +22,7 @@
   requirement gets a new version or is deprecated, search for its id: that
   is the code and the tests to change. Don't cite an id the spec lacks or
   has deprecated; the spec check fails on one.
-- **Two apps, one spec.** Polski and Dansk (`madsbuch/learn-danish`) are
+- **Two apps, one spec.** Español and Dansk (`madsbuch/learn-danish`) are
   separate codebases that share features, and their specs carry the same
   items and the same requirement ids: a requirement added or changed in one
   is ported to the other, with the feature.

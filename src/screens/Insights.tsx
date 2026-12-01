@@ -525,7 +525,7 @@ function WordsPage({ nav }: { nav: Nav }) {
             <Field label="Search">
               <input
                 value={query}
-                placeholder="Polish or English"
+                placeholder="Spanish or English"
                 onChange={(event) => setQuery(event.target.value)}
               />
             </Field>
@@ -1211,7 +1211,7 @@ function OverviewBody({ data, nav }: { data: Overview; nav: Nav }) {
             <Text variant="small" tone="dim">
               Against the same length of time just before.{" "}
               {data.lettersForgiven
-                ? `${data.lettersForgiven} right answers had Polish letters left off.`
+                ? `${data.lettersForgiven} right answers had accents left off.`
                 : ""}
             </Text>
           </Stack>
@@ -1481,7 +1481,7 @@ function MistakesPage({ nav, cls }: { nav: Nav; cls: string | null }) {
 function MistakeInfo() {
   return (
     <p>
-      Polish letters: right but for ą, ę, ł, ś…. Endings: the right word in the
+      Accents: right but for á, é, ñ…. Endings: the right word in the
       wrong form. Word order: the right words, shuffled. Sounds: heard as its
       near neighbour. Prepositions: a place word taken for another. Typos: a
       letter or two off. Look-alike: a similar option picked. Some words wrong:
@@ -1773,7 +1773,7 @@ function ActivityBody({ data, nav }: { data: Activity; nav: Nav }) {
               }
             />
             <ListItem
-              title="Polish played again"
+              title="Spanish played again"
               trailing={<Text tone="dim">{data.audioPlays}</Text>}
             />
             <ListItem

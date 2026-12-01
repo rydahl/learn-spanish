@@ -153,7 +153,7 @@ export function Memories({ onBack }: { onBack?: () => void }) {
               }
             >
               As you talk to the tutor and do conversation lessons, they note what matters — or add something yourself,
-              like why you are learning Polish.
+              like why you are learning Spanish.
             </EmptyState>
           ) : (
             CATEGORIES.map((category) => {
@@ -199,7 +199,7 @@ export function Memories({ onBack }: { onBack?: () => void }) {
                 rows={3}
                 value={editing.content}
                 maxLength={400}
-                placeholder="e.g. Moving to Gdańsk in the spring and wants to handle the flat viewing in Polish"
+                placeholder="e.g. Moving to Gdańsk in the spring and wants to handle the flat viewing in Spanish"
                 onChange={(event) => setEditing({ ...editing, content: event.target.value })}
               />
             </Field>

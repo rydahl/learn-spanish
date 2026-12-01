@@ -135,7 +135,7 @@ export const TOPICS_ASK =
 
 /** Every kind of mistake (mistakes.rs CLASSES), for the raw log's filter. */
 export const MISTAKE_CLASSES: { value: string; label: string }[] = [
-  { value: "diacritics", label: "Polish letters" },
+  { value: "diacritics", label: "Accents" },
   { value: "ending", label: "Endings" },
   { value: "word_order", label: "Word order" },
   { value: "sound_contrast", label: "Sounds" },
@@ -161,7 +161,7 @@ export const SOURCES: { value: string; label: string }[] = [
 /** The exercise kinds the raw log filters by (analytics.rs exercise_label). */
 export const EXERCISES: { value: string; label: string }[] = [
   { value: "recognise", label: "Pick the meaning" },
-  { value: "produce", label: "Pick the Polish" },
+  { value: "produce", label: "Pick the Spanish" },
   { value: "type", label: "Write it" },
   { value: "wordOrderSet", label: "Put it in order" },
   { value: "wordOrderTwo", label: "Build it, two endings" },
@@ -200,7 +200,7 @@ export const CONTEXT_GROUPS: { value: string; label: string }[] = [
 /** A word-by-word result as the pages show it. */
 export const WORD_STATUS: Record<string, string> = {
   r: "right",
-  a: "Polish letters",
+  a: "accents",
   w: "wrong",
   e: "wrong ending",
   m: "missing",
