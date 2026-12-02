@@ -211,7 +211,9 @@ export function CheckIn({
     <Screen
       title={title}
       subtitle={subtitle}
-      onClose={leave}
+      // Opened from its lesson's page: pushed in from the right, a back
+      // arrow to return (not a sheet slid up and closed downwards).
+      onBack={leave}
       nav={false}
       actions={
         writing ? (

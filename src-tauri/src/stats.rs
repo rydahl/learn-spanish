@@ -32,7 +32,7 @@ pub fn xp_for_answer(kind: &str, correct: bool, is_new: bool) -> i64 {
         return 0;
     }
     let base = match kind {
-        "intro" | "sentenceIntro" | "pictureIntro" | "sceneExplore" | "storyPanel" | "storyEnd" => 2,
+        "intro" | "sentenceIntro" | "pictureIntro" | "guess" | "sceneExplore" | "storyPanel" | "storyEnd" => 2,
         "recognise" | "wordPick" | "picturePick" | "sceneFind" => 6,
         "produce" | "sceneName" | "sceneWhere" | "storyQuestion" | "wordOrderSet" => 8,
         "dialogueGap" | "wordOrderTwo" | "bankDictation" => 10,

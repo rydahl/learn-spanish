@@ -38,8 +38,9 @@ fn build(conn: &mut Conn, drill: &Drill) -> Result<Built> {
     for (w, is_new) in &drill.words {
         if *is_new {
             // Spec: DRILL-1, WRD-1
-            exercises.push(session::word_intro(w));
-            exercises.push(session::recognise(w, &drill.pool, rng));
+            // Met as a guess now; its own card comes back later, shuffled in.
+            exercises.push(session::guess(w, &drill.pool, rng));
+            known.push(session::recognise(w, &drill.pool, rng));
             continue;
         }
         // Spec: DRILL-15, DRILL-18, WRD-2

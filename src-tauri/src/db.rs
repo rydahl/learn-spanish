@@ -1546,7 +1546,8 @@ fn initialize_courses(conn: &mut Conn) -> Result<()> {
     crate::starter_retirement::run(conn)?;
     // One folder for lessons with no course, instead of three.
     crate::courses::merge_old_folders(conn)?;
-    crate::demo_course::seed_once(conn)
+    crate::demo_course::seed_once(conn)?;
+    crate::lessons::fix_episode_listening(conn)
 }
 
 /// Historical release data used only by regression tests, never on app startup.

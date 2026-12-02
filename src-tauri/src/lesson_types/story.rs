@@ -181,9 +181,12 @@ fn practise(drill: &Drill, intro: bool, rng: &mut impl rand::Rng) -> Vec<Exercis
     for (w, is_new) in &drill.words {
         if *is_new {
             if intro {
-                exercises.push(session::word_intro(w));
+                // Spec: DRILL-1
+                exercises.push(session::guess(w, &drill.pool, rng));
+                known.push(session::recognise(w, &drill.pool, rng));
+            } else {
+                exercises.push(session::recognise(w, &drill.pool, rng));
             }
-            exercises.push(session::recognise(w, &drill.pool, rng));
         } else {
             known.push(session::practise_word(w, drill, rng));
         }

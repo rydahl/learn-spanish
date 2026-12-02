@@ -2482,6 +2482,22 @@ button.id-chip {
   color: var(--text-dim);
 }
 
+/* A new word's first guess, revealed: the word, its meaning and what kind
+   of word it is, with its players beside them. */
+.guess-reveal {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.guess-reveal__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
 /* Sound pairs: the word said, as one big button — what to listen for on
    the left like a label, play on the right — then the two words side by
    side, each a choice with its own play button. */

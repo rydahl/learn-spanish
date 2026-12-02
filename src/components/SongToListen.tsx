@@ -70,6 +70,9 @@ export function SongToListen({ songId }: { songId: SongId }) {
       </Card>
     );
   }
+  // Spec: CONV-4
+  // An episode is spoken, not sung: its words are a script, not lyrics.
+  const episode = item.song.kind === "podcast";
   const current = currentItem(player)?.track?.id === item.track.id;
   const playing = current && player.playing;
   return (
@@ -89,12 +92,18 @@ export function SongToListen({ songId }: { songId: SongId }) {
             variant="primary"
             size="lg"
             icon={playing ? <PlayerIcon.pause size={22} /> : <PlayerIcon.play size={22} />}
-            label={playing ? "Pause" : "Play the song"}
+            label={playing ? "Pause" : episode ? "Play the episode" : "Play the song"}
             onClick={() => playSong(item, current)}
           />
         </Inline>
         <Button variant="plain" size="sm" onClick={() => setShowLyrics((value) => !value)}>
-          {showLyrics ? "Hide the lyrics" : "Show the lyrics"}
+          {episode
+            ? showLyrics
+              ? "Hide the script"
+              : "Show the script"
+            : showLyrics
+              ? "Hide the lyrics"
+              : "Show the lyrics"}
         </Button>
         {showLyrics ? <Lyrics sections={item.song.sections} /> : null}
       </Stack>

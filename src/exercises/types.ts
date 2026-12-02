@@ -89,6 +89,12 @@ export interface ExerciseModule<K extends ExerciseKind = ExerciseKind> {
   wide?: boolean;
   /** A page of a story: it comes in turning, like a page, not sliding. */
   pageTurn?: boolean;
+  /** Answered, but not part of the score (a new word's first guess): no
+   *  XP, not counted right or wrong, not a miss on the summary. */
+  unscored?: boolean;
+  /** Its verdictNote shows both sides of the word itself, so the verdict
+   *  adds no "pl — meaning" line and no review of a wrong answer. */
+  revealsItself?: boolean;
   /** Show "pl — meaning" in the verdict even after a right answer. */
   revealOnRight?: boolean;
   /** The foot button's label in place of "Check" ("Got it" on a reading card). */

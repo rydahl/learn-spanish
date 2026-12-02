@@ -7,7 +7,16 @@
   "requirements": [
     {
       "id": "WRD-1",
-      "text": "A words lesson shows each new word on a card and then asks it by multiple choice, before the words met before, which come in a shuffled order."
+      "text": "A words lesson first asks each new word as a guess, then the words met before and the new words' own cards, in a shuffled order.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A words lesson shows each new word on a card and then asks it by multiple choice, before the words met before, which come in a shuffled order.",
+          "reason": "The learner asked for new words to be met as a guess (four options, the meaning shown after answering) instead of a card that is only read: simpler, quicker, and pretesting with feedback helps memory.",
+          "date": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "WRD-2",

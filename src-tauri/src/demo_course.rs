@@ -474,6 +474,36 @@ mod tests {
         std::env::temp_dir().join(format!("polish-demo-{name}-{}.db", std::process::id()))
     }
 
+    // Spec: LIS-2, LIS-6
+    #[test]
+    fn the_demo_episode_is_listened_to_as_an_episode() {
+        let mut conn = fresh("episode");
+        let (id, summary, objectives): (crate::ids::LessonId, String, String) = lessons::table
+            .filter(lessons::lesson_type.eq("listening"))
+            .select((lessons::id, lessons::summary, lessons::objectives))
+            .first(&mut conn)
+            .unwrap();
+        assert!(summary.contains("episode") && !objectives.contains("chorus") && !objectives.contains("song"), "{summary} {objectives}");
+        // A lesson made with a song's text before: given the episode's, once.
+        let old = crate::lessons::listening_objectives("low", false);
+        diesel::update(lessons::table.find(id))
+            .set((lessons::summary.eq(crate::lessons::listening_summary(false)), lessons::objectives.eq(serde_json::to_string(&old).unwrap())))
+            .execute(&mut conn)
+            .unwrap();
+        diesel::delete(crate::schema::settings::table.filter(crate::schema::settings::key.eq("episode_listening_fixed_v1"))).execute(&mut conn).unwrap();
+        crate::lessons::fix_episode_listening(&mut conn).unwrap();
+        let (summary, objectives): (String, String) =
+            lessons::table.find(id).select((lessons::summary, lessons::objectives)).first(&mut conn).unwrap();
+        assert_eq!(summary, crate::lessons::listening_summary(true));
+        assert!(objectives.contains("what the episode is about"), "{objectives}");
+        // Edited by the learner: left as it is.
+        diesel::update(lessons::table.find(id)).set(lessons::summary.eq("My own words")).execute(&mut conn).unwrap();
+        diesel::delete(crate::schema::settings::table.filter(crate::schema::settings::key.eq("episode_listening_fixed_v1"))).execute(&mut conn).unwrap();
+        crate::lessons::fix_episode_listening(&mut conn).unwrap();
+        let summary: String = lessons::table.find(id).select(lessons::summary).first(&mut conn).unwrap();
+        assert_eq!(summary, "My own words");
+    }
+
     fn fresh(name: &str) -> Conn {
         let file = path(name);
         let _ = std::fs::remove_file(&file);

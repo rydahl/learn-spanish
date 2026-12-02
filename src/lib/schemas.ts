@@ -193,6 +193,7 @@ export const ExerciseKindSchema = z.enum([
   "gapFill",
   "memory",
   "pictureIntro",
+  "guess",
   "wordPick",
   "picturePick",
   "dictation",

@@ -37,6 +37,42 @@ function unavailableReason(): string {
   return "No speech on this device yet. Set up an OpenRouter key in Settings → AI to hear Spanish.";
 }
 
+// ------------------------------------------------------- what is being said
+
+/**
+ * The line being said, for the play button beside it (SPEECH-15): fetched
+ * (`loading`), heard (`playing`), or not coming (`failed`, with why). One
+ * at a time, like the audio itself; none when nothing is.
+ */
+export interface Saying {
+  text: string;
+  phase: "loading" | "playing" | "failed";
+  /** When it was asked for (ms), so a slow one can be told apart. */
+  since: number;
+  error?: string;
+}
+
+let saying: Saying | null = null;
+let sayingId = 0;
+const sayingListeners = new Set<() => void>();
+
+function setSaying(next: Saying | null) {
+  saying = next;
+  for (const listener of sayingListeners) listener();
+}
+
+/** What is being said now (for useSyncExternalStore). */
+export function currentSaying(): Saying | null {
+  return saying;
+}
+
+export function subscribeSaying(listener: () => void): () => void {
+  sayingListeners.add(listener);
+  return () => {
+    sayingListeners.delete(listener);
+  };
+}
+
 // ---------------------------------------------------------------- native path
 
 let cachedVoice: SpeechSynthesisVoice | null | undefined;
@@ -114,6 +150,8 @@ export function playClip(clip: { mime: string; base64: string }): Promise<void> 
 
 export function stop(): void {
   sequenceToken++;
+  sayingId++;
+  setSaying(null);
   setConversation(null);
   player?.pause();
   if (hasNativeSpeech()) {
@@ -162,26 +200,49 @@ export async function speakSlowly(text: string, gender = ""): Promise<void> {
 async function speakLine(text: string, gender = "", rate = 0.85, slow = false): Promise<void> {
   const line = text.trim();
   if (!line) return;
+  // Spec: SPEECH-15
+  const id = ++sayingId;
+  const mine = () => id === sayingId;
+  setSaying({ text: line, phase: "loading", since: Date.now() });
+  const heard = () => {
+    if (!mine()) return;
+    setSaying({ text: line, phase: "playing", since: saying?.since ?? Date.now() });
+    // Cleared once it stops, unless another line has started since.
+    void finished().then(() => {
+      if (mine()) setSaying(null);
+    });
+  };
+  const failed = (error: string) => {
+    if (mine()) setSaying({ text: line, phase: "failed", since: saying?.since ?? Date.now(), error });
+  };
 
   if (aiVoiceReady()) {
     try {
       const clip = await api.speak(line, gender, slow);
+      // Another line asked for meanwhile: that one plays, not this.
+      if (!mine()) return;
       // The slow version is slow already; the speed setting is for the rest.
       await play(clip.mime, clip.base64, slow ? 1 : speed);
+      heard();
       return;
     } catch (cause) {
       // Fall back to the platform engine if there is one; otherwise report the
       // backend's message, which names the model or key that failed.
-      if (speakNatively(line, rate)) return;
-      throw new SpeechError(
-        typeof cause === "string" ? cause : cause instanceof Error ? cause.message : "Could not play audio.",
-      );
+      if (speakNatively(line, rate)) {
+        heard();
+        return;
+      }
+      const message = typeof cause === "string" ? cause : cause instanceof Error ? cause.message : "Could not play audio.";
+      failed(message);
+      throw new SpeechError(message);
     }
   }
 
   if (!speakNatively(line, rate)) {
+    failed(unavailableReason());
     throw new SpeechError(unavailableReason());
   }
+  heard();
 }
 
 /** Fire-and-forget speech for places that cannot show an error. */

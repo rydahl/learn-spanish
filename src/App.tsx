@@ -305,9 +305,17 @@ export default function App() {
           text: line.pl,
           gender: line.gender,
         })),
+        // Spec: SPEECH-6
+        // Everything a card reads out on its own: its line, a scene's
+        // question, both words of a sound pair.
         ...session.exercises
           .filter((e) => e.itemKind !== "dialogue")
-          .map((e) => ({ text: e.pl, gender: "" })),
+          .flatMap((e) => [
+            e.pl,
+            ...(e.kind === "sceneFind" ? [e.prompt] : []),
+            ...(e.kind === "soundPair" ? e.options : []),
+          ])
+          .map((text) => ({ text, gender: "" })),
       ];
       const seen = new Set<string>();
       const unique = lines.filter((line) => {

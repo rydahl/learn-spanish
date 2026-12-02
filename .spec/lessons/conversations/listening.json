@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
   "title": "Listening",
-  "summary": "A song to understand by ear, then the examiner asks what was heard.",
+  "summary": "A song or a spoken episode to understand by ear, then the examiner asks what was heard.",
   "order": 2,
-  "description": "Understanding real Spanish sung at speed, which reading does not train.",
+  "description": "Understanding real Spanish sung or spoken at speed, which reading does not train.",
   "requirements": [
     {
       "id": "LIS-1",
@@ -11,7 +11,16 @@
     },
     {
       "id": "LIS-2",
-      "text": "A listening lesson's objectives follow its complexity: the chorus and familiar words; from medium also translating a line and filling a missing word; at high also the grammar of a line and retelling the song."
+      "text": "A listening lesson's objectives follow its complexity and what it plays: for a song the chorus and familiar words, for an episode what it is about and familiar words; from medium also translating a line and filling a missing word; at high also the grammar of a line and retelling it.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A listening lesson's objectives follow its complexity: the chorus and familiar words; from medium also translating a line and filling a missing word; at high also the grammar of a line and retelling the song.",
+          "reason": "A listening lesson can be on a spoken episode too (the demo course has one), which has no chorus: calling it a song and asking about its chorus confused the learner.",
+          "date": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "LIS-3",
@@ -26,14 +35,32 @@
     },
     {
       "id": "LIS-5",
-      "text": "The examiner is given the song's lyrics and asks about what was heard, quoting at most one short line per question.",
+      "text": "The examiner is told whether it is a song or an episode and is given its words (a song's lyrics, an episode's script), and asks about what was heard, quoting at most one short line per question; it never asks about a chorus of an episode.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The examiner is given the song's lyrics and asks about what was heard, quoting at most one short line per question.",
+          "reason": "A listening lesson can be on a spoken episode too (the demo course has one), which has no chorus: calling it a song and asking about its chorus confused the learner.",
+          "date": "2026-12-02"
+        }
+      ],
       "related": [
         "#CONV-4"
       ]
     },
     {
       "id": "CONV-4",
-      "text": "A listening lesson plays a song with the lyrics hidden unless asked for, then the examiner asks about what was heard; the song can be replayed during the conversation."
+      "text": "A listening lesson plays its song or episode with the words hidden unless asked for, then the examiner asks about what was heard; it can be replayed during the conversation.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A listening lesson plays a song with the lyrics hidden unless asked for, then the examiner asks about what was heard; the song can be replayed during the conversation.",
+          "reason": "A listening lesson can be on a spoken episode too (the demo course has one), which has no chorus: calling it a song and asking about its chorus confused the learner.",
+          "date": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "CONV-5",
@@ -41,6 +68,10 @@
       "related": [
         "#TUTOR-5"
       ]
+    },
+    {
+      "id": "LIS-6",
+      "text": "A listening lesson on an episode that still has the summary and objectives a song's lesson is given by default gets the episode's instead, once, when the app starts."
     }
   ],
   "related": [

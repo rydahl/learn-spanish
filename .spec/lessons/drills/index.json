@@ -42,14 +42,20 @@
   "requirements": [
     {
       "id": "DRILL-1",
-      "text": "A word or sentence never answered is shown on a card that is only read, then asked by the easiest kind of card its level allows.",
-      "version": 2,
+      "text": "A word never answered is first met as a guess: its picture or the word itself with four options to pick from, its meaning, part of speech and gender shown only once it is answered; later in the same lesson it is asked by the easiest kind of card its level allows. A sentence never answered is shown on a card that is only read, then asked by the easiest kind of card its level allows.",
+      "version": 3,
       "history": [
         {
           "version": 1,
           "text": "A word never answered is shown on a card that is only read and then asked by multiple choice; one answered before is asked by multiple choice; one answered right on three different days in a row has to be typed.",
           "reason": "Card difficulty now follows the lesson's level as well as the learner's history, for sentences as well as words.",
           "date": "2026-11-22"
+        },
+        {
+          "version": 2,
+          "text": "A word or sentence never answered is shown on a card that is only read, then asked by the easiest kind of card its level allows.",
+          "reason": "The learner asked for new words to be met as a guess (four options, the meaning shown after answering) instead of a card that is only read: simpler, quicker, and pretesting with feedback helps memory.",
+          "date": "2026-12-02"
         }
       ],
       "related": [
@@ -118,7 +124,16 @@
     },
     {
       "id": "DRILL-9",
-      "text": "Cards that are only read (a new word, a dialogue to read, a story panel) are not scored, and a drill with nothing scored is not graded.",
+      "text": "Cards that are only read (a new sentence, a dialogue to read, a story panel) and a new word's first guess are not scored and earn no XP, and a drill with nothing scored is not graded.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Cards that are only read (a new word, a dialogue to read, a story panel) are not scored, and a drill with nothing scored is not graded.",
+          "reason": "The learner asked for new words to be met as a guess (four options, the meaning shown after answering) instead of a card that is only read: simpler, quicker, and pretesting with feedback helps memory.",
+          "date": "2026-12-02"
+        }
+      ],
       "related": [
         "#SUM-2"
       ]

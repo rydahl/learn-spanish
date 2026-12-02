@@ -20,7 +20,16 @@
     },
     {
       "id": "TYP-2",
-      "text": "A new word in a typing lesson is shown on a card before it is typed."
+      "text": "A new word in a typing lesson is first met as a guess, its meaning shown after, before it is typed later in the lesson.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A new word in a typing lesson is shown on a card before it is typed.",
+          "reason": "The learner asked for new words to be met as a guess (four options, the meaning shown after answering) instead of a card that is only read: simpler, quicker, and pretesting with feedback helps memory.",
+          "date": "2026-12-02"
+        }
+      ]
     }
   ],
   "related": [

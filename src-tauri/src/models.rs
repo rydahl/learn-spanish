@@ -81,7 +81,7 @@ pub struct CataloguePage {
 pub struct Exercise {
     pub key: String,
     /// intro | recognise | produce | type | sentenceIntro | wordOrder |
-    /// dialogueGap | gapFill | memory | pictureIntro | wordPick |
+    /// dialogueGap | gapFill | memory | pictureIntro | guess | wordPick |
     /// picturePick | dictation | soundPair | sceneExplore | sceneFind |
     /// sceneName | sceneType | sceneWhere | storyPanel | storyQuestion |
     /// storyEnd | sayIt | dialogueSay

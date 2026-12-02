@@ -219,10 +219,12 @@ export function Session({
       setResult(answer);
       setSessionXp((xp) => xp + answer.xpGained);
       const reading = exerciseModule(exercise.kind).reading;
-      if (answer.correct && !reading) setCorrectCount((n) => n + 1);
-      if (answer.almost && !reading) setAlmostCount((n) => n + 1);
-      if (!reading) setResults((r) => ({ ...r, [exercise.key]: answer.correct }));
-      if (!reading && !answer.correct) {
+      // Spec: DRILL-9
+      const unscored = reading || exerciseModule(exercise.kind).unscored;
+      if (answer.correct && !unscored) setCorrectCount((n) => n + 1);
+      if (answer.almost && !unscored) setAlmostCount((n) => n + 1);
+      if (!unscored) setResults((r) => ({ ...r, [exercise.key]: answer.correct }));
+      if (!unscored && !answer.correct) {
         const miss: Miss = {
           key: exercise.key,
           prompt: exercise.prompt,
@@ -276,7 +278,7 @@ export function Session({
     endCard();
     flushLog();
     try {
-      const scored = played.filter((e) => !exerciseModule(e.kind).reading).length;
+      const scored = played.filter((e) => !exerciseModule(e.kind).reading && !exerciseModule(e.kind).unscored).length;
       const left = new Set(played.map((e) => e.key));
       onFinished(
         await api.lessonFinish(plan.lessonId, correctCount, almostCount, scored, plan.context, runKey.current),
@@ -440,7 +442,7 @@ export function Session({
               </Text>
             ) : null}
             {/* Always show both sides of the pair, whichever direction was asked. */}
-            {!result.correct && (exercise.itemKind === "word" || exercise.itemKind === "sentence") ? (
+            {module.revealsItself ? null : !result.correct && (exercise.itemKind === "word" || exercise.itemKind === "sentence") ? (
               <WrongAnswerReview
                 pl={exercise.pl}
                 meaning={exercise.meaning}

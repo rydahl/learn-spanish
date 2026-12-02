@@ -37,21 +37,71 @@ const MAX_INTERVAL: i64 = 120;
 
 
 /// What a listening lesson checks, by complexity: understanding first, then
-/// picking out words, then the grammar of what was sung.
-fn listening_objectives(complexity: &str) -> Vec<String> {
-    let mut objectives = vec![
-        "Say what the chorus means".to_string(),
-        "Pick out familiar words heard in the song".to_string(),
-    ];
+/// picking out words, then the grammar of what was heard. An episode has no
+/// chorus: it is asked what it is about.
+// Spec: LIS-2
+pub(crate) fn listening_objectives(complexity: &str, episode: bool) -> Vec<String> {
+    let (it, gist) = if episode {
+        ("the episode", "Say what the episode is about")
+    } else {
+        ("the song", "Say what the chorus means")
+    };
+    let mut objectives = vec![gist.to_string(), format!("Pick out familiar words heard in {it}")];
     if complexity != "low" {
-        objectives.push("Translate a line heard in a verse".into());
-        objectives.push("Fill in a missing word in a line of the song".into());
+        objectives.push(if episode { "Translate a line you heard".into() } else { "Translate a line heard in a verse".into() });
+        objectives.push(format!("Fill in a missing word in a line of {it}"));
     }
     if complexity == "high" {
-        objectives.push("Explain the grammar of a line (case, verb form, agreement)".into());
-        objectives.push("Retell what the song is about in simple Spanish".into());
+        objectives.push("Explain the grammar of a line (verb form, agreement)".into());
+        objectives.push(format!("Retell what {it} is about in simple Spanish"));
     }
     objectives
+}
+
+const EPISODE_LISTENING_FIXED: &str = "episode_listening_fixed_v1";
+
+/// Listening lessons on an episode made while every listening lesson was
+/// given a song's text: those still with that text exactly get the
+/// episode's. Once; a lesson whose text was changed is left as it is.
+// Spec: LIS-6
+pub fn fix_episode_listening(conn: &mut Conn) -> Result<()> {
+    if db::get_setting(conn, EPISODE_LISTENING_FIXED)?.is_some() {
+        return Ok(());
+    }
+    let rows: Vec<(LessonId, String, String, String, String)> = lessons::table
+        .inner_join(crate::schema::songs::table.on(lessons::song_id.eq(crate::schema::songs::id.nullable())))
+        .filter(lessons::lesson_type.eq("listening"))
+        .filter(crate::schema::songs::kind.eq("podcast"))
+        .select((lessons::id, lessons::complexity, lessons::summary, lessons::objectives, lessons::content))
+        .load(conn)?;
+    for (id, complexity, summary, objectives, content) in rows {
+        if summary != listening_summary(false) || objectives != serde_json::to_string(&listening_objectives(&complexity, false))? {
+            continue;
+        }
+        let content = if content == "Listen to the song a couple of times, then check in. Try it without the lyrics first." {
+            "Listen to the episode a couple of times, then check in. Try it without the script first.".to_string()
+        } else {
+            content
+        };
+        diesel::update(lessons::table.find(id))
+            .set((
+                lessons::summary.eq(listening_summary(true)),
+                lessons::objectives.eq(serde_json::to_string(&listening_objectives(&complexity, true))?),
+                lessons::content.eq(content),
+            ))
+            .execute(conn)?;
+    }
+    db::set_setting(conn, EPISODE_LISTENING_FIXED, "1")
+}
+
+/// A listening lesson's summary, for a song or an episode.
+// Spec: LIS-2
+pub(crate) fn listening_summary(episode: bool) -> &'static str {
+    if episode {
+        "Listen to the episode, then answer questions about what you heard."
+    } else {
+        "Listen to the song, then answer questions about what you heard."
+    }
 }
 pub const COMPLEXITIES: &[&str] = &["low", "medium", "high"];
 
@@ -1058,18 +1108,21 @@ pub fn create_listening(
     {
         return load(conn, id);
     }
-    let (title, song_course): (String, Option<CourseId>) = songs::table
+    let (title, song_course, kind): (String, Option<CourseId>, String) = songs::table
         .find(song_id)
-        .select((songs::title, songs::course_id))
+        .select((songs::title, songs::course_id, songs::kind))
         .first(conn)
         .optional()?
         .ok_or_else(|| Error::msg("That song no longer exists."))?;
+    let episode = kind == "podcast";
+    let it = if episode { "the episode" } else { "the song" };
     let complexity = complexity.unwrap_or("medium");
     check_complexity(complexity)?;
     // The "lesson" is only a note: the lyrics stay hidden until asked for,
     // since the point is to understand them by ear.
     let content = match focus.map(clean).filter(|f| !f.is_empty()) {
-        Some(focus) => format!("Listen to the song a couple of times. Pay attention to: {focus}"),
+        Some(focus) => format!("Listen to {it} a couple of times. Pay attention to: {focus}"),
+        None if episode => "Listen to the episode a couple of times, then check in. Try it without the script first.".into(),
         None => "Listen to the song a couple of times, then check in. Try it without the lyrics first.".into(),
     };
     let course_id = match course.or(song_course) {
@@ -1084,10 +1137,10 @@ pub fn create_listening(
         NewLesson {
             lesson_type: "listening",
             title: &format!("Listen: {title}"),
-            summary: "Listen to the song, then answer questions about what you heard.",
+            summary: listening_summary(episode),
             complexity,
             content: &content,
-            objectives: &serde_json::to_string(&listening_objectives(complexity))?,
+            objectives: &serde_json::to_string(&listening_objectives(complexity, episode))?,
             period_days: crate::lesson_types::get("listening").map_or(7, |t| t.default_period(complexity)),
             origin,
             created_at: db::now_secs(),

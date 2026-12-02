@@ -512,7 +512,8 @@ mod integration {
         assert_eq!(plan.new_words, 8);
         assert!(plan.exercises.len() <= 17 + crate::sounds::ROUND, "{} exercises", plan.exercises.len());
         assert!(plan.exercises.iter().filter(|e| e.kind == "soundPair").count() <= crate::sounds::ROUND);
-        assert_eq!(plan.exercises[0].kind, "intro");
+        // Spec: DRILL-1, WRD-1
+        assert_eq!(plan.exercises[0].kind, "guess");
         assert!(plan.exercises.iter().any(|e| e.kind == "memory"));
 
         // The dialogue drill reads first, then drills its lines.
@@ -1431,10 +1432,29 @@ mod integration {
         let word_cards = |conn: &mut Conn| -> Vec<String> {
             session::build_lesson(conn, lesson.id).unwrap().exercises.into_iter().filter(|e| e.item_kind == "word").map(|e| e.kind).collect()
         };
-        // New words: read, then their meaning picked, at any level.
+        // New words: guessed, then their meaning picked later, at any level.
         conn.batch_execute(&format!("UPDATE courses SET level = 'C2' WHERE id = '{basics}'")).unwrap();
         let new = word_cards(&mut conn);
-        assert!(new.iter().all(|k| k == "intro" || k == "recognise"), "{new:?}");
+        assert!(new.iter().all(|k| k == "guess" || k == "recognise"), "{new:?}");
+        // Spec: DRILL-1, DRILL-9
+        // Every guess comes first, each word's own card after all of them.
+        let last_guess = new.iter().rposition(|k| k == "guess").unwrap();
+        let first_card = new.iter().position(|k| k == "recognise").unwrap();
+        assert!(last_guess < first_card, "{new:?}");
+        // A guess is right or not, but earns nothing and schedules nothing.
+        let plan = session::build_lesson(&mut conn, lesson.id).unwrap();
+        let g = plan.exercises.iter().find(|e| e.kind == "guess").unwrap();
+        assert!(g.is_new && !g.hint.is_empty() && g.options.contains(&g.answer));
+        let wrong = g.options.iter().find(|o| **o != g.answer).unwrap().clone();
+        let missed = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
+            kind: "guess".into(), item_kind: "word".into(), item_id: g.item_id.clone(), expected: g.answer.clone(), given: wrong, is_new: true, pl: g.pl.clone(), ..Default::default()
+        }).unwrap();
+        assert!(!missed.correct && missed.xp_gained == 0);
+        let right = practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
+            kind: "guess".into(), item_kind: "word".into(), item_id: g.item_id.clone(), expected: g.answer.clone(), given: g.answer.clone(), is_new: true, pl: g.pl.clone(), ..Default::default()
+        }).unwrap();
+        assert!(right.correct && right.xp_gained == 0);
+        assert!(srs::load(&mut conn, "word", &g.item_id).unwrap().is_none(), "a guess is no review");
         let ids: Vec<WordId> = t::words::table.filter(t::words::lesson_id.eq(lesson.id)).select(t::words::id).load(&mut conn).unwrap();
         for id in &ids {
             familiar(&mut conn, "word", &id.to_string(), 5);
@@ -3233,8 +3253,8 @@ mod integration {
 
         let plan = session::build_lesson(&mut conn, lesson.id).unwrap();
         let kinds: Vec<&str> = plan.exercises.iter().map(|e| e.kind.as_str()).collect();
-        assert_eq!(kinds.iter().filter(|k| **k == "pictureIntro").count(), 4, "{kinds:?}");
-        assert!(kinds.iter().all(|k| ["pictureIntro", "picturePick", "wordPick", "memory"].contains(k)), "word and picture only, and the undrawn word waits: {kinds:?}");
+        assert_eq!(kinds.iter().filter(|k| **k == "guess").count(), 4, "{kinds:?}");
+        assert!(kinds.iter().all(|k| ["guess", "picturePick", "wordPick", "memory"].contains(k)), "word and picture only, and the undrawn word waits: {kinds:?}");
         // Known words come back the other way round: the word, pick its picture.
         for id in &ids[..4] {
             for _ in 0..1 {
@@ -3246,8 +3266,11 @@ mod integration {
         assert_eq!(pick.options.len(), 4);
         assert_eq!(pick.option_images.iter().flatten().count(), 4, "every option is a picture");
         assert!(pick.options.contains(&pick.answer));
-        let intro = plan.exercises.iter().find(|e| e.kind == "pictureIntro").unwrap();
-        assert!(intro.image.is_some() && !intro.meaning.is_empty(), "the English is shown with it");
+        // Spec: DRILL-1
+        // The picture and four Spanish words; the English comes with the verdict.
+        let first = plan.exercises.iter().find(|e| e.kind == "guess").unwrap();
+        assert!(first.image.is_some() && first.options.len() == 4 && first.options.contains(&first.pl) && first.answer == first.pl, "{first:?}");
+        assert!(!first.meaning.is_empty(), "the English is there for the verdict");
         let memory = plan.exercises.iter().find(|e| e.kind == "memory").expect("a memory round of pictures");
         assert!(memory.pairs.iter().all(|p| p.image.is_some()));
 
@@ -4425,7 +4448,7 @@ INSERT INTO files (id, kind, name, mime, size, sha256, bytes, created_at) VALUES
         let (mut graded, mut read) = (0i64, 0i64);
         let mut kinds_logged = std::collections::HashSet::new();
         for e in &exercises {
-            let reading = practice::READING_KINDS.contains(&e.kind.as_str());
+            let reading = practice::READING_KINDS.contains(&e.kind.as_str()) || practice::GUESS_KINDS.contains(&e.kind.as_str());
             let given = e.options.iter().find(|o| **o != e.answer).cloned().unwrap_or_else(|| "nie wiem".into());
             practice::submit_answer_in(&mut conn, practice::SubmitAnswer {
                 kind: e.kind.clone(), item_kind: e.item_kind.clone(), item_id: e.item_id.clone(), expected: e.answer.clone(), given,

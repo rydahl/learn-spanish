@@ -219,6 +219,7 @@ pub struct AttemptView {
 /// What an exercise kind is called on the pages.
 pub fn exercise_label(kind: &str) -> String {
     match kind {
+        "guess" => "First guess",
         "recognise" => "Pick the meaning",
         "produce" => "Pick the Spanish",
         "type" => "Write it",

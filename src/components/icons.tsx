@@ -235,6 +235,53 @@ export function SpeakerIcon() {
   );
 }
 
+/**
+ * Sound playing: three bars that rise and fall, as music apps show it. The
+ * bars move by their own SVG animation (no CSS transform, so nothing in a
+ * scroller gets a layer of its own); still, with reduced motion.
+ */
+export function EqualizerIcon({ still = false }: { still?: boolean }) {
+  const bar = (x: number, values: string, begin: string) => (
+    <rect x={x} y="4" width="3.6" height="16" rx="1.8" fill="currentColor">
+      {still ? null : (
+        <>
+          <animate attributeName="height" values={values} dur="0.9s" begin={begin} repeatCount="indefinite" />
+          <animate
+            attributeName="y"
+            values={values
+              .split(";")
+              .map((h) => String((24 - Number(h)) / 2))
+              .join(";")}
+            dur="0.9s"
+            begin={begin}
+            repeatCount="indefinite"
+          />
+        </>
+      )}
+    </rect>
+  );
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      {bar(4.6, "7;19;10;16;7", "0s")}
+      {bar(10.2, "17;8;19;9;17", "-0.3s")}
+      {bar(15.8, "10;16;7;19;10", "-0.6s")}
+    </svg>
+  );
+}
+
+/** No connection: the audio is not coming through. */
+export function NoSignalIcon() {
+  return (
+    <Glyph>
+      <path d="M2 8.5a15 15 0 0 1 4.2-2.6M9.5 5a15 15 0 0 1 12.5 3.5" />
+      <path d="M5 12a10 10 0 0 1 4-2.2M14 9.6A10 10 0 0 1 19 12" />
+      <path d="M8.5 15.5a5 5 0 0 1 7 0" />
+      <circle cx="12" cy="19" r="0.9" fill="currentColor" />
+      <path d="M3 3l18 18" />
+    </Glyph>
+  );
+}
+
 /** A sound wave: something to listen to (a sound pair's prompt). */
 export function WaveIcon() {
   return (

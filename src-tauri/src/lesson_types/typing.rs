@@ -31,8 +31,9 @@ fn build(_conn: &mut Conn, drill: &Drill) -> Result<Built> {
     let card = crate::difficulty::at_most(crate::difficulty::WORD_CARDS, drill.level, "type-word");
     for (w, is_new) in &drill.words {
         if *is_new {
-            exercises.push(session::word_intro(w));
-            exercises.push(session::word_card(w, card, &drill.pool, rng));
+            // Spec: DRILL-1, TYP-2
+            exercises.push(session::guess(w, &drill.pool, rng));
+            known.push(session::word_card(w, card, &drill.pool, rng));
         } else {
             known.push(session::word_card(w, card, &drill.pool, rng));
         }

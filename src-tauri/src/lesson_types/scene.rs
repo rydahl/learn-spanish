@@ -85,14 +85,17 @@ fn build(conn: &mut Conn, drill: &Drill) -> Result<Built> {
 /// known ones practised as in a word drill.
 fn plain(words: Vec<&Word>, drill: &Drill, rng: &mut impl rand::Rng) -> Vec<Exercise> {
     let mut exercises = Vec::new();
+    let mut later = Vec::new();
     for (w, is_new) in words {
         if *is_new {
-            exercises.push(session::word_intro(w));
-            exercises.push(session::recognise(w, &drill.pool, rng));
+            // Spec: DRILL-1
+            exercises.push(session::guess(w, &drill.pool, rng));
+            later.push(session::recognise(w, &drill.pool, rng));
         } else {
             exercises.push(session::practise_word(w, drill, rng));
         }
     }
+    exercises.extend(later);
     exercises
 }
 

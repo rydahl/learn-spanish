@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Text } from "../design";
 import { speakQuietly, speak } from "../lib/speech";
 import { MutedIcon, PlayerIcon, WaveIcon } from "./icons";
-import { PlayButton, usePlayback } from "./ui";
+import { PlayButton, sayingIcon, usePlayback, useSaying } from "./ui";
 
 /*
  * A sound-pair card, as a lesson and the Sound pairs quick game show it: the
@@ -27,6 +27,9 @@ export interface PairWord {
 // Spec: SPK-13
 export function ListenCard({ said, label }: { said: string; label: string }) {
   const { busy, playing, failure, toggle } = usePlayback(() => speak(said));
+  // Read out as the card appears: the bars show it is on its way.
+  const now = useSaying(said);
+  const shown = !failure && !playing ? sayingIcon(now) : null;
   return (
     <button
       type="button"
@@ -44,12 +47,29 @@ export function ListenCard({ said, label }: { said: string; label: string }) {
             Listen
           </Text>
           <Text as="span" variant="caption" tone="faint">
-            {failure ?? `for ${label}`}
+            {failure ?? (now?.phase === "late" ? "The audio is not coming through" : now?.error) ?? `for ${label}`}
           </Text>
         </span>
       </span>
-      <span className="icon-button pair-listen__play" data-variant="tinted" data-size="lg" data-failed={failure ? true : undefined} aria-hidden="true">
-        {failure ? <MutedIcon /> : playing ? <PlayerIcon.stop size={18} /> : busy ? <span className="spinner" /> : <PlayerIcon.play size={22} />}
+      <span
+        className="icon-button pair-listen__play"
+        data-variant="tinted"
+        data-size="lg"
+        data-failed={failure || now?.phase === "late" || now?.phase === "failed" ? true : undefined}
+        data-pulse={now?.phase === "loading" || now?.phase === "playing" ? true : undefined}
+        aria-hidden="true"
+      >
+        {failure ? (
+          <MutedIcon />
+        ) : playing ? (
+          <PlayerIcon.stop size={18} />
+        ) : shown ? (
+          shown.icon
+        ) : busy ? (
+          <span className="spinner" />
+        ) : (
+          <PlayerIcon.play size={22} />
+        )}
       </span>
     </button>
   );

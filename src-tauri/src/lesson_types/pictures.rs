@@ -39,8 +39,9 @@ fn build(conn: &mut Conn, drill: &Drill) -> Result<Built> {
             continue;
         }
         if *is_new {
-            exercises.push(session::picture_intro(w));
-            exercises.push(session::practise_picture(w, &drill.pool, &images, rng));
+            // Spec: DRILL-1
+            exercises.push(session::guess(w, &drill.pool, rng));
+            known.push(session::practise_picture(w, &drill.pool, &images, rng));
         } else {
             known.push(session::practise_picture(w, &drill.pool, &images, rng));
         }

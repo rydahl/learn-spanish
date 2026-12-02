@@ -140,6 +140,11 @@ pub const TILE_KINDS: &[&str] = &["wordOrder", "wordOrderTwo", "wordOrderSet"];
 // Spec: DRILL-9
 pub const READING_KINDS: &[&str] = &["intro", "sentenceIntro", "dialogueRead", "pictureIntro", "sceneExplore", "storyPanel", "storyEnd"];
 
+/// A new word's first guess: recorded as a meeting, like a card that is
+/// only read — no XP, no review, not scored — but it is right or not.
+// Spec: DRILL-1, DRILL-9
+pub const GUESS_KINDS: &[&str] = &["guess"];
+
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AnswerResult {
@@ -180,9 +185,13 @@ fn submit_steps(conn: &mut Conn, answer: SubmitAnswer) -> Result<AnswerResult> {
 
     // Reading a card is not answering it: no XP, no review, not counted in
     // accuracy. (Seeing a new word must not move it toward "mastered".)
-    let label = crate::xplog::answer_label(&answer.kind, &answer.expected);
-    if READING_KINDS.contains(&answer.kind.as_str()) {
-        crate::xplog::write(conn, today, &answer.run, answer.lesson_id, &label, 0, "read: no XP")?;
+    // A guess's answer may be the meaning: the log names the word met.
+    let named = if GUESS_KINDS.contains(&answer.kind.as_str()) && !answer.pl.is_empty() { &answer.pl } else { &answer.expected };
+    let label = crate::xplog::answer_label(&answer.kind, named);
+    let guessed = GUESS_KINDS.contains(&answer.kind.as_str()).then(|| answers_match(&answer.expected, &answer.given));
+    if READING_KINDS.contains(&answer.kind.as_str()) || guessed.is_some() {
+        let note = if guessed.is_some() { "a first guess: no XP" } else { "read: no XP" };
+        crate::xplog::write(conn, today, &answer.run, answer.lesson_id, &label, 0, note)?;
         // Read, not answered: an event in the log, not an attempt.
         let item_id = if crate::ids::kind_of(&answer.item_id).is_some() { answer.item_id.as_str() } else { "" };
         crate::learnlog::note(
@@ -198,7 +207,7 @@ fn submit_steps(conn: &mut Conn, answer: SubmitAnswer) -> Result<AnswerResult> {
         let total_xp = stats::total_xp(conn)?;
         let day_xp = stats::day_xp(conn, today)?;
         return Ok(AnswerResult {
-            correct: true,
+            correct: guessed.unwrap_or(true),
             almost: false,
             expected: answer.expected,
             xp_gained: 0,

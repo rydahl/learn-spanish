@@ -48,7 +48,7 @@ pub fn answer_label(kind: &str, expected: &str) -> String {
     let what: String = expected.chars().take(60).collect();
     let what = if expected.chars().count() > 60 { format!("{what}…") } else { what };
     match kind {
-        "intro" | "pictureIntro" => format!("Met “{what}”"),
+        "intro" | "pictureIntro" | "guess" => format!("Met “{what}”"),
         "sentenceIntro" => format!("Read “{what}”"),
         "dialogueRead" => "Read the conversation".into(),
         "recognise" => format!("Recognised “{what}”"),

@@ -382,10 +382,18 @@ pub(crate) fn dialogue_read(lesson_id: LessonId, course: &Course) -> Exercise {
     }
 }
 
-/// Picture lessons: a new word, seen, heard and read at once. Its English is
-/// shown with it.
-pub(crate) fn picture_intro(w: &WordRow) -> Exercise {
-    Exercise { key: format!("w{}-picture-intro", w.id), kind: "pictureIntro".into(), image: w.image, ..word_intro(w) }
+/// A new word, met as a guess: with a picture, the picture and four
+/// Spanish words to pick from; without one, the word and four meanings.
+/// Nothing gives it away before the answer — its meaning, part of speech
+/// and gender come with the verdict, and it is said then. Not scored: the
+/// word's own card comes later in the lesson.
+// Spec: DRILL-1, LRN-4
+pub(crate) fn guess(w: &WordRow, pool: &Distractors, rng: &mut impl rand::Rng) -> Exercise {
+    let (answer, options) = match w.image {
+        Some(_) => (w.pl.clone(), options(&w.pl, &pool.polish, rng)),
+        None => (w.meaning.clone(), options(&w.meaning, &pool.meanings, rng)),
+    };
+    Exercise { key: format!("w{}-guess", w.id), kind: "guess".into(), image: w.image, answer, options, ..word_intro(w) }
 }
 
 /// The practice step for a pictured word: see the picture and pick the word,

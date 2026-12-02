@@ -4,6 +4,7 @@ import { dialogueRead } from "./dialogueRead";
 import { intro, sentenceIntro } from "./intro";
 import { gapType } from "./gapType";
 import { bankDictation, dictation, soundPair, wordDictation } from "./listen";
+import { guess } from "./guess";
 import { pictureIntro, picturePick, wordPick } from "./pictures";
 import { dialogueSay, sayIt } from "./speak";
 import { sceneExplore, sceneFind, sceneName, sceneType, sceneWhere } from "./scene";
@@ -32,6 +33,7 @@ const MODULES = [
   gapFill,
   memory,
   pictureIntro,
+  guess,
   wordPick,
   picturePick,
   dictation,

@@ -71,16 +71,33 @@ pub(crate) fn system_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> 
                     format!("[{}]\n{}", section.kind, lines.join("\n"))
                 })
                 .collect();
-            format!(
-                "\nThis is a LISTENING lesson. The learner has just listened to the song \"{}\" and can \
-                 replay it during the conversation. Ask about what they heard, not about the lesson \
-                 note: what the chorus means, which word fills a gap in a line you quote with one \
-                 word blanked, what a line means, what happens in the song, and — for harder \
-                 lessons — why a word has the form it has. Quote at most one short line per \
-                 question; never paste the lyrics.\nThe lyrics (Spanish — English):\n{}\n",
-                song.title,
-                lyrics.join("\n\n")
-            )
+            // Spec: LIS-5
+            // An episode is spoken: no chorus to ask about, and its words
+            // are a script, not lyrics.
+            if song.kind == "podcast" {
+                format!(
+                    "\nThis is a LISTENING lesson. The learner has just listened to the spoken episode \"{}\" \
+                     (a podcast, not a song: it has no chorus) and can replay it during the conversation. \
+                     Ask about what they heard, not about the lesson note: what the episode is about, who \
+                     speaks and what they say, which word fills a gap in a line you quote with one word \
+                     blanked, what a line means, and — for harder lessons — why a word has the form it \
+                     has. Call it the episode, never the song, and never ask about a chorus. Quote at most \
+                     one short line per question; never paste the script.\nThe script (Spanish — English):\n{}\n",
+                    song.title,
+                    lyrics.join("\n\n")
+                )
+            } else {
+                format!(
+                    "\nThis is a LISTENING lesson. The learner has just listened to the song \"{}\" and can \
+                     replay it during the conversation. Ask about what they heard, not about the lesson \
+                     note: what the chorus means, which word fills a gap in a line you quote with one \
+                     word blanked, what a line means, what happens in the song, and — for harder \
+                     lessons — why a word has the form it has. Quote at most one short line per \
+                     question; never paste the lyrics.\nThe lyrics (Spanish — English):\n{}\n",
+                    song.title,
+                    lyrics.join("\n\n")
+                )
+            }
         })
         .unwrap_or_default();
     Ok(format!(

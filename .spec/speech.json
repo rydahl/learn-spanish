@@ -55,7 +55,16 @@
     },
     {
       "id": "SPEECH-6",
-      "text": "Starting a lesson downloads its lines in the background, in the order they will be heard; this can be switched off per device."
+      "text": "Starting a lesson downloads, in the background and in the order they will be heard, every line its cards read out on their own — their words and sentences, a scene's questions, both words of a sound pair; this can be switched off per device.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Starting a lesson downloads its lines in the background, in the order they will be heard; this can be switched off per device.",
+          "reason": "Cards that read out something other than their own line (a scene's question, a sound pair's other word) waited seconds for audio that had not been fetched.",
+          "date": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "SPEECH-7",
@@ -91,6 +100,10 @@
     {
       "id": "SPEECH-14",
       "text": "Without an OpenRouter key, the platform's own speech engine is used where the webview has one."
+    },
+    {
+      "id": "SPEECH-15",
+      "text": "While a line is being fetched or played, the play button beside it shows moving bars, so it is clear that sound is on its way even with the volume down; a line that has not started after `speech.late` shows that the audio is not coming through instead, and a line that failed says why."
     }
   ],
   "values": [
@@ -100,6 +113,12 @@
       "value": 48,
       "unit": "kbit/s",
       "description": "The MP3 bitrate of stored speech, for one channel."
+    },
+    {
+      "id": "speech.late",
+      "type": "duration",
+      "value": "6s",
+      "description": "How long a line may take to start before its play button says the audio is not coming through."
     }
   ],
   "related": [

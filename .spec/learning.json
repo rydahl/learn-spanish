@@ -72,7 +72,16 @@
     },
     {
       "id": "LRN-4",
-      "text": "Retrieval practice (the testing effect): a word or sentence is only read on a card the first time; after that every card asks the learner to recall or recognise it.",
+      "text": "Retrieval practice (the testing effect) and pretesting (Kornell, Hays and Bjork 2009): a new word is met as a guess among four options, its meaning shown straight after; a new sentence is only read on a card the first time; after that every card asks the learner to recall or recognise it.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Retrieval practice (the testing effect): a word or sentence is only read on a card the first time; after that every card asks the learner to recall or recognise it.",
+          "reason": "The learner asked for new words to be met as a guess (four options, the meaning shown after answering) instead of a card that is only read: simpler, quicker, and pretesting with feedback helps memory.",
+          "date": "2026-12-02"
+        }
+      ],
       "related": [
         "#DRILL-1",
         "#DRILL-9",
