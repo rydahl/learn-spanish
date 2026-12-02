@@ -14,7 +14,8 @@
         "#SPK-1",
         "#SPK-4",
         "#SPK-9",
-        "#SPK-11"
+        "#SPK-11",
+        "#SPK-13"
       ]
     },
     {
@@ -117,6 +118,13 @@
     {
       "id": "SPK-12",
       "text": "A round of sound pairs comes at every level and is scored like any card; it is not a step of a word's or sentence's ladder of cards."
+    },
+    {
+      "id": "SPK-13",
+      "text": "On a sound-pair card the word that was said, and each word of the pair, can be played again as often as wanted, before and after answering; once answered, the verdict's own play control says only the word that was said.",
+      "related": [
+        "#GAME-3"
+      ]
     }
   ],
   "related": [

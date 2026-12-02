@@ -8,6 +8,7 @@ import { playCorrect, playWrong } from "../lib/sounds";
 import { speakQuietly } from "../lib/speech";
 import type { DictationChecked, DictationItem, SoundRound } from "../lib/schemas";
 import { DictationDiff, ListenButtons, useSayOnce } from "./Listen";
+import { ListenCard, PairChoices, PairVerdictNote } from "./SoundPairCard";
 import { SpeakPanel, type Attempt } from "./Speak";
 import { SpeakButton } from "./ui";
 
@@ -163,9 +164,6 @@ export function DictationGame({
   );
 }
 
-/** How long after the chime the other word of the pair is said. */
-const OTHER_AFTER_MS = 700;
-
 export function SoundsGame({
   rounds,
   onStart,
@@ -191,11 +189,6 @@ export function SoundsGame({
     onStart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => {
-    if (picked === null) return undefined;
-    const timer = window.setTimeout(() => speakQuietly(other), OTHER_AFTER_MS);
-    return () => window.clearTimeout(timer);
-  }, [picked, other]);
 
   function pick(word: string) {
     if (picked !== null) return;
@@ -223,9 +216,9 @@ export function SoundsGame({
     }
   }
 
-  const words: [string, string][] = [
-    [round.a, round.aEn],
-    [round.b, round.bEn],
+  const words = [
+    { pl: round.a, en: round.aEn },
+    { pl: round.b, en: round.bEn },
   ];
   const state = (word: string) =>
     picked === null ? "idle" : word === round.said ? "right" : word === picked ? "wrong" : "idle";
@@ -236,34 +229,11 @@ export function SoundsGame({
       <div key={index} className="exercise-in">
         <Stack gap={4}>
           <Text variant="eyebrow">Which did you hear?</Text>
-          <div className="prompt-card listen-card">
-            <SpeakButton text={round.said} label="Play it again" variant="tinted" />
-            <Text variant="caption" tone="faint">
-              Listen for {round.label}
-            </Text>
-          </div>
-          <div className="pair-options">
-            {words.map(([pl, en]) => (
-              <Stack key={pl} gap={1} align="center">
-                <button
-                  className="option pair-option"
-                  data-state={state(pl)}
-                  disabled={picked !== null}
-                  onClick={() => pick(pl)}
-                >
-                  <span className="pair-option__pl">{pl}</span>
-                  <span className="pair-option__en">{en}</span>
-                </button>
-                {picked !== null ? <SpeakButton text={pl} size="sm" label={`Hear ${pl}`} /> : null}
-              </Stack>
-            ))}
-          </div>
+          <ListenCard said={round.said} label={round.label} />
+          <PairChoices words={words} state={state} answered={picked !== null} onPick={pick} />
           {picked !== null ? (
             <Verdict correct={picked === round.said}>
-              <Text variant="small" selectable>
-                It was <strong>{round.said}</strong> ({meaning(round.said)}) — now hear <strong>{other}</strong> (
-                {meaning(other)}).
-              </Text>
+              <PairVerdictNote said={{ pl: round.said, en: meaning(round.said) }} other={{ pl: other, en: meaning(other) }} />
             </Verdict>
           ) : null}
         </Stack>

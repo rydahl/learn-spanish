@@ -235,6 +235,15 @@ export function SpeakerIcon() {
   );
 }
 
+/** A sound wave: something to listen to (a sound pair's prompt). */
+export function WaveIcon() {
+  return (
+    <Glyph>
+      <path d="M2 12h3.5l2-5 3 11 3-14 3 12 2-4H22" />
+    </Glyph>
+  );
+}
+
 /** A microphone: speak. */
 export function MicIcon() {
   return (

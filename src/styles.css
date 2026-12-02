@@ -2482,37 +2482,113 @@ button.id-chip {
   color: var(--text-dim);
 }
 
-/* Sound pairs: the two words side by side, the same size. */
+/* Sound pairs: the word said, as one big button — what to listen for on
+   the left like a label, play on the right — then the two words side by
+   side, each a choice with its own play button. */
+.pair-listen {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+}
+.pair-listen:active {
+  transform: scale(0.99);
+}
+.pair-listen[data-playing] {
+  border-color: var(--brand);
+}
+.pair-listen__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.pair-listen__wave {
+  display: grid;
+  place-items: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+.pair-listen__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pair-listen__play {
+  flex: none;
+  pointer-events: none;
+}
 .pair-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
 }
-.pair-options > .stack {
-  align-items: stretch;
-}
 .pair-option {
-  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-1);
+  min-width: 0;
+}
+.pair-option__pick {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--control-lg);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: center;
   gap: var(--space-1);
-  padding: var(--space-4) var(--space-3);
-  text-align: center;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  color: inherit;
+  border-radius: var(--radius-sm);
 }
 .pair-option__pl {
   font-size: var(--font-title);
   line-height: var(--leading-title);
   font-weight: var(--weight-bold);
   color: var(--crimson-ink);
+  overflow-wrap: anywhere;
 }
 .pair-option__en {
   font-size: var(--font-small);
   line-height: var(--leading-small);
   color: var(--text-dim);
 }
-.pair-options .icon-button {
-  align-self: center;
+.pair-option .icon-button {
+  flex: none;
+}
+/* A phone: a step smaller, so a word like "término" stays whole. */
+@media (max-width: 420px) {
+  .pair-option {
+    gap: var(--space-1);
+  }
+  .pair-option__pick {
+    padding-inline: var(--space-2);
+  }
+  .pair-option__pl {
+    font-size: var(--font-lead);
+    line-height: var(--leading-lead);
+  }
+}
+/* The verdict's line, with a play button for the word that was said. */
+.pair-verdict {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 /* -------------------------------------------------------------- the voice */

@@ -8,7 +8,7 @@ import { MutedIcon, PlayerIcon, SpeakerIcon, SlowIcon } from "./icons";
  * A play button's states: idle, fetching its audio (a spinner), playing (a
  * stop icon: tapping it stops), or failed (says why).
  */
-function usePlayback(play: () => Promise<void>, onPlayed?: () => void) {
+export function usePlayback(play: () => Promise<void>, onPlayed?: () => void) {
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -79,6 +79,25 @@ export function SpeakButton({
       label={failure ?? (playing ? "Stop" : (label ?? `Listen to ${text}`))}
       size={size}
       variant={variant}
+      loading={busy}
+      failed={Boolean(failure)}
+      onClick={toggle}
+    />
+  );
+}
+
+/**
+ * Says a word with a play triangle instead of a speaker: for a box that is
+ * itself a choice, where the triangle reads as "hear this one".
+ */
+export function PlayButton({ text, label, size = "md" }: { text: string; label?: string; size?: "sm" | "md" }) {
+  const { busy, playing, failure, toggle } = usePlayback(() => speak(text));
+  return (
+    <IconButton
+      icon={failure ? <MutedIcon /> : playing ? <PlayerIcon.stop size={16} /> : <PlayerIcon.play size={18} />}
+      label={failure ?? (playing ? "Stop" : (label ?? `Play ${text}`))}
+      size={size}
+      variant="tinted"
       loading={busy}
       failed={Boolean(failure)}
       onClick={toggle}

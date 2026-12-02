@@ -162,6 +162,10 @@
     {
       "id": "SHELL-26",
       "text": "When what a page shows is deleted, on this device or another, the page gives way to the nearest page above it that still exists."
+    },
+    {
+      "id": "SHELL-27",
+      "text": "In a chat's message box (the tutor, a check-in, a writing lesson, a talk about a word) Return sends the message and Shift+Return starts a new line; the send button sends too."
     }
   ],
   "values": [

@@ -1,10 +1,7 @@
-import { useEffect } from "react";
-
 import { DictationDiff, ListenButtons, useSayOnce } from "../components/Listen";
 import { SentenceTiles } from "../components/SentenceTiles";
-import { SpeakButton } from "../components/ui";
-import { Stack, Text } from "../design";
-import { speakQuietly } from "../lib/speech";
+import { ListenCard, PairChoices, PairVerdictNote } from "../components/SoundPairCard";
+import { Text } from "../design";
 import { pickedAnswer, TypedField, typedAnswer } from "./shared";
 import { defineExercise, type ExerciseProps } from "./types";
 import { builtSentence } from "./wordOrder";
@@ -101,22 +98,13 @@ export const bankDictation = defineExercise({
   render: (props) => <BankDictation {...props} />,
 });
 
-/** How long after the verdict's chime the other word of the pair is said. */
-const OTHER_AFTER_MS = 700;
-
 /**
- * Sound pairs: one of two words is said; which was it? Once answered, the
- * other is said too, so the two are heard side by side, and either can be
- * played again.
+ * Sound pairs: one of two words is said; which was it? Either word can be
+ * played from its box at any time; once answered, the other is said too, so
+ * the two are heard side by side (SoundPairCard).
  */
 function SoundPair(props: ExerciseProps) {
   const { exercise, isChecked, picked, setPicked } = props;
-  const other = exercise.options.find((option) => option !== exercise.answer) ?? "";
-  useEffect(() => {
-    if (!isChecked || !other) return undefined;
-    const timer = window.setTimeout(() => speakQuietly(other), OTHER_AFTER_MS);
-    return () => window.clearTimeout(timer);
-  }, [isChecked, other]);
   const state = (option: string) =>
     !isChecked
       ? picked === option
@@ -130,28 +118,8 @@ function SoundPair(props: ExerciseProps) {
   return (
     <>
       <Text variant="eyebrow">Which did you hear?</Text>
-      <div className="prompt-card listen-card">
-        <SpeakButton text={exercise.answer} label="Play it again" variant="tinted" />
-        <Text variant="caption" tone="faint">
-          Listen for {exercise.prompt}
-        </Text>
-      </div>
-      <div className="pair-options">
-        {exercise.pairs.map((pair) => (
-          <Stack key={pair.pl} gap={1} align="center">
-            <button
-              className="option pair-option"
-              data-state={state(pair.pl)}
-              disabled={isChecked}
-              onClick={() => setPicked(pair.pl)}
-            >
-              <span className="pair-option__pl">{pair.pl}</span>
-              <span className="pair-option__en">{pair.en}</span>
-            </button>
-            {isChecked ? <SpeakButton text={pair.pl} size="sm" label={`Hear ${pair.pl}`} /> : null}
-          </Stack>
-        ))}
-      </div>
+      <ListenCard said={exercise.answer} label={exercise.prompt} />
+      <PairChoices words={exercise.pairs} state={state} answered={isChecked} onPick={setPicked} />
     </>
   );
 }
@@ -165,10 +133,6 @@ export const soundPair = defineExercise({
     const said = exercise.pairs.find((p) => p.pl === exercise.answer);
     const other = exercise.pairs.find((p) => p.pl !== exercise.answer);
     if (!said || !other) return null;
-    return (
-      <Text variant="small" selectable>
-        It was <strong>{said.pl}</strong> ({said.en}) — now hear <strong>{other.pl}</strong> ({other.en}).
-      </Text>
-    );
+    return <PairVerdictNote said={said} other={other} />;
   },
 });

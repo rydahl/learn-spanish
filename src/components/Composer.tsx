@@ -6,9 +6,10 @@ import { SendIcon } from "./icons";
 import { DictateButton } from "./Speak";
 
 /**
- * The box a chat message is written in, with its send button. Enter makes a
- * new line — on a phone keyboard that is what the return key is for; the
- * button sends. The box grows with what is written, up to a few lines.
+ * The box a chat message is written in, with its send button. Return sends
+ * (the keyboard's return key says "send"), Shift+Return makes a new line,
+ * and a return that confirms a word being composed (an IME) is left alone.
+ * The box grows with what is written, up to a few lines.
  * With `dictate`, a mic beside it writes what is said into the box, to read
  * over before sending.
  */
@@ -33,6 +34,7 @@ export function Composer({
   onSend: (text: string) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  const sendable = !disabled && canSend && draft.trim().length > 0;
 
   useLayoutEffect(() => {
     const box = ref.current;
@@ -49,7 +51,14 @@ export function Composer({
         value={draft}
         placeholder={placeholder}
         disabled={disabled}
+        enterKeyHint="send"
         onChange={(event) => setDraft(event.target.value)}
+        // Spec: SHELL-27
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (sendable) onSend(draft);
+        }}
       />
       {dictate && canRecord() ? (
         <DictateButton
@@ -67,7 +76,7 @@ export function Composer({
         label="Send"
         // One tap sends: the box keeps focus, so the keyboard stays up.
         keepFocus
-        disabled={disabled || !canSend || draft.trim().length === 0}
+        disabled={!sendable}
         onClick={() => onSend(draft)}
       />
     </div>
