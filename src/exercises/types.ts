@@ -81,6 +81,9 @@ export interface ExerciseModule<K extends ExerciseKind = ExerciseKind> {
    *  pair, a thing found), so it submits itself and the foot button stays
    *  disabled. */
   submitsItself?: boolean;
+  /** Answered by picking an option: the pick is checked at once, and the
+   *  foot shows no Check button until the verdict brings Continue. */
+  submitsOnPick?: boolean;
   /** Wants the room: a scene, as large as the window allows (the session
    *  widens past the reading width on a big screen). */
   wide?: boolean;

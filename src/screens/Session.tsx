@@ -342,8 +342,13 @@ export function Session({
     diff: result?.diff ?? [],
     // Every input is noted for the learning log: the first touch, picks changed.
     setPicked: (option) => {
+      // Picked once is answered: a second tap while it is checked changes nothing.
+      if (module.submitsOnPick && (done > 0 || busy)) return;
       noteInput(option);
       setPicked(option);
+      // Spec: DRILL-19
+      // The pick is the answer: checked once it is rendered (the effect above).
+      if (module.submitsOnPick && phase === "answering") setDone((n) => n + 1);
     },
     setTyped: (text) => {
       noteInput();
@@ -453,7 +458,7 @@ export function Session({
           <Button variant="success" size="lg" wide loading={busy} onClick={advance}>
             {index + 1 < total ? "Continue" : "Finish"}
           </Button>
-        ) : (
+        ) : module.submitsOnPick ? null : (
           <Button
             variant="primary"
             size="lg"

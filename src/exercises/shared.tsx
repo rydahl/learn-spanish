@@ -11,6 +11,8 @@ export const readingAnswer = {
 
 /** Multiple choice: the option tapped is the answer. */
 export const pickedAnswer = {
+  // Spec: DRILL-19
+  submitsOnPick: true,
   given: (_exercise: Exercise, state: AnswerState) => state.picked ?? "",
   canSubmit: (_exercise: Exercise, state: AnswerState) => (state.picked ?? "").trim().length > 0,
 };

@@ -208,6 +208,10 @@
     {
       "id": "PIC-8",
       "text": "A scene or story whose drawing failed says so on its page and can be tried again; a picture lesson offers to draw the pictures still missing."
+    },
+    {
+      "id": "DRILL-19",
+      "text": "On a card answered by picking one of its options, the pick is the answer: it is checked at once, with no Check button, and the button to move on comes only with the verdict."
     }
   ],
   "values": [
