@@ -428,6 +428,27 @@ button.list-item__main:active {
     background var(--duration-fast), box-shadow var(--duration) var(--ease-out),
     border-color var(--duration) var(--ease-out);
 }
+/* A button that presses itself: a fill sweeps across it from the left
+   (translateX of a full-width fill, never its width) as it counts down. */
+.button:has(> .button__countdown) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.button__countdown {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--on-brand) 20%, transparent);
+  transform: translateX(-100%);
+  animation: countdown-fill var(--countdown) linear forwards;
+  pointer-events: none;
+}
+@keyframes countdown-fill {
+  to {
+    transform: translateX(0);
+  }
+}
 .button:active:not(:disabled) {
   transform: scale(0.96);
   transition-duration: var(--duration-fast);

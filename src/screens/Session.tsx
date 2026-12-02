@@ -13,6 +13,7 @@ import type { AnswerResult, LessonFinished, Exercise, SessionPlan } from "../lib
 import type { Miss } from "./SessionSummary";
 import { hapticAlmost, hapticRight, hapticWrong } from "../lib/haptics";
 import { playAlmost, playCorrect, playWrong } from "../lib/sounds";
+import { useAutoAdvance } from "../lib/autoAdvance";
 import { exerciseModule, type AnswerState, type ExerciseProps } from "../exercises";
 import { WordIdSchema } from "../lib/schemas";
 
@@ -167,6 +168,13 @@ export function Session({
   const answerState: AnswerState = { picked, typed, built, forms, gapsFilled, memoryTurns };
   const given = exercise && module ? module.given(exercise, answerState) : "";
   const canSubmit = exercise && module ? module.canSubmit(exercise, answerState) : false;
+  // Spec: DRILL-20
+  // After a right (or almost) answer Continue counts down and moves on, until
+  // the card is touched or a talk about it is open.
+  const autoNext = useAutoAdvance(
+    phase === "checked" && result !== null && (result.correct || result.almost) && !talking,
+    exercise?.key,
+  );
 
   // Finding the last pair (or the thing in the picture) is the answer; no
   // separate Check tap needed. Run after the render that has the answer in.
@@ -402,7 +410,14 @@ export function Session({
         </span>
       </div>
 
-      <div className={`session-body ${module.pageTurn ? "page-turn-in" : "exercise-in"}`} key={exercise.key} ref={bodyRef}>
+      <div
+        className={`session-body ${module.pageTurn ? "page-turn-in" : "exercise-in"}`}
+        key={exercise.key}
+        ref={bodyRef}
+        // Spec: DRILL-20
+        onPointerDown={autoNext.hold}
+        onWheel={autoNext.hold}
+      >
         {error ? <Banner tone="error">{error}</Banner> : null}
 
         {module.render(exerciseProps)}
@@ -455,7 +470,14 @@ export function Session({
 
       <div className="session-foot">
         {isChecked && !reading ? (
-          <Button variant="success" size="lg" wide loading={busy} onClick={advance}>
+          <Button
+            variant="success"
+            size="lg"
+            wide
+            loading={busy}
+            onClick={advance}
+            countdown={autoNext.countdown}
+          >
             {index + 1 < total ? "Continue" : "Finish"}
           </Button>
         ) : module.submitsOnPick ? null : (

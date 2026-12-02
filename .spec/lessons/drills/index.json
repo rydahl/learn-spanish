@@ -212,6 +212,10 @@
     {
       "id": "DRILL-19",
       "text": "On a card answered by picking one of its options, the pick is the answer: it is checked at once, with no Check button, and the button to move on comes only with the verdict."
+    },
+    {
+      "id": "DRILL-20",
+      "text": "After a right or almost-right answer, in a lesson or a quick game, the button to move on fills as it counts down `drill.auto-advance` and then moves on by itself; touching anything on the card stops the count, a wrong answer waits for the button, and with reduced motion nothing counts down."
     }
   ],
   "values": [
@@ -316,6 +320,12 @@
       "value": 2,
       "unit": "steps",
       "description": "How far up its ladder a known item starts at C1 and C2."
+    },
+    {
+      "id": "drill.auto-advance",
+      "type": "duration",
+      "value": "5s",
+      "description": "How long the button to move on counts down, after a right answer, before it moves on by itself."
     }
   ],
   "related": [

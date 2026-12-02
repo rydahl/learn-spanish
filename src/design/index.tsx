@@ -560,6 +560,7 @@ export function Button({
   disabled,
   onClick,
   label,
+  countdown,
   children,
 }: {
   variant?: ButtonVariant;
@@ -570,8 +571,22 @@ export function Button({
   disabled?: boolean;
   onClick?: () => void;
   label?: string;
+  /**
+   * Milliseconds until it presses itself: a fill sweeps across it as it
+   * counts down. Leave out (or set to undefined) to stop the count. Never
+   * counts with reduced motion, where the fill would not show.
+   */
+  countdown?: number;
   children: ReactNode;
 }) {
+  const press = useRef(onClick);
+  press.current = onClick;
+  const counting = countdown !== undefined && !disabled && !loading && !prefersReducedMotion();
+  useEffect(() => {
+    if (!counting) return undefined;
+    const timer = window.setTimeout(() => press.current?.(), countdown);
+    return () => window.clearTimeout(timer);
+  }, [counting, countdown]);
   return (
     <button
       className={cx("button", wide ? null : "no-shrink")}
@@ -592,6 +607,7 @@ export function Button({
       aria-label={label}
       aria-busy={loading || undefined}
     >
+      {counting ? <span className="button__countdown" style={{ "--countdown": `${countdown}ms` }} aria-hidden="true" /> : null}
       {loading ? <Spinner /> : icon}
       {children}
     </button>

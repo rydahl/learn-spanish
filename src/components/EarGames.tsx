@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { useAutoAdvance } from "../lib/autoAdvance";
+
 import { Badge, Banner, Button, Field, Stack, Text } from "../design";
 import { beginCard, endCard, takeSignals } from "../lib/learnLog";
 import { api, errorMessage } from "../lib/api";
@@ -61,6 +63,8 @@ export function DictationGame({
   const item = sentences[index];
   const run = useRef(`game:dictation:${Date.now()}`);
   useSayOnce(item.pl, "", `${index}`);
+  // Spec: DRILL-20
+  const autoNext = useAutoAdvance(checked?.correct ?? false, index);
   useEffect(() => {
     beginCard(`${run.current}:${index}`);
     return () => endCard();
@@ -115,7 +119,7 @@ export function DictationGame({
     <>
       <Tally at={index + 1} of={sentences.length} misses={misses} />
       {error ? <Banner tone="error">{error}</Banner> : null}
-      <div key={index} className="exercise-in">
+      <div key={index} className="exercise-in" onPointerDown={autoNext.hold} onWheel={autoNext.hold}>
         <Stack gap={4}>
           <Text variant="eyebrow">Write what you hear</Text>
           <div className="prompt-card listen-card">
@@ -152,7 +156,7 @@ export function DictationGame({
         </Stack>
       </div>
       {checked ? (
-        <Button variant="success" size="lg" wide onClick={next}>
+        <Button variant="success" size="lg" wide onClick={next} countdown={autoNext.countdown}>
           {last ? "Finish" : "Next"}
         </Button>
       ) : (
@@ -184,6 +188,8 @@ export function SoundsGame({
     return () => endCard();
   }, [index]);
   const other = round.said === round.a ? round.b : round.a;
+  // Spec: DRILL-20
+  const autoNext = useAutoAdvance(picked !== null && picked === round.said, index);
 
   useEffect(() => {
     onStart();
@@ -226,7 +232,7 @@ export function SoundsGame({
   return (
     <>
       <Tally at={index + 1} of={rounds.length} misses={misses} />
-      <div key={index} className="exercise-in">
+      <div key={index} className="exercise-in" onPointerDown={autoNext.hold} onWheel={autoNext.hold}>
         <Stack gap={4}>
           <Text variant="eyebrow">Which did you hear?</Text>
           <ListenCard said={round.said} label={round.label} />
@@ -239,7 +245,7 @@ export function SoundsGame({
         </Stack>
       </div>
       {picked !== null ? (
-        <Button variant="success" size="lg" wide onClick={next}>
+        <Button variant="success" size="lg" wide onClick={next} countdown={autoNext.countdown}>
           {index + 1 === rounds.length ? "Finish" : "Next"}
         </Button>
       ) : null}
@@ -267,6 +273,8 @@ export function SayGame({
   const [done, setDone] = useState(false);
   const [misses, setMisses] = useState(0);
   const [skipped, setSkipped] = useState(0);
+  // Spec: DRILL-20
+  const autoNext = useAutoAdvance(done && (best?.spoken.correct ?? false), index);
   const item = sentences[index];
   const run = useRef(`game:say:${Date.now()}`);
   useEffect(() => {
@@ -311,7 +319,7 @@ export function SayGame({
   return (
     <>
       <Tally at={index + 1} of={sentences.length} misses={misses} />
-      <div key={index} className="exercise-in">
+      <div key={index} className="exercise-in" onPointerDown={autoNext.hold} onWheel={autoNext.hold}>
         <Stack gap={4}>
           <Text variant="eyebrow">Say it</Text>
           <div className="prompt-card">
@@ -335,7 +343,7 @@ export function SayGame({
         </Stack>
       </div>
       {done ? (
-        <Button variant="success" size="lg" wide onClick={() => next()}>
+        <Button variant="success" size="lg" wide onClick={() => next()} countdown={autoNext.countdown}>
           {last ? "Finish" : "Next"}
         </Button>
       ) : (
