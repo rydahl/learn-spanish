@@ -313,7 +313,7 @@ pub fn other_course(conn: &mut Conn) -> Result<CourseId> {
 }
 
 /// The Other lessons folder's English and Spanish titles.
-pub const OTHER_TITLES: (&str, &str) = ("Other lessons", "Inne lekcje");
+pub const OTHER_TITLES: (&str, &str) = ("Other lessons", "Otras lecciones");
 
 /// The open-ended course of older databases ("Grammar & culture"), for
 /// upgrades from before courses (db.rs).

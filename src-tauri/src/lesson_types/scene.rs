@@ -20,7 +20,7 @@ pub const TYPE: LessonType = LessonType {
     name: "Scene",
     icon: "scene",
     description: "One illustrated scene — a market stall, a kitchen, a station — with its things to explore: tap a thing to hear its name, find a thing in the picture by its Spanish name, name a thing that lights up, and say where things are.",
-    tutor_hint: "For a place full of everyday things (create_scene_lesson): 6–10 things you can point at, nouns only, the course's own words where they fit. Add “Where is it?” sentences (pod, na, nad, obok, przy, w) when the learner is ready for prepositions with cases.",
+    tutor_hint: "For a place full of everyday things (create_scene_lesson): 6–10 things you can point at, nouns only, the course's own words where they fit. Add “Where is it?” sentences (debajo de, encima de, sobre, en, dentro de, al lado de, junto a) when the learner is ready for place prepositions.",
     run: Run::Exercises(build),
     path: PathGroup::Words,
     // Made with its own tutor tool (create_scene_lesson): a scene and its things.

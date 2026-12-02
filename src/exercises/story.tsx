@@ -158,7 +158,7 @@ function End(props: ExerciseProps) {
         <Text variant="display" aria-hidden="true">
           📖
         </Text>
-        <h2>Koniec!</h2>
+        <h2>¡Fin!</h2>
         <Text tone="dim" align="center" as="p">
           You read “{card.title}” — {card.total} pages.
         </Text>

@@ -118,7 +118,7 @@ export function PodcastComposer({
                 placeholder={
                   news
                     ? "e.g. housing, cycling, football"
-                    : "e.g. the Wieliczka Salt Mine, octopuses, a day at the bakery"
+                    : "e.g. the Alhambra, octopuses, a day at the bakery"
                 }
                 onChange={(event) => setTopic(event.target.value)}
               />

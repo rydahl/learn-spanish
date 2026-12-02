@@ -405,7 +405,7 @@ export function Session({
         {isChecked && result && !reading ? (
           <div className="verdict pop" data-correct={result.correct} data-almost={result.almost || undefined}>
             <Text weight="bold">
-              {result.correct ? "Dobrze! ✓" : result.almost ? "Almost!" : "Not quite"}
+              {result.correct ? "¡Muy bien! ✓" : result.almost ? "Almost!" : "Not quite"}
               {result.xpGained > 0 ? `  +${result.xpGained} XP` : ""}
             </Text>
             {result.almost ? (

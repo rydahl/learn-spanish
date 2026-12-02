@@ -360,7 +360,7 @@ Choose 4–6 different stories worth telling: a mix (politics, society, the econ
 For each story name 0–2 English Wikipedia articles that give useful background — the people, places or organisations it is about — by their exact titles, only articles that surely exist.
 
 Reply with ONLY a JSON object:
-{"stories": [{"headlines": [3, 17], "background": ["Sejm"]}]}"#;
+{"stories": [{"headlines": [3, 17], "background": ["Congress of Deputies"]}]}"#;
 
 /// The most Wikipedia articles a news episode reads for background.
 const BACKGROUND_LIMIT: usize = 5;
@@ -680,7 +680,7 @@ pub fn normalize_episode(mut draft: SongDraft) -> Result<SongDraft> {
             line.speaker = line.speaker.trim().to_string();
             line.how = line.how.trim().chars().take(40).collect();
             // A narrator by any other name is the narrator.
-            if ["narrator", "lektor", "narrator:"].contains(&line.speaker.to_lowercase().as_str()) {
+            if ["narrator", "narrador", "narradora", "lektor", "narrator:"].contains(&line.speaker.to_lowercase().as_str()) {
                 line.speaker.clear();
             }
         }
