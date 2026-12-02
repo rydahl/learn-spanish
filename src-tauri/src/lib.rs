@@ -297,6 +297,8 @@ pub fn run() {
             speaking::speech_hear,
             speaking::speech_check,
             singalong::song_glossary,
+            singalong::sentence_glossary,
+            singalong::gloss_in_context,
             xplog::xp_history,
             diagnostics::diagnostics_clear,
             pictures::word_picture_draw,

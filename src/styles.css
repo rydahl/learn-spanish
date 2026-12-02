@@ -3307,6 +3307,30 @@ button.id-chip {
   }
 }
 
+/* A sentence on a card: every word tappable for its meaning; the hardest
+   one or two framed by a hairline, to show that words can be tapped. */
+.sentence-words {
+  position: relative;
+  text-align: center;
+}
+.sentence-word {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.sentence-word[data-hint] {
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 0 2px;
+}
+.sentence-word[data-open] {
+  background: var(--brand-tint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sentence-word:hover {
+    background: var(--tint);
+  }
+}
+
 /* Where in the story: a dot a page, filled up to here. */
 .story-dots {
   display: inline-flex;

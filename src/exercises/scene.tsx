@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { SceneView, type Miss, type RingState } from "../components/Scene";
+import { SentenceWords } from "../components/SentenceWords";
 import { SpeakButton } from "../components/ui";
 import { Inline, Text } from "../design";
 import { hapticTick, hapticWrong } from "../lib/haptics";
@@ -228,9 +229,8 @@ function Where(props: ExerciseProps) {
         label={(spot) => (isChecked && spot.lit ? <Label spot={spot} english={false} /> : null)}
       />
       <Inline gap={2} justify="center">
-        <Text variant="lead" weight="bold" selectable>
-          {exercise.prompt}
-        </Text>
+        {/* Spec: DRILL-21 */}
+        <SentenceWords text={exercise.prompt} lessonId={props.plan.lessonId} />
         {sentence ? <SpeakButton text={exercise.prompt} size="sm" /> : null}
       </Inline>
       <Options {...props} two />

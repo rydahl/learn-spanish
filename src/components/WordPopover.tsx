@@ -66,7 +66,22 @@ export function useDismiss(open: boolean, close: () => void, words: string) {
 const GAP_PX = 4;
 
 /** What a tapped word means — or, when nothing is known, the tutor to ask. */
-export function WordPopover({ tapped, gloss, onAsk }: { tapped: Tapped; gloss: GlossWord | null; onAsk: () => void }) {
+export function WordPopover({
+  tapped,
+  gloss,
+  onAsk,
+  pending = false,
+  failed,
+}: {
+  tapped: Tapped;
+  gloss: GlossWord | null;
+  /** The tutor to ask about it; none where there is no tutor to ask. */
+  onAsk?: () => void;
+  /** Its meaning is being looked up. */
+  pending?: boolean;
+  /** Why its meaning could not be looked up. */
+  failed?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   // Under the word, or over it when there is no room below in what shows.
   const [top, setTop] = useState(tapped.bottom + GAP_PX);
@@ -75,7 +90,7 @@ export function WordPopover({ tapped, gloss, onAsk }: { tapped: Tapped; gloss: G
     const below = tapped.bottom + GAP_PX;
     const fitsBelow = below + height <= tapped.visibleBottom;
     setTop(fitsBelow || tapped.top - GAP_PX - height < 0 ? below : tapped.top - GAP_PX - height);
-  }, [tapped, gloss]);
+  }, [tapped, gloss, pending, failed]);
   return (
     <div
       ref={ref}
@@ -95,20 +110,26 @@ export function WordPopover({ tapped, gloss, onAsk }: { tapped: Tapped; gloss: G
             </Text>
           ) : null}
           <Text variant="small">{gloss.en}</Text>
-          {gloss.wordId ? (
+          {gloss.wordId && onAsk ? (
             <Button size="sm" variant="plain" onClick={onAsk}>
               Talk about it
             </Button>
           ) : null}
         </>
+      ) : pending ? (
+        <Text variant="small" tone="dim">
+          Looking it up…
+        </Text>
       ) : (
         <>
           <Text variant="small" tone="dim">
-            No meaning saved for this word yet.
+            {failed ?? "No meaning saved for this word yet."}
           </Text>
-          <Button size="sm" onClick={onAsk}>
-            Ask the tutor
-          </Button>
+          {onAsk ? (
+            <Button size="sm" onClick={onAsk}>
+              Ask the tutor
+            </Button>
+          ) : null}
         </>
       )}
     </div>

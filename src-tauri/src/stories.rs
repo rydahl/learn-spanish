@@ -27,7 +27,7 @@ use crate::files;
 #[allow(unused_imports)]
 use crate::ids::*;
 use crate::lessons::Lesson;
-use crate::schema::{course_words, stories, story_panels, words};
+use crate::schema::{stories, story_panels};
 use crate::singalong::GlossWord;
 
 /// Panels in a story: long enough to be a story, short enough for one sitting.
@@ -250,22 +250,7 @@ pub fn load(conn: &mut Conn, lesson_id: LessonId) -> Result<Option<Story>> {
 pub fn glossary(conn: &mut Conn, lesson_id: LessonId, story: &Story) -> Result<Vec<GlossWord>> {
     let text: Vec<&str> = story.panels.iter().flat_map(|(p, _)| p.lines.iter().map(|l| l.pl.as_str())).collect();
     let forms = crate::singalong::forms_in(text);
-    let own: Vec<(WordId, String, String)> = words::table
-        .filter(words::lesson_id.eq(lesson_id))
-        .order((words::ord, words::id))
-        .select((words::id, words::pl, words::en))
-        .load(conn)?;
-    let mut known: Vec<crate::singalong::Known> = own.into_iter().map(|(id, pl, en)| (pl, en, Some(id), true)).collect();
-    let courses: Vec<CourseId> = crate::schema::course_lessons::table
-        .filter(crate::schema::course_lessons::lesson_id.eq(lesson_id))
-        .select(crate::schema::course_lessons::course_id)
-        .load(conn)?;
-    let course: Vec<(WordId, String, String)> = course_words::table
-        .filter(course_words::course_id.eq_any(courses))
-        .order(course_words::ord)
-        .select((course_words::id, course_words::pl, course_words::en))
-        .load(conn)?;
-    known.extend(course.into_iter().map(|(id, pl, en)| (pl, en, Some(id), false)));
+    let known = crate::singalong::lesson_known(conn, lesson_id)?;
     crate::singalong::meanings(conn, &forms, known)
 }
 

@@ -131,6 +131,83 @@ pub(crate) fn meanings(conn: &mut Conn, forms: &[String], mut known: Vec<Known>)
         .collect())
 }
 
+/// The words a lesson knows, as candidate meanings: its own first (marked
+/// `lesson`, the words it teaches), then its courses'.
+pub(crate) fn lesson_known(conn: &mut Conn, lesson_id: LessonId) -> Result<Vec<Known>> {
+    let own: Vec<(WordId, String, String)> = words::table
+        .filter(words::lesson_id.eq(lesson_id))
+        .order((words::ord, words::id))
+        .select((words::id, words::pl, words::en))
+        .load(conn)?;
+    let mut known: Vec<Known> = own.into_iter().map(|(id, pl, en)| (pl, en, Some(id), true)).collect();
+    let courses: Vec<CourseId> = crate::schema::course_lessons::table
+        .filter(crate::schema::course_lessons::lesson_id.eq(lesson_id))
+        .select(crate::schema::course_lessons::course_id)
+        .load(conn)?;
+    let course: Vec<(WordId, String, String)> = course_words::table
+        .filter(course_words::course_id.eq_any(courses))
+        .order(course_words::ord)
+        .select((course_words::id, course_words::pl, course_words::en))
+        .load(conn)?;
+    known.extend(course.into_iter().map(|(id, pl, en)| (pl, en, Some(id), false)));
+    Ok(known)
+}
+
+/// The meanings of a sentence's words that the learner has: the lesson's
+/// own words first, then its courses', then any — for tapping a word on a
+/// card. A word with none is looked up in context ([`gloss_in_context`]).
+// Spec: DRILL-21
+#[tauri::command]
+pub async fn sentence_glossary(db: State<'_, Db>, lesson_id: Option<LessonId>, text: String) -> Result<Vec<GlossWord>> {
+    let mut guard = db.lock();
+    let conn = &mut *guard;
+    let forms = forms_in([text.as_str()]);
+    let known = match lesson_id {
+        Some(id) => lesson_known(conn, id)?,
+        None => Vec::new(),
+    };
+    meanings(conn, &forms, known)
+}
+
+/// What a word of a sentence means there, from the writing partner's model:
+/// for a tapped word that is not one of the learner's ("duerme" in "El gato
+/// duerme debajo de la mesa": a form of dormir, "sleeps").
+// Spec: DRILL-21
+#[tauri::command]
+pub async fn gloss_in_context(db: State<'_, Db>, sentence: String, form: String) -> Result<GlossWord> {
+    let (key, model) = {
+        let mut guard = db.lock();
+        let conn = &mut *guard;
+        (crate::ai::api_key(conn)?, crate::ai::partner_model(conn)?)
+    };
+    let form = form_of(&form);
+    let prompt = format!(
+        "In the Spanish sentence «{}», what does the word «{form}» mean there? Reply with only JSON: \
+         {{\"pl\": \"its dictionary form (an infinitive for a verb, the masculine singular for an \
+         adjective)\", \"en\": \"its English meaning in this sentence, in 1 to 4 words\"}}",
+        sentence.trim()
+    );
+    let reply = crate::ai::complete_json(&key, &model, &[crate::ai::Wire::user(prompt)], 200).await?;
+    {
+        let mut guard = db.lock();
+        let _ = crate::costs::record_tokens(&mut guard, crate::costs::PARTNER, &model, reply.cost, "word meaning", reply.tokens);
+    }
+    #[derive(serde::Deserialize)]
+    struct Meaning {
+        #[serde(default)]
+        pl: String,
+        #[serde(default)]
+        en: String,
+    }
+    let text = reply.text.trim().trim_start_matches("```json").trim_start_matches("```").trim_end_matches("```").trim();
+    let meaning: Meaning = serde_json::from_str(text).map_err(|_| crate::error::Error::msg("The meaning came back unreadable. Try again."))?;
+    if meaning.en.trim().is_empty() {
+        return Err(crate::error::Error::msg("No meaning came back for that word."));
+    }
+    let pl = if meaning.pl.trim().is_empty() { form.clone() } else { meaning.pl.trim().to_lowercase() };
+    Ok(GlossWord { form, pl, en: meaning.en.trim().to_string(), word_id: None, lesson: false })
+}
+
 #[tauri::command]
 pub async fn song_glossary(db: State<'_, Db>, song_id: SongId) -> Result<Vec<GlossWord>> {
     glossary(&mut db.lock(), song_id)

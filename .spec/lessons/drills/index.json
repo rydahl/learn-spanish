@@ -231,6 +231,10 @@
     {
       "id": "DRILL-20",
       "text": "After a right or almost-right answer, in a lesson or a quick game, the button to move on fills as it counts down `drill.auto-advance` and then moves on by itself; touching anything on the card stops the count, a wrong answer waits for the button, and with reduced motion nothing counts down."
+    },
+    {
+      "id": "DRILL-21",
+      "text": "On a card that shows a Spanish sentence, every word can be tapped for its meaning: one of the learner's words from their own words, any other looked up in the sentence by the writing partner's model; the one or two hardest words — not the learner's, the longest first, small grammar words left out — have a discreet box around them, so it is clear that words can be tapped."
     }
   ],
   "values": [

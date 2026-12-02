@@ -891,7 +891,7 @@ pub async fn writing_scaffold(db: State<'_, Db>, lesson_id: LessonId) -> Result<
          For each goal give a simple sentence starter they can finish, and 4–6 useful words or \
          short phrases (in the form they would use them in the sentence), each with its English \
          meaning. Simple, correct, everyday Spanish (A1). Reply with only JSON: \
-         {{\"goals\": [{{\"goal\": \"…\", \"starter\": {{\"pl\": \"Mam…\", \"en\": \"I have…\"}}, \
+         {{\"goals\": [{{\"goal\": \"…\", \"starter\": {{\"pl\": \"Tengo…\", \"en\": \"I have…\"}}, \
          \"words\": [{{\"pl\": \"…\", \"en\": \"…\"}}]}}]}}",
         detail.content,
         detail.objectives.iter().map(|o| format!("- {o}")).collect::<Vec<_>>().join("\n"),

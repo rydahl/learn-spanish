@@ -1,3 +1,4 @@
+import { SentenceWords } from "../components/SentenceWords";
 import { SlowButton, SpeakButton } from "../components/ui";
 import { Inline, Text } from "../design";
 import { PictureCard, readingAnswer } from "./shared";
@@ -38,13 +39,12 @@ export const sentenceIntro = defineExercise({
   reading: true,
   speakOnShow: true,
   ...readingAnswer,
-  render: ({ exercise }) => (
+  render: ({ exercise, plan }) => (
     <>
       <Text variant="eyebrow">New sentence</Text>
       <div className="prompt-card">
-        <Text variant="title" selectable>
-          {exercise.pl}
-        </Text>
+        {/* Spec: DRILL-21 */}
+        <SentenceWords text={exercise.pl} lessonId={plan.lessonId} variant="title" />
         <Inline gap={2} justify="center">
           <SpeakButton text={exercise.pl} variant="tinted" />
           <SlowButton text={exercise.pl} variant="tinted" />

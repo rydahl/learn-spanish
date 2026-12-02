@@ -574,6 +574,11 @@ export const api = {
   songTrackLyrics: (trackId: TrackId) =>
     call(z.array(TimedLineSchema).nullable(), "song_track_lyrics", { trackId }),
   songGlossary: (songId: SongId) => call(z.array(GlossWordSchema), "song_glossary", { songId }),
+  /** The learner's words in a sentence, with their meanings (DRILL-21). */
+  sentenceGlossary: (lessonId: LessonId | null, text: string) =>
+    call(z.array(GlossWordSchema), "sentence_glossary", { lessonId, text }),
+  /** What a word means in its sentence, looked up by the writing partner's model (DRILL-21). */
+  glossInContext: (sentence: string, form: string) => call(GlossWordSchema, "gloss_in_context", { sentence, form }),
 
   playlistsList: () => call(z.array(PlaylistSchema), "playlists_list"),
   playlistCreate: (name: string, trackIds: TrackId[] = []) =>
